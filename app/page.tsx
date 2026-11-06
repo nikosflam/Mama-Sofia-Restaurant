@@ -1,9 +1,7 @@
 import Image from "next/image";
 
 export default function Home() {
-  return (
+  return ( 
     <div> 
-      <h1> Drinks by Beerokouto</h1>
-    </div> 
-  );
-}
+      <h1> Beerokouto </h1>
+    </div> ) } 
