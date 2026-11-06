@@ -1,5 +1,5 @@
 export const i18n = {
-  locales: ["en", "fr", "el"],
+  locales: ["en","el"],
   defaultLocale: "en",
   localeDetection: true,
 };
