@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Header from "@/components/header";
-import { getDictionary } from "@/lib/dictionaries";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -24,21 +22,13 @@ export default async function RootLayout({
   params,
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
-  const dictionary = await getDictionary(locale);
 
   return (
     <html
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <Header
-          locale={locale}
-          name={dictionary.name}
-          menuLabel={dictionary.menu}
-        />
-        {children}
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
