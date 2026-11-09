@@ -1,5 +1,19 @@
 [
     {
+        "id": "4",
+        "name": {
+            "en": "Mythos Beer",
+            "el": "Μπύρα Mythos"
+        },
+        "description": {
+            "en": "A refreshing Greek lager.",
+            "el": "Μια δροσιστική ελληνική lager."
+        },
+        "price": 5.5,
+        "category": "drink",
+        "allergens": []
+    },
+    {
         "id": "1",
         "name": {
             "en": "Lamb Moussaka",

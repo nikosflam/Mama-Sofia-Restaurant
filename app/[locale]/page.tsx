@@ -18,8 +18,7 @@ export default async function Page({
     <div>
       <h1>{dict.name}</h1>
       <p>{dict.description}</p>
-      <h2 id="menu">{dict.menu}</h2>
-      <p>Language: {locale}</p>
+      
     </div>
   );
 }
