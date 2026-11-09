@@ -1,6 +1,6 @@
 Next tasks
 #	Task	How	Time
-1	Finish the menu logic	Fix the points above, add one sample drink, hide empty sections, extract DishList, wrap in <main>. Retype the Greek salad name and fix dish 1. Commit each change separately.	45-60 min
+
 2	Design basics	Sketch Home and Menu on paper (mobile only). Browse 3 restaurant sites you like and note what you’d borrow. Choose the palette and fonts, then put them in globals.css.	1-1.5 h
 3	Style header and menu	Mobile first, then sm:/md: breakpoints. Constrain the width, add spacing between items, and put the price on the right of each item. Check color contrast and keyboard focus styles. Test on your real phone (the dev server is reachable over your local network) or with DevTools device mode.	2-3 h
 4	Site config file	Create something like lib/site.ts holding the phone, address and opening hours, and use it in the header. One place for the owner to change.	30-45 min
