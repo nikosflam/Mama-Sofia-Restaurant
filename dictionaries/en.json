@@ -1,5 +1,7 @@
 {
     "name": "Beerokouto",
     "description": "Drinks by Beerokouto",
-    "menu": "Menu"
+    "menu": "Menu",
+    "drinks": "Drinks",
+    "dishes": "Dishes"
 }

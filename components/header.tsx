@@ -49,7 +49,7 @@ export default function Header({ locale, name, menuLabel }: HeaderProps) {
         </Link>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          <Link href={`/${locale}#menu`} className="font-medium hover:underline">
+          <Link href={`/${locale}/menu`} className="font-medium hover:underline">
             {menuLabel}
           </Link>
           <a
