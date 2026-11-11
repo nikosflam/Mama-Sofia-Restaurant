@@ -43,7 +43,7 @@ export default function Header({ locale, name, menuLabel }: HeaderProps) {
       >
         <Link
           href={`/${locale}`}
-          className="text-xl font-bold tracking-tight"
+          className="font-heading text-xl font-bold tracking-tight"
         >
           {name}
         </Link>
