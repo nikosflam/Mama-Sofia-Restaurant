@@ -1,7 +1,6 @@
 Next tasks
 #	Task	How	Time
 
-2	Design basics	Sketch Home and Menu on paper (mobile only). Browse 3 restaurant sites you like and note what you’d borrow. Choose the palette and fonts, then put them in globals.css.	1-1.5 h
 3	Style header and menu	Mobile first, then sm:/md: breakpoints. Constrain the width, add spacing between items, and put the price on the right of each item. Check color contrast and keyboard focus styles. Test on your real phone (the dev server is reachable over your local network) or with DevTools device mode.	2-3 h
 4	Site config file	Create something like lib/site.ts holding the phone, address and opening hours, and use it in the header. One place for the owner to change.	30-45 min
 5	Build the Home page	Hero with next/image, hours, a menu preview, phone and address. Reviews only if real and sourced. Add the new strings to both dictionaries.	3-4 h

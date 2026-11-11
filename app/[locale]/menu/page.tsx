@@ -21,17 +21,25 @@ function MenuSection({
   }
 
   return (
-    <section className="30 mb-10">
-      <h2 className="mb-8 text-center text-3xl border-b border-wood/30 pb-2">{title}</h2>
+    <section className="mb-10">
+      <h2 className="mb-8 border-b border-wood/30 pb-2 text-center text-2xl sm:text-3xl md:text-4xl">
+        {title}
+      </h2>
       <ul className="space-y-6">
         {items.map((item) => (
           <li key={item.id}>
-  <div className="flex items-baseline justify-between gap-4">
-    <h3 className="text-xl">{item.name[locale]}</h3>
-    <p className="shrink-0">{currencyFormatter.format(item.price)}</p>
-  </div>
-  <p className="mt-1 text-sm">{item.description[locale]}</p>
-</li>
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="text-lg sm:text-xl md:text-2xl">
+                {item.name[locale]}
+              </h3>
+              <p className="shrink-0 text-sm sm:text-base md:text-lg">
+                {currencyFormatter.format(item.price)}
+              </p>
+            </div>
+            <p className="mt-1 text-sm sm:text-base md:text-lg">
+              {item.description[locale]}
+            </p>
+          </li>
         ))}
       </ul>
     </section>
@@ -61,7 +69,9 @@ export default async function Page({
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-      <h1 className="mb-8 text-center text-4xl">{dict.menu}</h1>
+      <h1 className="mb-8 text-center text-3xl sm:text-4xl md:text-5xl">
+        {dict.menu}
+      </h1>
       <MenuSection
         title={dict.drinks}
         items={drinks}

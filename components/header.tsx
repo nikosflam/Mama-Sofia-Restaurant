@@ -43,18 +43,21 @@ export default function Header({ locale, name, menuLabel }: HeaderProps) {
       >
         <Link
           href={`/${locale}`}
-          className="font-heading text-xl font-bold tracking-tight"
+          className="font-heading text-xl font-bold tracking-tight rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
         >
           {name}
         </Link>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          <Link href={`/${locale}/menu`} className="font-medium hover:underline">
+          <Link
+            href={`/${locale}/menu`}
+            className="rounded-sm font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
+          >
             {menuLabel}
           </Link>
           <a
             href="tel:+302241601754"
-            className="font-medium hover:underline"
+            className="rounded-sm font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
           >
             +30 2241 601754
           </a>
@@ -66,7 +69,7 @@ export default function Header({ locale, name, menuLabel }: HeaderProps) {
                 lang={targetLocale}
                 hrefLang={targetLocale}
                 aria-current={locale === targetLocale ? "page" : undefined}
-                className="font-semibold hover:underline"
+                className="rounded-sm font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
               >
                 {label}
               </Link>
