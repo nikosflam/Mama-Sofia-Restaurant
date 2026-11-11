@@ -1,7 +1,15 @@
 {
-    "name": "Mama Sofia Anessis",
     "description": "Ποτά από Mama Sofia Anessis",
     "menu": "Μενού",
     "drinks": "Ποτά",
-    "dishes": "Πιάτα"
+    "dishes": "Πιάτα",
+    "weekdays": {
+        "monday": "Δευτέρα",
+        "tuesday": "Τρίτη",
+        "wednesday": "Τετάρτη",
+        "thursday": "Πέμπτη",
+        "friday": "Παρασκευή",
+        "saturday": "Σάββατο",
+        "sunday": "Κυριακή"
+    }
 }

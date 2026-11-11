@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EB_Garamond,Inter } from "next/font/google";
 import Header from "@/components/header";
 import { getDictionary } from "@/lib/dictionaries";
+import { site } from "@/lib/site";
 import "../globals.css";
   
 const ebGaramond = EB_Garamond({
@@ -15,8 +16,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Mama Sofia Anessis",
-  description: "Drinks by Mama Sofia Anessis",
+  title: site.name,
+  description: `Drinks by ${site.name}`,
 };
 
 export default async function RootLayout({
@@ -34,7 +35,6 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-sand text-charcoal font-body">
         <Header
           locale={locale}
-          name={dictionary.name}
           menuLabel={dictionary.menu}
         />
         {children}

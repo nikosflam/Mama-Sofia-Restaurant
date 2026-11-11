@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { i18n } from "@/lib/i18n";
+import { site } from "@/lib/site";
 
 type HeaderProps = {
   locale: string;
-  name: string;
   menuLabel: string;
 };
 
@@ -15,7 +15,7 @@ const languageOptions = [
   { locale: "en", label: "EN" },
 ] as const;
 
-export default function Header({ locale, name, menuLabel }: HeaderProps) {
+export default function Header({ locale, menuLabel }: HeaderProps) {
   const pathname = usePathname() ?? `/${locale}`;
 
   function getLanguageHref(
@@ -45,7 +45,7 @@ export default function Header({ locale, name, menuLabel }: HeaderProps) {
           href={`/${locale}`}
           className="font-heading text-xl font-bold tracking-tight rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
         >
-          {name}
+          {site.name}
         </Link>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -56,10 +56,10 @@ export default function Header({ locale, name, menuLabel }: HeaderProps) {
             {menuLabel}
           </Link>
           <a
-            href="tel:+302241601754"
+            href={`tel:${site.phone.e164}`}
             className="rounded-sm font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
           >
-            +30 2241 601754
+            {site.phone.display}
           </a>
           <div aria-label="Choose language" className="flex gap-3">
             {languageOptions.map(({ locale: targetLocale, label }) => (

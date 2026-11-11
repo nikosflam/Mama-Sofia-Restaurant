@@ -1,7 +1,15 @@
 {
-    "name": "Mama Sofia Anessis",
     "description": "Drinks by Mama Sofia Anessis",
     "menu": "Menu",
     "drinks": "Drinks",
-    "dishes": "Dishes"
+    "dishes": "Dishes",
+    "weekdays": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday"
+    }
 }
