@@ -5,7 +5,7 @@ import { getDictionary } from "@/lib/dictionaries";
 import "../globals.css";
   
 const ebGaramond = EB_Garamond({
-  variable: "--font-eb-garamond",
+    variable: "--font-eb-garamond",
   subsets: ["greek", "latin"],
 });
 
