@@ -1,6 +1,7 @@
 import { i18n } from "@/lib/i18n";
 import {notFound} from "next/navigation"; 
 import {getDictionary} from "@/lib/dictionaries";
+import { site } from "@/lib/site";
 
 
 export default async function Page({
@@ -16,7 +17,7 @@ export default async function Page({
 
   return (
     <div>
-      <h1>{dict.name}</h1>
+      <h1>{site.name}</h1>
       <p>{dict.description}</p>
       
     </div>
