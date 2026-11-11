@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { EB_Garamond,Inter } from "next/font/google";
 import Header from "@/components/header";
 import { getDictionary } from "@/lib/dictionaries";
 import "../globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
+  subsets: ["greek", "latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["greek", "latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Beerokouto",
-  description: "Drinks by Beerokouto",
+  title: "Mama Sofia Anessis",
+  description: "Drinks by Mama Sofia Anessis",
 };
 
 export default async function RootLayout({
@@ -29,9 +29,9 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${ebGaramond.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-sand text-charcoal font-body">
         <Header
           locale={locale}
           name={dictionary.name}
