@@ -1,8 +1,5 @@
-import { i18n } from "@/lib/i18n";
-import {notFound} from "next/navigation"; 
-import {getDictionary} from "@/lib/dictionaries";
-import { site } from "@/lib/site";
-
+import { getDictionary } from "@/lib/dictionaries";
+import VisitUs from "@/components/visit-us";
 
 export default async function Page({
   params,
@@ -10,16 +7,31 @@ export default async function Page({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (!i18n.locales.includes(locale)) {
-    notFound();
-  }
   const dict = await getDictionary(locale);
 
   return (
-    <div>
-      <h1>{site.name}</h1>
-      <p>{dict.description}</p>
-      
-    </div>
+    <main>
+      <section>
+        <h1>{dict.hero}</h1>
+        <p>Placeholder text.</p>
+      </section>
+      <section>
+        <h2>{dict.menuPreview}</h2>
+        <p>Placeholder text.</p>
+      </section>
+      <section>
+        <h2>{dict.about}</h2>
+        <p>Placeholder text.</p>
+      </section>
+      <section>
+        <h2>{dict.reviews}</h2>
+        <p>Placeholder text.</p>
+      </section>
+      <VisitUs locale={locale} dictionary={dict} />
+      <section>
+        <h2>{dict.events}</h2>
+        <p>Placeholder text.</p>
+      </section>
+    </main>
   );
 }
