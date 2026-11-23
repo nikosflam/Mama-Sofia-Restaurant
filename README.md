@@ -1,7 +1,6 @@
 Next tasks
 #	Task	How	Time
 
-4	Site config file	Create something like lib/site.ts holding the phone, address and opening hours, and use it in the header. One place for the owner to change.	30-45 min
 5	Build the Home page	Hero with next/image, hours, a menu preview, phone and address. Reviews only if real and sourced. Add the new strings to both dictionaries.	3-4 h
 6	Contact page (static)	Maps link, tel: link, hours, and a form with labels and autocomplete attributes. No backend yet.	2 h
 7	Per-language metadata	Look up generateMetadata, so title and description change with the language, plus alternates for hreflang.	1 h
