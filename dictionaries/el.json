@@ -1,6 +1,16 @@
 {
     "description": "Ποτά από Mama Sofia Anessis",
     "menu": "Μενού",
+    "hero": "Καλώς ήρθατε",
+    "menuPreview": "Μενού",
+    "about": "Σχετικά",
+    "reviews": "Κριτικές",
+    "visitUs": "Επισκεφθείτε μας",
+    "phone": "Τηλέφωνο",
+    "address": "Διεύθυνση",
+    "mapLink": "Άνοιγμα στους Χάρτες Google",
+    "openingHours": "Ωράριο",
+    "events": "Εκδηλώσεις",
     "drinks": "Ποτά",
     "dishes": "Πιάτα",
     "weekdays": {
