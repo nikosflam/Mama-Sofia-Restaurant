@@ -1,7 +1,8 @@
 {
     "description": "Drinks by Mama Sofia Anessis",
     "menu": "Menu",
-    "hero": "Welcome",
+    "heroTitle": "Welcome to Mama Sofia Anessis",
+    "heroCta": "View our menu",
     "heroImageAlt": "Lit stone facade of Mama Sofia Anessis with outdoor dining",
     "menuPreview": "Menu Preview",
     "about": "About",
