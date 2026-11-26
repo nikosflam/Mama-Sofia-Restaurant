@@ -38,7 +38,7 @@ export default function VisitUs({ locale, dictionary }: VisitUsProps) {
     : null;
 
   return (
-    <section>
+    <section className="text-center">
       <h2>{dictionary.visitUs}</h2>
 
       <p>

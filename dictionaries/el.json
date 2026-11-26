@@ -1,7 +1,9 @@
 {
     "description": "Ποτά από Mama Sofia Anessis",
     "menu": "Μενού",
-    "hero": "Καλώς ήρθατε",
+    "heroTitle": "Kαλώς ήρθατε στο Mama Sofia Anessis",
+    "heroCta": "Δείτε το μενού",
+    "heroImageAlt": "Φωτισμένη πέτρινη πρόσοψη του Mama Sofia Anessis με τραπεζοκαθίσματα σε εξωτερικό χώρο",
     "menuPreview": "Μενού",
     "about": "Σχετικά",
     "reviews": "Κριτικές",
