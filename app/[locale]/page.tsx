@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import About from "@/components/about";
 import MenuPreview from "@/components/menu-preview";
 import VisitUs from "@/components/visit-us";
 
@@ -41,10 +42,7 @@ export default async function Page({
         </div>
       </section>
       <MenuPreview locale={locale} dictionary={dict} />
-      <section className="text-center">
-        <h2>{dict.about}</h2>
-        <p>Placeholder text.</p>
-      </section>
+      <About locale={locale} dictionary={dict} />
       <section className="text-center">
         <h2>{dict.reviews}</h2>
         <p>Placeholder text.</p>
