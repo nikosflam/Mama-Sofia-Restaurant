@@ -1,0 +1,77 @@
+import Image from "next/image";
+import Link from "next/link";
+import menuData from "@/data/menu.json";
+import { createCurrencyFormatter } from "@/lib/currency";
+import type { Locale } from "@/lib/dictionaries";
+import type { Dish } from "@/types/menu";
+
+type MenuPreviewProps = {
+  locale: Locale;
+  dictionary: {
+    menuPreview: string;
+    menuPreviewDescription: string;
+    menuPreviewCta: string;
+  };
+};
+
+const previewItems = (menuData as Dish[]).filter((item) => item.featured);
+
+export default function MenuPreview({
+  locale,
+  dictionary,
+}: MenuPreviewProps) {
+  if (previewItems.length === 0) {
+    return null;
+  }
+
+  const currencyFormatter = createCurrencyFormatter(locale);
+
+  return (
+    <section id="menu-preview" className="bg-white py-16 md:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <header className="mb-8 text-center sm:mb-10">
+          <h2 className="font-heading text-3xl sm:text-4xl">
+            {dictionary.menuPreview}
+          </h2>
+          <p className="mt-2">{dictionary.menuPreviewDescription}</p>
+        </header>
+
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {previewItems.map((item) => (
+            <li
+              key={item.id}
+              className="rounded-sm border border-wood/20 bg-sand p-6 text-center"
+            >
+              {item.photo && (
+                <Image
+                  src={item.photo}
+                  alt={item.name[locale]}
+                  width={640}
+                  height={480}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="mb-4 aspect-[4/3] w-full rounded-sm object-cover"
+                />
+              )}
+              <h3 className="font-heading text-xl sm:text-2xl">
+                {item.name[locale]}
+              </h3>
+              <p className="mt-2">{item.description[locale]}</p>
+              <p className="mt-4 font-semibold">
+                {currencyFormatter.format(item.price)}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 text-center">
+          <Link
+            href={`/${locale}/menu`}
+            className="inline-flex rounded-sm bg-olive px-5 py-3 font-semibold text-sand hover:bg-olive/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
+          >
+            {dictionary.menuPreviewCta}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
