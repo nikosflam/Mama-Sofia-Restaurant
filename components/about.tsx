@@ -1,15 +1,27 @@
+"use client";
+
 import Image from "next/image";
 import { brothers, familyStory } from "@/data/about";
+import { useState } from "react";
+import type { BrotherId } from "@/data/about";
 import type { Locale } from "@/lib/dictionaries";
 
 type AboutProps = {
   locale: Locale;
   dictionary: {
     about: string;
+    chooseBrother: string;
   };
 };
 
 export default function About({ locale, dictionary }: AboutProps) {
+  const [selectedId, setSelectedId] = useState<BrotherId>("dimitris");
+  const selectedBrother = brothers.find((brother) => brother.id === selectedId);
+
+  if (!selectedBrother) {
+    throw new Error(`No About data found for brother "${selectedId}".`);
+  }
+
   return (
     <section id="about" className="bg-sand py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -17,31 +29,50 @@ export default function About({ locale, dictionary }: AboutProps) {
           {dictionary.about}
         </h2>
 
-        <ul className="grid gap-8 md:grid-cols-2">
+        <div
+          role="group"
+          aria-label={dictionary.chooseBrother}
+          className="mb-6 flex justify-center gap-3"
+        >
           {brothers.map((brother) => (
-            <li
+            <button
               key={brother.id}
-              className="overflow-hidden rounded-sm border border-wood/20 bg-white"
+              type="button"
+              aria-pressed={selectedId === brother.id}
+              aria-controls="selected-brother"
+              onClick={() => setSelectedId(brother.id)}
+              className={`rounded-sm border px-5 py-3 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand ${
+                selectedId === brother.id
+                  ? "border-olive bg-olive text-sand"
+                  : "border-wood/20 bg-white text-charcoal hover:border-olive"
+              }`}
             >
-              <Image
-                src={brother.photo}
-                alt={brother.photoAlt[locale]}
-                width={400}
-                height={500}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="aspect-[4/5] w-full object-cover object-top"
-              />
-              <div className="p-6">
-                <h3 className="font-heading text-2xl">{brother.name}</h3>
-                <div className="mt-3 space-y-4">
-                  {brother.story[locale].map((paragraph, index) => (
-                    <p key={`${brother.id}-story-${index}`}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
-            </li>
+              {brother.name}
+            </button>
           ))}
-        </ul>
+        </div>
+
+        <article
+          id="selected-brother"
+          className="grid overflow-hidden rounded-sm border border-wood/20 bg-white md:min-h-[36rem] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+        >
+          <Image
+            src={selectedBrother.photo}
+            alt={selectedBrother.photoAlt[locale]}
+            width={1000}
+            height={1333}
+            sizes="(min-width: 768px) 40vw, calc(100vw - 3rem)"
+            className="aspect-[4/5] w-full object-cover object-top md:h-full md:aspect-auto"
+          />
+          <div className="p-6 sm:p-8">
+            <h3 className="font-heading text-2xl">{selectedBrother.name}</h3>
+            <div className="mt-4 space-y-4">
+              {selectedBrother.story[locale].map((paragraph, index) => (
+                <p key={`${selectedBrother.id}-story-${index}`}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </article>
 
         <div className="mx-auto mt-10 max-w-3xl space-y-4 text-center text-lg leading-relaxed">
           {familyStory[locale].map((paragraph, index) => (

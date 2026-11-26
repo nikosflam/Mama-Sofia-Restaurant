@@ -21,8 +21,8 @@ export const brothers = [
     name: "Dimitris",
     photo: "/Dimitris.jpg",
     photoAlt: {
-      en: "Portrait of Dimitris",
-      el: "Πορτρέτο του Δημήτρη",
+      en: "Dimitris in a cap and teal apron, holding a beer can and pointing toward it.",
+      el: "Ο Δημήτρης με καπέλο και πετρόλ ποδιά, κρατά ένα κουτάκι μπύρας και δείχνει προς αυτό.",
     },
     story: {
       en: [
@@ -40,8 +40,8 @@ export const brothers = [
     name: "Sotiris",
     photo: "/Sotiris.jpg",
     photoAlt: {
-      en: "Portrait of Sotiris",
-      el: "Πορτρέτο του Σωτήρη",
+      en: "Sotiris wearing glasses, a pink shirt and a patterned apron, holding two beer cans.",
+      el: "Ο Σωτήρης με γυαλιά, ροζ μπλούζα και ποδιά με σχέδια, κρατά δύο κουτάκια μπύρας.",
     },
     story: {
       en: [
