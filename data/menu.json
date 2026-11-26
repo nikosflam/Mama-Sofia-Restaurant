@@ -25,6 +25,7 @@
         },
         "price": 18.9,
         "category": "dish",
+        "featured": true,
         "allergens": []
     },
     {
@@ -39,6 +40,7 @@
         },
         "price": 11.9,
         "category": "dish",
+        "featured": true,
         "allergens": []
     },
     {
@@ -53,6 +55,7 @@
         },
         "price": 17.9,
         "category": "dish",
-        "allergens": []
+        "featured": true,   
+        "allergens": [] 
     }
 ]

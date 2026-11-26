@@ -1,4 +1,5 @@
 import menuData from "@/data/menu.json";
+import { createCurrencyFormatter } from "@/lib/currency";
 import { getDictionary, hasLocale, type Locale } from "@/lib/dictionaries";
 import { notFound } from "next/navigation";
 import type { Dish } from "@/types/menu";
@@ -59,13 +60,7 @@ export default async function Page({
   const menu = menuData as Dish[];
   const drinks = menu.filter((item) => item.category === "drink");
   const dishes = menu.filter((item) => item.category === "dish");
-  const currencyFormatter = new Intl.NumberFormat(
-    locale === "el" ? "el-GR" : "en-GB",
-    {
-      style: "currency",
-      currency: "EUR",
-    },
-  );
+  const currencyFormatter = createCurrencyFormatter(locale);
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
