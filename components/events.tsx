@@ -1,0 +1,160 @@
+import Image from "next/image";
+import eventsData from "@/data/events.json";
+import type { Locale } from "@/lib/dictionaries";
+import type { Event } from "@/types/event";
+
+type EventsProps = {
+  finished: string;
+  locale: Locale;
+  pastEvents: string;
+  title: string;
+};
+
+const events = eventsData as Event[];
+
+function getTodayInAthens(): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Athens",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const getPart = (type: "year" | "month" | "day") => {
+    const value = parts.find((part) => part.type === type)?.value;
+    if (!value) {
+      throw new Error(`Unable to determine ${type} in the Europe/Athens date.`);
+    }
+    return value;
+  };
+
+  return `${getPart("year")}-${getPart("month")}-${getPart("day")}`;
+}
+
+type EventCardProps = {
+  centered?: boolean;
+  dateFormatter: Intl.DateTimeFormat;
+  event: Event;
+  finished: string;
+  locale: Locale;
+  past?: boolean;
+};
+
+function EventCard({
+  dateFormatter,
+  event,
+  finished,
+  locale,
+  past = false,
+  centered = false,
+}: EventCardProps) {
+  const Heading = past ? "h4" : "h3";
+
+  return (
+    <li
+      className={`rounded-sm border border-wood/20 bg-sand p-6 ${
+        past ? "text-wood" : "text-charcoal"
+      } ${centered ? "md:col-span-2 md:mx-auto md:w-full md:max-w-xl" : ""}`}
+    >
+      <div className={`grid gap-6 ${event.photo ? "md:grid-cols-3" : ""}`}>
+        {event.photo && (
+          <div className="flex justify-center md:col-span-1">
+            <Image
+              src={event.photo}
+              alt={event.photoAlt[locale]}
+              width={event.photoWidth}
+              height={event.photoHeight}
+              sizes="(min-width: 768px) 160px, (min-width: 384px) 308px, calc(100vw - 5rem)"
+              className="mx-auto h-auto max-h-96 w-auto max-w-full rounded-sm"
+            />
+          </div>
+        )}
+        <div className={event.photo ? "md:col-span-2" : ""}>
+          <div className="flex items-start justify-between gap-4">
+            <Heading className="font-heading text-xl sm:text-2xl">
+              {event.title[locale]}
+            </Heading>
+            {past && (
+              <span className="shrink-0 rounded-sm bg-olive px-2 py-1 text-sm font-semibold text-sand">
+                {finished}
+              </span>
+            )}
+          </div>
+          <time dateTime={event.date} className="mt-2 block">
+            {dateFormatter.format(new Date(`${event.date}T00:00:00.000Z`))}
+          </time>
+          <p className="mt-3">{event.text[locale]}</p>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export default function Events({
+  finished,
+  locale,
+  pastEvents: pastEventsTitle,
+  title,
+}: EventsProps) {
+  const todayInAthens = getTodayInAthens();
+  const upcomingEvents = events
+    .filter((event) => event.date >= todayInAthens)
+    .sort((first, second) => first.date.localeCompare(second.date));
+  const pastEvents = events
+    .filter((event) => event.date < todayInAthens)
+    .sort((first, second) => second.date.localeCompare(first.date))
+    .slice(0, 3);
+
+  if (upcomingEvents.length === 0 && pastEvents.length === 0) {
+    return null;
+  }
+
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
+
+  return (
+    <section className="bg-white py-16 md:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <h2 className="mb-8 text-center font-heading text-3xl sm:text-4xl">
+          {title}
+        </h2>
+        {upcomingEvents.length > 0 && (
+          <ul className="grid gap-6 md:grid-cols-2">
+            {upcomingEvents.map((event) => (
+              <EventCard
+                key={event.id}
+                dateFormatter={dateFormatter}
+                event={event}
+                finished={finished}
+                locale={locale}
+                centered={upcomingEvents.length === 1}
+              />
+            ))}
+          </ul>
+        )}
+        {pastEvents.length > 0 && (
+          <>
+            <h3 className="mb-6 mt-10 text-center font-heading text-2xl sm:text-3xl">
+              {pastEventsTitle}
+            </h3>
+            <ul className="grid gap-6 md:grid-cols-2">
+              {pastEvents.map((event) => (
+                <EventCard
+                  key={event.id}
+                  dateFormatter={dateFormatter}
+                  event={event}
+                  finished={finished}
+                  locale={locale}
+                  centered={pastEvents.length === 1}
+                  past
+                />
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

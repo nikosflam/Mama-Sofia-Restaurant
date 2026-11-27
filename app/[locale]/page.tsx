@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import About from "@/components/about";
+import Events from "@/components/events";
 import MenuPreview from "@/components/menu-preview";
 import Reviews from "@/components/reviews";
 import VisitUs from "@/components/visit-us";
@@ -46,10 +47,12 @@ export default async function Page({
       <About locale={locale} dictionary={dict} />
       <Reviews title={dict.reviewsTitle} />
       <VisitUs locale={locale} dictionary={dict} />
-      <section className="text-center">
-        <h2>{dict.events}</h2>
-        <p>Placeholder text.</p>
-      </section>
+      <Events
+        locale={locale}
+        title={dict.events}
+        pastEvents={dict.pastEvents}
+        finished={dict.finished}
+      />
     </main>
   );
 }
