@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "quote": "One of the best restaurants in Rhodes Old Town! We absolutely loved this place. The food is amazing, the quality is excellent, and the flavors and combinations are really unique and creative.",
+    "author": "Michael D.",
+    "source": "google",
+    "rating": 5,
+    "language": "en"
+  },
+  {
+    "id": "2",
+    "quote": "Tonight was one of those rare experiences where everything just clicked. The food was stunning to look at, and even better to taste. Bold, surprising combinations that just worked. Service was warm, attentive, and genuinely enthusiastic. And what really sets this place apart is the beer selection. All beers are from Greece and cover every possible taste. And the owners truly know their stuff - I mentioned what I like and the suggestions were spot on, so thoughtful. The whole place just hums with an easy, welcoming energy. Hands down, one of the best meals and beer experiences I've had in a long time. 10/10!",
+    "author": "Maria",
+    "source": "google",
+    "rating": 5,
+    "language": "en"
+  },
+  {
+    "id": "3",
+    "quote": "Amazing dinner experience! 🍝🥩 We had a fantastic dinner here! The highlight was definitely the pasta with Japanese-inspired flavors, topped with Wagyu beef and baked in the oven — absolutely delicious and something really unique. The combination of flavors was incredible, and it was easily one of the best dishes we had. The rest of the food was great as well, especially the Gyros, which was full of flavor and cooked perfectly. Everything we tried was fresh and tasty, and the overall experience was excellent. Definitely worth visiting if you’re in Rhodes! Highly recommended. ⭐️⭐️⭐️⭐️⭐️",
+    "author": "Ahmed A.",
+    "source": "google",
+    "rating": 5,
+    "language": "en"
+  }
+]

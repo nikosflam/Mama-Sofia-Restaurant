@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import About from "@/components/about";
 import MenuPreview from "@/components/menu-preview";
+import Reviews from "@/components/reviews";
 import VisitUs from "@/components/visit-us";
 
 export default async function Page({
@@ -43,10 +44,7 @@ export default async function Page({
       </section>
       <MenuPreview locale={locale} dictionary={dict} />
       <About locale={locale} dictionary={dict} />
-      <section className="text-center">
-        <h2>{dict.reviews}</h2>
-        <p>Placeholder text.</p>
-      </section>
+      <Reviews title={dict.reviewsTitle} />
       <VisitUs locale={locale} dictionary={dict} />
       <section className="text-center">
         <h2>{dict.events}</h2>
