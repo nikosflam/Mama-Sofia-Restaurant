@@ -35,7 +35,9 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-sand text-charcoal font-body">
         <Header
           locale={locale}
+          mainNavigationLabel={dictionary.mainNavigation}
           menuLabel={dictionary.menu}
+          chooseLanguageLabel={dictionary.chooseLanguage}
         />
         {children}
       </body>
