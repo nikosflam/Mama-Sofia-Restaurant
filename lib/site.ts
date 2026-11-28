@@ -17,6 +17,13 @@ export type OpeningHours = {
   }[];
 };
 
+export type SocialId = "instagram" | "untappd" | "tripadvisor";
+
+export type SocialUrl = {
+  id: SocialId;
+  url: string;
+};
+
 export const site = {
   name: "Mama Sofia Anessis",
   phone: {
@@ -28,11 +35,14 @@ export const site = {
     el: "Οδός Ορφέως 28, Παλιά Πόλη, Ρόδος 85 100",
   } satisfies LocalizedText,
   mapUrl: "https://www.google.gr/maps/place/%CE%9C%CE%B1%CE%BC%CE%AC+%CE%A3%CE%BF%CF%86%CE%AF%CE%B1/@36.4436104,28.2226686,15z/data=!4m6!3m5!1s0x149561e95418823d:0x50e3a1d86a6377bb!8m2!3d36.4441769!4d28.2235168!16s%2Fg%2F1tfdv71t?entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
-  socialUrls: {
-    instagram: "https://www.instagram.com/beerokouto/",
-    untappd: "https://untappd.com/v/beerokouto/11943164",
-    tripadvisor:"https://www.tripadvisor.com/Restaurant_Review-g635613-d24994169-Reviews-Mama_Sofia_Restaurant-Rhodes_Town_Rhodes_Dodecanese_South_Aegean.html"
-  },
+  socialUrls: [
+    { id: "instagram", url: "https://www.instagram.com/beerokouto/" },
+    { id: "untappd", url: "https://untappd.com/v/beerokouto/11943164" },
+    {
+      id: "tripadvisor",
+      url: "https://www.tripadvisor.com/Restaurant_Review-g635613-d24994169-Reviews-Mama_Sofia_Restaurant-Rhodes_Town_Rhodes_Dodecanese_South_Aegean.html",
+    },
+  ] satisfies SocialUrl[],
   openingHours: [
     { day: "monday", periods: [{ opensAt: "11:00", closesAt: "23:00" }] },
     { day: "tuesday", periods: [{ opensAt: "11:00", closesAt: "23:00" }] },

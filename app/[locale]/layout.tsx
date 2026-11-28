@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { EB_Garamond,Inter } from "next/font/google";
+import { notFound } from "next/navigation";
+import Footer from "@/components/footer";
 import Header from "@/components/header";
-import { getDictionary } from "@/lib/dictionaries";
+import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { site } from "@/lib/site";
 import "../globals.css";
   
@@ -24,7 +26,12 @@ export default async function RootLayout({
   children,
   params,
 }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
+  const { locale: requestedLocale } = await params;
+  if (!hasLocale(requestedLocale)) {
+    notFound();
+  }
+
+  const locale = requestedLocale;
   const dictionary = await getDictionary(locale);
 
   return (
@@ -42,6 +49,10 @@ export default async function RootLayout({
           closeMenu={dictionary.closeMenu}
         />
         {children}
+        <Footer
+          locale={locale}
+          dictionary={dictionary}
+        />
       </body>
     </html>
   );
