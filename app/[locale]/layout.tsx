@@ -38,6 +38,8 @@ export default async function RootLayout({
           mainNavigationLabel={dictionary.mainNavigation}
           menuLabel={dictionary.menu}
           chooseLanguageLabel={dictionary.chooseLanguage}
+          openMenu={dictionary.openMenu}
+          closeMenu={dictionary.closeMenu}
         />
         {children}
       </body>

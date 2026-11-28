@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { i18n } from "@/lib/i18n";
@@ -10,6 +11,8 @@ type HeaderProps = {
   mainNavigationLabel: string;
   menuLabel: string;
   chooseLanguageLabel: string;
+  openMenu: string;
+  closeMenu: string;
 };
 
 const languageOptions = [
@@ -18,15 +21,20 @@ const languageOptions = [
 ] as const;
 
 const homeLinkInteractionClasses =
-  "hover:text-sand focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal";
+  "focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal";
+const homePanelLinkInteractionClasses =
+  "md:text-sand focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-white md:focus-visible:ring-white md:focus-visible:ring-offset-charcoal";
+const mobileNavSeparatorClasses =
+  "border-b border-charcoal/15 pb-3 md:border-b-0 md:pb-0";
 
 function getNavLinkClassName(
   isHome: boolean,
   classes: string,
   defaultFocusClasses: string,
+  homeFocusClasses = homeLinkInteractionClasses,
 ) {
   return `${classes} rounded-sm focus-visible:outline-none focus-visible:ring-2 ${
-    isHome ? homeLinkInteractionClasses : defaultFocusClasses
+    isHome ? homeFocusClasses : defaultFocusClasses
   }`;
 }
 
@@ -35,9 +43,72 @@ export default function Header({
   mainNavigationLabel,
   menuLabel,
   chooseLanguageLabel,
+  openMenu: openMenuLabel,
+  closeMenu: closeMenuLabel,
 }: HeaderProps) {
   const pathname = usePathname() ?? `/${locale}`;
   const isHome = pathname === `/${locale}`;
+  const [open, setOpen] = useState(false);
+  const previousPathname = useRef(pathname);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) {
+      return;
+    }
+
+    previousPathname.current = pathname;
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const scrollY = window.scrollY;
+    const previousBodyPosition = document.body.style.position;
+    const previousBodyTop = document.body.style.top;
+    const previousBodyWidth = document.body.style.width;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousBodyOverflow;
+      document.body.style.position = previousBodyPosition;
+      document.body.style.top = previousBodyTop;
+      document.body.style.width = previousBodyWidth;
+      window.scrollTo(0, scrollY);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      return;
+    }
+
+    if (wasOpen.current) {
+      wasOpen.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [open]);
+
+  function closeMenu() {
+    setOpen(false);
+  }
 
   function getLanguageHref(
     targetLocale: (typeof languageOptions)[number]["locale"],
@@ -66,36 +137,93 @@ export default function Header({
     >
       <nav
         aria-label={mainNavigationLabel}
-        className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+        className="mx-auto max-w-6xl px-4 py-4 sm:px-6 md:flex md:items-center md:justify-between"
       >
-        <Link
-          href={`/${locale}`}
-          className={getNavLinkClassName(
-            isHome,
-            "font-heading text-xl font-bold tracking-tight",
-            "focus-visible:ring-terracotta focus-visible:ring-offset-2",
-          )}
-        >
-          {site.name}
-        </Link>
-
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <div className="flex items-center justify-between">
           <Link
-            href={`/${locale}/menu`}
+            href={`/${locale}`}
+            onClick={closeMenu}
             className={getNavLinkClassName(
               isHome,
-              "font-medium hover:underline",
+              "font-heading text-xl font-bold tracking-tight",
+              "focus-visible:ring-terracotta focus-visible:ring-offset-2",
+            )}
+          >
+            {site.name}
+          </Link>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((isOpen) => !isOpen)}
+            className={
+              open
+                ? "fixed right-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 sm:right-6 md:hidden"
+                : getNavLinkClassName(
+                    isHome,
+                    "inline-flex h-10 w-10 items-center justify-center md:hidden",
+                    "focus-visible:ring-olive focus-visible:ring-offset-2",
+                  )
+            }
+          >
+            <span className="sr-only">
+              {open ? closeMenuLabel : openMenuLabel}
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="h-6 w-6"
+            >
+              <path
+                d={
+                  open
+                    ? "M6 6l12 12M18 6L6 18"
+                    : "M4 6h16M4 12h16M4 18h16"
+                }
+              />
+            </svg>
+          </button>
+        </div>
+
+        {open && (
+          <div
+            aria-hidden="true"
+            onClick={closeMenu}
+            className="fixed inset-0 z-20 bg-charcoal/40 md:hidden"
+          />
+        )}
+
+        <div
+          id="mobile-menu"
+          className={`fixed inset-y-0 right-0 z-30 flex w-72 max-w-[85vw] flex-col gap-3 overflow-y-auto bg-white px-6 pb-4 pt-20 text-sm text-charcoal shadow-xl transition-[transform,translate,visibility] duration-300 motion-reduce:transition-none ${
+            open ? "visible translate-x-0" : "invisible translate-x-full"
+          } md:static md:mt-0 md:w-auto md:max-w-none md:flex-row md:items-center md:gap-x-5 md:gap-y-2 md:overflow-visible md:bg-transparent md:px-0 md:py-0 md:pt-0 md:text-inherit md:shadow-none md:transition-none md:visible md:translate-x-0`}
+        >
+          <Link
+            href={`/${locale}/menu`}
+            onClick={closeMenu}
+            className={getNavLinkClassName(
+              isHome,
+              `font-medium hover:underline ${mobileNavSeparatorClasses}`,
               "focus-visible:ring-olive focus-visible:ring-offset-2",
+              homePanelLinkInteractionClasses,
             )}
           >
             {menuLabel}
           </Link>
           <a
             href={`tel:${site.phone.e164}`}
+            onClick={closeMenu}
             className={getNavLinkClassName(
               isHome,
-              "font-medium hover:underline",
+              `font-medium hover:underline ${mobileNavSeparatorClasses}`,
               "focus-visible:ring-olive focus-visible:ring-offset-2",
+              homePanelLinkInteractionClasses,
             )}
           >
             {site.phone.display}
@@ -103,12 +231,13 @@ export default function Header({
           <div
             role="group"
             aria-label={chooseLanguageLabel}
-            className="flex gap-3"
+            className={`flex gap-3 ${mobileNavSeparatorClasses}`}
           >
             {languageOptions.map(({ locale: targetLocale, label }) => (
               <Link
                 key={targetLocale}
                 href={getLanguageHref(targetLocale)}
+                onClick={closeMenu}
                 lang={targetLocale}
                 hrefLang={targetLocale}
                 aria-current={locale === targetLocale ? "page" : undefined}
@@ -116,6 +245,7 @@ export default function Header({
                   isHome,
                   "font-semibold hover:underline",
                   "focus-visible:ring-terracotta focus-visible:ring-offset-2",
+                  homePanelLinkInteractionClasses,
                 )}
               >
                 {label}
