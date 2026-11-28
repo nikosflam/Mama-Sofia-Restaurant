@@ -31,6 +31,10 @@ export default async function Page({
           priority
           sizes="100vw"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-charcoal/70 via-charcoal/30 to-transparent"
+        />
         <div className="absolute inset-0 flex flex-col items-start justify-end gap-4 bg-linear-to-t from-charcoal/80 to-charcoal/10 px-6 py-8 sm:px-10">
           <h1 className="font-heading text-[clamp(1.75rem,5vw,3.5rem)] text-sand">
             {dict.heroTitle}

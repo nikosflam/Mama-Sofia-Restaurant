@@ -7,7 +7,9 @@ import { site } from "@/lib/site";
 
 type HeaderProps = {
   locale: string;
+  mainNavigationLabel: string;
   menuLabel: string;
+  chooseLanguageLabel: string;
 };
 
 const languageOptions = [
@@ -15,8 +17,27 @@ const languageOptions = [
   { locale: "en", label: "EN" },
 ] as const;
 
-export default function Header({ locale, menuLabel }: HeaderProps) {
+const homeLinkInteractionClasses =
+  "hover:text-sand focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal";
+
+function getNavLinkClassName(
+  isHome: boolean,
+  classes: string,
+  defaultFocusClasses: string,
+) {
+  return `${classes} rounded-sm focus-visible:outline-none focus-visible:ring-2 ${
+    isHome ? homeLinkInteractionClasses : defaultFocusClasses
+  }`;
+}
+
+export default function Header({
+  locale,
+  mainNavigationLabel,
+  menuLabel,
+  chooseLanguageLabel,
+}: HeaderProps) {
   const pathname = usePathname() ?? `/${locale}`;
+  const isHome = pathname === `/${locale}`;
 
   function getLanguageHref(
     targetLocale: (typeof languageOptions)[number]["locale"],
@@ -36,14 +57,24 @@ export default function Header({ locale, menuLabel }: HeaderProps) {
   }
 
   return (
-    <header className="w-full border-b border-black/10 bg-white">
+    <header
+      className={
+        isHome
+          ? "absolute inset-x-0 top-0 z-20 text-sand"
+          : "w-full border-b border-black/10 bg-white text-charcoal"
+      }
+    >
       <nav
-        aria-label="Main navigation"
+        aria-label={mainNavigationLabel}
         className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6"
       >
         <Link
           href={`/${locale}`}
-          className="font-heading text-xl font-bold tracking-tight rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
+          className={getNavLinkClassName(
+            isHome,
+            "font-heading text-xl font-bold tracking-tight",
+            "focus-visible:ring-terracotta focus-visible:ring-offset-2",
+          )}
         >
           {site.name}
         </Link>
@@ -51,17 +82,29 @@ export default function Header({ locale, menuLabel }: HeaderProps) {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <Link
             href={`/${locale}/menu`}
-            className="rounded-sm font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
+            className={getNavLinkClassName(
+              isHome,
+              "font-medium hover:underline",
+              "focus-visible:ring-olive focus-visible:ring-offset-2",
+            )}
           >
             {menuLabel}
           </Link>
           <a
             href={`tel:${site.phone.e164}`}
-            className="rounded-sm font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
+            className={getNavLinkClassName(
+              isHome,
+              "font-medium hover:underline",
+              "focus-visible:ring-olive focus-visible:ring-offset-2",
+            )}
           >
             {site.phone.display}
           </a>
-          <div aria-label="Choose language" className="flex gap-3">
+          <div
+            role="group"
+            aria-label={chooseLanguageLabel}
+            className="flex gap-3"
+          >
             {languageOptions.map(({ locale: targetLocale, label }) => (
               <Link
                 key={targetLocale}
@@ -69,7 +112,11 @@ export default function Header({ locale, menuLabel }: HeaderProps) {
                 lang={targetLocale}
                 hrefLang={targetLocale}
                 aria-current={locale === targetLocale ? "page" : undefined}
-                className="rounded-sm font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
+                className={getNavLinkClassName(
+                  isHome,
+                  "font-semibold hover:underline",
+                  "focus-visible:ring-terracotta focus-visible:ring-offset-2",
+                )}
               >
                 {label}
               </Link>
