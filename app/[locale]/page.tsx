@@ -6,6 +6,7 @@ import About from "@/components/about";
 import Events from "@/components/events";
 import MenuPreview from "@/components/menu-preview";
 import Reviews from "@/components/reviews";
+import SocialLinks from "@/components/social-links";
 import VisitUs from "@/components/visit-us";
 
 export default async function Page({
@@ -47,6 +48,9 @@ export default async function Page({
           </Link>
         </div>
       </section>
+      <div className="mx-auto flex max-w-6xl justify-end px-4 py-4 sm:px-6">
+        <SocialLinks />
+      </div>
       <MenuPreview locale={locale} dictionary={dict} />
       <About locale={locale} dictionary={dict} />
       <Reviews title={dict.reviewsTitle} />
