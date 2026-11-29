@@ -1,5 +1,7 @@
 import type { LocalizedText } from "@/types/menu";
 
+export const siteUrl = "https://example.com";
+
 export type Weekday =
   | "monday"
   | "tuesday"

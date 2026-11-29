@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { EB_Garamond,Inter } from "next/font/google";
+import { EB_Garamond, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
-import { site } from "@/lib/site";
+import { getLocalizedAlternates } from "@/lib/metadata";
+import { site, siteUrl } from "@/lib/site";
 import "../globals.css";
   
 const ebGaramond = EB_Garamond({
-    variable: "--font-eb-garamond",
+  variable: "--font-eb-garamond",
   subsets: ["greek", "latin"],
 });
 
@@ -17,10 +18,42 @@ const inter = Inter({
   subsets: ["greek", "latin"],
 });
 
-export const metadata: Metadata = {
-  title: site.name,
-  description: `Drinks by ${site.name}`,
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) {
+    notFound();
+  }
+
+  const dictionary = await getDictionary(locale);
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: dictionary.title,
+      template: `%s | ${dictionary.title}`,
+    },
+    description: dictionary.description,
+    openGraph: {
+      title: dictionary.title,
+      description: dictionary.description,
+      locale: locale === "el" ? "el_GR" : "en_US",
+      siteName: site.name,
+      type: "website",
+      images: [
+        {
+          url: "/AnessisHeroOpenGraph.jpg",
+          width: 1200,
+          height: 629,
+          alt: dictionary.heroImageAlt,
+        },
+      ],
+    },
+    alternates: getLocalizedAlternates(locale, ""),
+  };
+}
 
 export default async function RootLayout({
   children,
