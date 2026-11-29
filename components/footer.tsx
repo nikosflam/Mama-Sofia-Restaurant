@@ -9,6 +9,7 @@ type FooterProps = {
   dictionary: {
     allRightsReserved: string;
     footerCredit: string;
+    contact: string;
     events: string;
     footerHome: string;
     footerNavigation: string;
@@ -39,6 +40,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
     { href: `/${locale}`, label: dictionary.footerHome },
     { href: `/${locale}#about`, label: dictionary.about },
     { href: `/${locale}/menu`, label: dictionary.menu },
+    { href: `/${locale}/contact`, label: dictionary.contact },
     { href: `/${locale}#visit-us`, label: dictionary.visitUs },
     { href: `/${locale}#events`, label: dictionary.events },
   ];
