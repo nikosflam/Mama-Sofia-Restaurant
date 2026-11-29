@@ -10,6 +10,7 @@ type HeaderProps = {
   locale: string;
   mainNavigationLabel: string;
   menuLabel: string;
+  contactLabel: string;
   chooseLanguageLabel: string;
   openMenu: string;
   closeMenu: string;
@@ -42,6 +43,7 @@ export default function Header({
   locale,
   mainNavigationLabel,
   menuLabel,
+  contactLabel,
   chooseLanguageLabel,
   openMenu: openMenuLabel,
   closeMenu: closeMenuLabel,
@@ -215,6 +217,18 @@ export default function Header({
             )}
           >
             {menuLabel}
+          </Link>
+          <Link
+            href={`/${locale}/contact`}
+            onClick={closeMenu}
+            className={getNavLinkClassName(
+              isHome,
+              `font-medium hover:underline ${mobileNavSeparatorClasses}`,
+              "focus-visible:ring-olive focus-visible:ring-offset-2",
+              homePanelLinkInteractionClasses,
+            )}
+          >
+            {contactLabel}
           </Link>
           <a
             href={`tel:${site.phone.e164}`}

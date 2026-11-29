@@ -1,3 +1,4 @@
+import OpeningHoursContent from "@/components/opening-hours-content";
 import { groupOpeningHours } from "@/lib/hours";
 import type { Locale } from "@/lib/dictionaries";
 import { site, type Weekday } from "@/lib/site";
@@ -65,21 +66,10 @@ export default function VisitUs({ locale, dictionary }: VisitUsProps) {
           <div>
             <dt className="font-semibold">{dictionary.openingHours}</dt>
             <dd className="mt-2">
-              {hours.type === "none" ? (
-                dictionary.hoursUnavailable
-              ) : hours.type === "range" ? (
-                <>
-                  {hours.days}: {hours.periods}
-                </>
-              ) : (
-                <ul className="space-y-1">
-                  {hours.entries.map((entry) => (
-                    <li key={entry.day}>
-                      {entry.day}: {entry.periods}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <OpeningHoursContent
+                summary={hours}
+                unavailableLabel={dictionary.hoursUnavailable}
+              />
             </dd>
           </div>
         </dl>
