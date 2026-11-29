@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import menuData from "@/data/menu.json";
 import { createCurrencyFormatter } from "@/lib/currency";
 import { getDictionary, hasLocale, type Locale } from "@/lib/dictionaries";
+import { getLocalizedAlternates } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import type { Dish } from "@/types/menu";
 
@@ -45,6 +47,23 @@ function MenuSection({
       </ul>
     </section>
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) {
+    notFound();
+  }
+
+  const dictionary = await getDictionary(locale);
+  return {
+    title: dictionary.menu,
+    alternates: getLocalizedAlternates(locale, "/menu"),
+  };
 }
 
 export default async function Page({

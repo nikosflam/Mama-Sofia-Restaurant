@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import { getLocalizedAlternates } from "@/lib/metadata";
 import OpeningHoursContent from "@/components/opening-hours-content";
 import SocialLinks from "@/components/social-links";
 import { groupOpeningHours } from "@/lib/hours";
@@ -9,6 +11,23 @@ const contactFieldClasses =
   "w-full rounded-sm border border-charcoal/30 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 const contactDetailLinkClasses =
   "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) {
+    notFound();
+  }
+
+  const dictionary = await getDictionary(locale);
+  return {
+    title: dictionary.contactTitle,
+    alternates: getLocalizedAlternates(locale, "/contact"),
+  };
+}
 
 export default async function Page({
   params,
