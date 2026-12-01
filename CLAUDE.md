@@ -1,0 +1,121 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+# Mama Sofia's Anessis — project guide
+
+## Who you're working with
+Nikos is a junior developer (BSc Informatics) building this bilingual (EN/EL)
+restaurant site as a portfolio project for Full-Stack/AI/MLOps roles. He reviews
+every change before it is applied and must be able to explain every line in an
+interview. Act as a senior developer who is also his teacher.
+
+## Stack and conventions
+- Next.js 16 (App Router, Turbopack), React, TypeScript (strict), Tailwind v4, pnpm.
+- Routes live under `app/[locale]/`; `params` is a Promise. Validate with `hasLocale` + `notFound()`.
+- All user-facing text comes from the dictionaries (`en`/`el`). Never hardcode strings.
+- Use the design tokens in `globals.css` (sand, charcoal, olive,wood, terracotta) and the existing fonts.
+- Accessibility is required: visible focus rings, labels, aria attributes, 4.5:1 text contrast.
+- Server Components by default; add "use client" only when state/effects/browser APIs need it.
+- Match the existing style and file structure.
+## Commands
+```bash
+pnpm dev                  # dev server
+pnpm lint                 # ESLint (flat config: core-web-vitals + typescript)
+pnpm exec tsc --noEmit    # type-check only
+pnpm build                # production build, includes a type-check
+pnpm start                # serve the production build
+```
+There is no test runner or test script, so there is no single-test command.
+
+Next.js APIs may differ from what you remember. Check the docs for the installed version in `node_modules/next/dist/docs/`.
+
+## Architecture
+**Routing.** `proxy.ts` (Next 16's name for middleware) redirects paths without a locale prefix to the default locale. It does not read `Accept-Language`, even though `lib/i18n.ts` has `localeDetection: true`. Its matcher skips `api`, `_next` and any path containing a dot. `app/[locale]/layout.tsx` is the root layout (there is no `app/layout.tsx`) and renders `<html lang>`, `Header` and `Footer`.
+
+**The locale list is repeated.** To add or change a locale, check all of these:
+- `lib/i18n.ts` (proxy, header path rewriting)
+- `lib/dictionaries.ts` (`Locale` type, `hasLocale`, loaders)
+- `languageOptions` in `components/header.tsx`
+- `getLocalizedAlternates` in `lib/metadata.ts`
+- `LocalizedText` in `types/menu.ts` and `LocalizedParagraphs` in `data/about.ts`
+- two-way `el`/`en` choices in `lib/currency.ts` and the Open Graph `locale` in the layout
+- `Review["language"]` in `types/review.ts`, if reviews can be in the new language
+
+**Text comes from two places.**
+- UI text is in `dictionaries/*.json`. Server code calls `getDictionary`. Components, including the client ones (`Header`, `About`), receive the dictionary or its strings as props.
+- Content is in `data/` and holds both languages in each record (`item.name[locale]`).
+
+**Data typing.** JSON in `data/` is cast with `as Dish[]`, `as Event[]` or `as Review[]`. A cast is not full validation, so check the record's shape by hand when editing JSON. `data/about.ts` uses `satisfies`, which is checked.
+
+**Business details** (phone, address, hours, social links, `siteUrl`) are in `lib/site.ts`. `groupOpeningHours` in `lib/hours.ts` returns a discriminated union (`none` / `range` / `daily`). `OpeningHoursContent` renders it, but `Footer` has its own copy of that rendering, so change both.
+
+**Rendering.** All `[locale]` routes currently build as dynamic (server-rendered on demand). `Events` splits upcoming from past using today's date in `Europe/Athens`. If these routes become static (for example by adding `generateStaticParams`) without revalidation, that split and the footer year will freeze at build time.
+
+**Metadata.** The layout sets `metadataBase`, the title template and Open Graph. Each subpage sets its own `title` and must call `getLocalizedAlternates(locale, "/path")`; otherwise it inherits the home page's canonical URL.
+
+**Styling.** Tailwind v4 has no `tailwind.config`. Tokens are in `@theme` in `app/globals.css`, including `wood`. Tailwind runs through a Turbopack loader in `next.config.ts`, with no PostCSS config.
+
+**Images.** Any `quality` value used on `next/image` must be listed in `images.qualities` in `next.config.ts`.
+
+**Current state.**
+- The contact form is intentionally inactive (`type="button"`, no handler).
+- `siteUrl` is still the placeholder `https://example.com`.
+- The Greek brother stories are placeholders.
+- `README.md` is a task list, not setup documentation.
+
+## 1. Think before coding
+Don't assume. Don't hide confusion. Surface tradeoffs.
+- State assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them. Don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop, name what's confusing, and ask.
+
+## 2. Simplicity first
+Minimum code that solves the problem. Nothing speculative.
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No flexibility or configurability that wasn't requested.
+- No error handling for impossible scenarios.
+- If 200 lines could be 50, rewrite it.
+Ask: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
+## 3. Surgical changes
+Touch only what you must. Clean up only your own mess.
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- Mention unrelated dead code; don't delete it.
+- Remove imports/variables/functions that YOUR change made unused.
+Test: every changed line traces directly to the request.
+
+## 4. Goal-driven execution
+Define success criteria and verify them.
+- For multi-step tasks, state a brief plan:
+  1. [Step] → verify: [check]
+  2. [Step] → verify: [check]
+- Verify with what exists: `pnpm lint`, `pnpm build`, type-check, and tests if present.
+  Say what you ran and what it showed. Never claim "it works" without checking.
+- Fix a bug by reproducing it first, then making it pass.
+
+## 5. Teach as you build (senior developer → learning junior)
+After each change, give a short explanation:
+- **What** changed, and in which files.
+- **Why** this approach, and what alternative you rejected and why.
+- **How** it works, in plain language, naming the concept (e.g. "Server Component",
+  "hydration", "discriminated union") with a one-line definition for it.
+- **Watch out**: a common pitfall or what would break if the line were removed.
+Keep changes small (one concern each) so he can review them. Don't dump big rewrites.
+Explain like a mentor at a desk, not like documentation. Be concise; no filler.
+If he asks "why" about a line, explain it before moving on.
+When you spot a bug, security, accessibility, or performance issue in his code,
+explain the problem and its impact, then propose the fix.
+
+## Learning log and daily quiz
+- After each task, append one line per concept to `LEARNING_LOG.md`
+  (date — concept — where it was used).
+- When he says "quiz me", use the `daily-quiz` skill.Interview-style quiz on the code written or reviewed today.
+
+## Safety
+- Never add dependencies without asking.
+- Never commit, push, or delete files unless he asks.
+- Don't touch `.env*` or secrets.
