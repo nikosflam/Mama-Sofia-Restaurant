@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +9,22 @@ import MenuPreview from "@/components/menu-preview";
 import Reviews from "@/components/reviews";
 import SocialLinks from "@/components/social-links";
 import VisitUs from "@/components/visit-us";
+import { getLocalizedAlternates } from "@/lib/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) {
+    notFound();
+  }
+
+  return {
+    alternates: getLocalizedAlternates(locale, ""),
+  };
+}
 
 export default async function Page({
   params,
