@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
-import { getLocalizedAlternates } from "@/lib/metadata";
 import { site, siteUrl } from "@/lib/site";
 import "../globals.css";
   
@@ -51,7 +50,6 @@ export async function generateMetadata({
         },
       ],
     },
-    alternates: getLocalizedAlternates(locale, ""),
   };
 }
 

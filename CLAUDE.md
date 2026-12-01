@@ -51,7 +51,7 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 
 **Rendering.** All `[locale]` routes currently build as dynamic (server-rendered on demand). `Events` splits upcoming from past using today's date in `Europe/Athens`. If these routes become static (for example by adding `generateStaticParams`) without revalidation, that split and the footer year will freeze at build time.
 
-**Metadata.** The layout sets `metadataBase`, the title template and Open Graph. Each subpage sets its own `title` and must call `getLocalizedAlternates(locale, "/path")`; otherwise it inherits the home page's canonical URL.
+**Metadata.** The layout sets `metadataBase`, the title template and Open Graph. The layout sets no `alternates`, so every page must call `getLocalizedAlternates` in its own `generateMetadata`; otherwise it gets no canonical or `hreflang` links. Home passes `""` and keeps the layout's default title. Each subpage passes its `"/path"` and sets its own `title`.
 
 **Styling.** Tailwind v4 has no `tailwind.config`. Tokens are in `@theme` in `app/globals.css`, including `wood`. Tailwind runs through a Turbopack loader in `next.config.ts`, with no PostCSS config.
 

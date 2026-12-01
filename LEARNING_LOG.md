@@ -17,3 +17,8 @@
 2026-12-01 — Back/forward cache and `Cache-Control: no-store` — Lighthouse check of `/en` response headers
 2026-12-01 — HTTP/1.1 vs HTTP/2 (HTTP/2 sends many requests over one connection) — local `next start`
 2026-12-01 — Render-blocking CSS (the browser waits for it before painting) — Lighthouse check of the stylesheet
+2026-12-01 — Metadata inheritance and shallow merging (a page inherits layout fields it doesn't set) — `alternates` moved from `app/[locale]/layout.tsx` to Home
+2026-12-01 — Canonical and `hreflang` (the preferred URL of a page, and its other-language versions) — Home, Menu, Contact
+2026-12-01 — `generateMetadata` (Next reads a page's exported function; a bare module-level call is discarded) — `app/[locale]/page.tsx`
+2026-12-01 — Homoglyphs (characters that look the same but have different Unicode code points) — Greek heroTitle in `dictionaries/el.json`
+2026-12-01 — Static vs dynamic rendering and `generateStaticParams` (HTML built at build time vs on each request) — why the `[locale]` routes build as ƒ
