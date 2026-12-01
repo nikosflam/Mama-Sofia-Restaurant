@@ -25,11 +25,13 @@ export default async function Page({
     <main>
       <section className="relative min-h-[320px] sm:min-h-[420px]">
         <Image
-          src="/AnessisHeroFront.jpg"
+          src="/anessis-hero-front.jpg"
           alt={dict.heroImageAlt}
           fill
           className="object-cover"
-          priority
+          loading="eager"
+          fetchPriority="high"
+          quality={60}
           sizes="100vw"
         />
         <div

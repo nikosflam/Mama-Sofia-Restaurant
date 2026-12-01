@@ -10,12 +10,12 @@ import "../globals.css";
   
 const ebGaramond = EB_Garamond({
   variable: "--font-eb-garamond",
-  subsets: ["greek", "latin"],
+  subsets: ["latin"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["greek", "latin"],
+  subsets: ["latin"],
 });
 
 export async function generateMetadata({
@@ -44,7 +44,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "/AnessisHeroOpenGraph.jpg",
+          url: "/anessis-hero-open-graph.jpg",
           width: 1200,
           height: 629,
           alt: dictionary.heroImageAlt,
