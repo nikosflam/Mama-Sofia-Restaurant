@@ -22,3 +22,8 @@
 2026-12-01 — `generateMetadata` (Next reads a page's exported function; a bare module-level call is discarded) — `app/[locale]/page.tsx`
 2026-12-01 — Homoglyphs (characters that look the same but have different Unicode code points) — Greek heroTitle in `dictionaries/el.json`
 2026-12-01 — Static vs dynamic rendering and `generateStaticParams` (HTML built at build time vs on each request) — why the `[locale]` routes build as ƒ
+2026-12-01 — Weak spot: shallow metadata merging and canonical — didn't explain inheritance by top-level key, or that a wrong canonical marks a page as a duplicate
+2026-12-01 — Weak spot: `images.qualities` allowlist — didn't know the closest allowed value is used, why the list exists, or the fix
+2026-12-01 — Weak spot: type guards and narrowing — didn't see that removing the `hasLocale` check fails the type-check
+2026-12-01 — Weak spot: `as` vs `satisfies` — thought a misspelled required field could be fine; missed that `as` does no runtime validation
+2026-12-01 — Weak spot: case-sensitive paths and `git mv` — didn't explain case sensitivity or why Git can miss a case-only rename
