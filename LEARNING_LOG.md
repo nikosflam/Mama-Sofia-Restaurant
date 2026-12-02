@@ -27,3 +27,9 @@
 2026-12-01 — Weak spot: type guards and narrowing — didn't see that removing the `hasLocale` check fails the type-check
 2026-12-01 — Weak spot: `as` vs `satisfies` — thought a misspelled required field could be fine; missed that `as` does no runtime validation
 2026-12-01 — Weak spot: case-sensitive paths and `git mv` — didn't explain case sensitivity or why Git can miss a case-only rename
+2026-12-02 — Zod object schema and `z.infer` (schema as single source of truth for the type) — lib/contact-schema.ts
+2026-12-02 — Zod check order: `.trim()` must come before `.min()`/`.max()` because checks run in chain order — lib/contact-schema.ts
+2026-12-02 — `.optional().transform()` and input vs output types (empty string becomes `undefined`) — phone/subject in lib/contact-schema.ts
+2026-12-02 — `.pipe()` to feed a trimmed string into `z.email()` — email in lib/contact-schema.ts
+2026-12-02 — Error codes instead of sentences, so text stays in the dictionaries — lib/contact-schema.ts
+2026-12-02 — Honeypot field (`max(0)`) as bot detection — website in lib/contact-schema.ts
