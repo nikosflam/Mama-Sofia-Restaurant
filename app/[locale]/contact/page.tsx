@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { getLocalizedAlternates } from "@/lib/metadata";
+import ContactForm from "@/components/contact-form";
 import OpeningHoursContent from "@/components/opening-hours-content";
 import SocialLinks from "@/components/social-links";
 import { groupOpeningHours } from "@/lib/hours";
 import { site } from "@/lib/site";
 
-const contactFieldClasses =
-  "w-full rounded-sm border border-charcoal/30 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 const contactDetailLinkClasses =
   "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand";
 
@@ -60,125 +59,11 @@ export default async function Page({
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
           <h2
             id="contact-form-heading"
-            className="mb-3 text-center font-heading text-2xl sm:text-3xl"
+            className="mb-6 text-center font-heading text-2xl sm:text-3xl"
           >
             {dict.contactFormTitle}
           </h2>
-          <p id="contact-form-note" className="mb-6 text-center">
-            {dict.contactFormComingSoon}
-          </p>
-          <form
-            aria-describedby="contact-form-note"
-            className="grid gap-5 sm:grid-cols-2"
-          >
-            <div>
-              <label
-                htmlFor="contact-firstname"
-                className="mb-1 block font-medium"
-              >
-                {dict.firstName}
-              </label>
-              <input
-                id="contact-firstname"
-                name="firstname"
-                type="text"
-                autoComplete="given-name"
-                maxLength={50}
-                required
-                className={contactFieldClasses}
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="contact-lastname"
-                className="mb-1 block font-medium"
-              >
-                {dict.lastName}
-              </label>
-              <input
-                id="contact-lastname"
-                name="lastname"
-                type="text"
-                autoComplete="family-name"
-                maxLength={50}
-                required
-                className={contactFieldClasses}
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="contact-email"
-                className="mb-1 block font-medium"
-              >
-                {dict.email}
-              </label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                maxLength={254}
-                required
-                className={contactFieldClasses}
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="contact-phone"
-                className="mb-1 block font-medium"
-              >
-                {dict.phone}
-              </label>
-              <input
-                id="contact-phone"
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                className={contactFieldClasses}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="contact-subject"
-                className="mb-1 block font-medium"
-              >
-                {dict.subject}
-              </label>
-              <input
-                id="contact-subject"
-                name="subject"
-                type="text"
-                maxLength={120}
-                className={contactFieldClasses}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="contact-message"
-                className="mb-1 block font-medium"
-              >
-                {dict.message}
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={6}
-                maxLength={2000}
-                required
-                className={contactFieldClasses}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <button
-                type="button"
-                aria-disabled="true"
-                className="cursor-not-allowed rounded-sm bg-terracotta px-5 py-3 font-semibold text-white opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-              >
-                {dict.contactFormSubmit}
-              </button>
-              <p className="mt-4 text-sm">{dict.contactPrivacyNotice}</p>
-            </div>
-          </form>
+          <ContactForm dictionary={dict} />
         </div>
       </section>
       <section
