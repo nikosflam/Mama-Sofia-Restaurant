@@ -49,3 +49,6 @@
 2026-12-04 — Header injection and CRLF (a line break in a header value can add headers like Bcc; reject `\r\n` in `subject`) — noNewlines regex in lib/contact-schema.ts
 2026-12-04 — Consistent response shape as a client contract (`{ ok, errors }` with a `form` key for non-field errors) — formError helper in app/api/contact/route.ts
 2026-12-04 — `Content-Length` check and 413 (client-declared, so a first filter, not a limit; chunked or lying clients bypass it) — app/api/contact/route.ts
+2026-12-04 — Why an in-memory rate-limit counter fails on serverless (many instances each with their own memory, and memory is lost when an instance is frozen or replaced, so the count is partial and resets) — would-be limiter in app/api/contact/route.ts
+2026-12-04 — Rate limiting as a shared-store problem (the counter must live outside the function, e.g. Upstash Redis with `@upstash/ratelimit` sliding window, or a host firewall rule) — known gap, not built in v1
+2026-12-04 — Accepting a known gap on purpose (v1 relies on honeypot, field limits and the 16 KB body cap; upgrade trigger is a real client launch or abuse seen in the Resend dashboard) — app/api/contact/route.ts, README.md
