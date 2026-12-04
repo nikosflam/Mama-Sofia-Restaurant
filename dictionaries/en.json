@@ -21,7 +21,16 @@
     "subject": "Subject",
     "message": "Message",
     "contactFormTitle": "Send us a message",
-    "contactFormComingSoon": "Our contact form is coming soon. Please call us instead.",
+    "contactFormSuccess": "Thank you! Your message was sent.",
+    "contactErrors": {
+      "required": "This field is required.",
+      "too_short": "Please write at least 10 characters.",
+      "too_long": "This text is too long.",
+      "invalid_email": "Please enter a valid email address.",
+      "invalid_chars": "Line breaks are not allowed here.",
+      "too_large": "Your message is too large.",
+      "server_error": "Something went wrong. Please try again or call us."
+    },
     "contactFormSubmit": "Send message",
     "contactPrivacyNotice": "We collect these details to respond to your message and use them only to reply.",
     "heroTitle": "Welcome to Mama Sofia Anessis",

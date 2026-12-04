@@ -52,3 +52,25 @@
 2026-12-04 — Why an in-memory rate-limit counter fails on serverless (many instances each with their own memory, and memory is lost when an instance is frozen or replaced, so the count is partial and resets) — would-be limiter in app/api/contact/route.ts
 2026-12-04 — Rate limiting as a shared-store problem (the counter must live outside the function, e.g. Upstash Redis with `@upstash/ratelimit` sliding window, or a host firewall rule) — known gap, not built in v1
 2026-12-04 — Accepting a known gap on purpose (v1 relies on honeypot, field limits and the 16 KB body cap; upgrade trigger is a real client launch or abuse seen in the Resend dashboard) — app/api/contact/route.ts, README.md
+2026-12-04 — Deployment Protection and preview URLs (Vercel Authentication returns 401 before your code runs; a bypass-for-automation secret sent in the `x-vercel-protection-bypass` header lets curl through) — preview of feature-deploy-test
+2026-12-04 — Preview vs Production env vars (each variable is scoped per environment and read at build time, so tick Preview and redeploy after changing) — RESEND_API_KEY, CONTACT_TO_EMAIL in Vercel
+2026-12-04 — Testing an API route without its UI (curl with `-i`, `-H`, `-d`; reading the status line first) — POST /api/contact on the preview
+2026-12-04 — Server Component page + Client Component form (keep the page on the server; move only the part that needs state and events into `"use client"`) — components/contact-form.tsx, app/[locale]/contact/page.tsx
+2026-12-04 — Controlled flow without controlled inputs (read values on submit with `new FormData(form)` and `Object.fromEntries`, instead of one state per field) — handleSubmit in components/contact-form.tsx
+2026-12-04 — `fetch` only rejects on network failure (a 400 or 500 still resolves, so check the body's `ok` flag; wrap `response.json()` in try/catch for non-JSON replies like a 401 page) — handleSubmit
+2026-12-04 — String-literal union for state (`"idle" | "sending" | "success" | "error"` makes impossible combinations unrepresentable) — Status type in components/contact-form.tsx
+2026-12-04 — Disabling the submit button while sending (stops double clicks sending two emails) — `disabled={status === "sending"}`
+2026-12-04 — Reading `event.currentTarget` before an `await` (it is only valid during the event handler, so store the form in a variable first) — handleSubmit
+2026-12-04 — Mapping server error codes to translated text (the API returns codes, the UI owns the wording; unknown codes fall back to a generic message) — contactErrors in dictionaries/*.json, messageFor in contact-form.tsx
+2026-12-04 — Accessible form errors (`aria-invalid` plus `aria-describedby` pointing at the error's id; `role="alert"` for the form-level error; `role="status"` for success) — errorProps and fieldError in components/contact-form.tsx
+2026-12-04 — Honeypot input done right (off-screen with `absolute -left-[9999px]`, `tabIndex={-1}`, `autoComplete="off"`, `aria-hidden`; not `display:none`, which some bots skip) — name="website" in components/contact-form.tsx
+2026-12-04 — Contrast check by hand (terracotta #A63F2A on white is about 6.2:1, above the 4.5:1 minimum) — error text colour in components/contact-form.tsx
+2026-12-04 — `Record<string, string>` for JSON-typed lookups (lets you index with a runtime string; the cost is that TypeScript no longer checks the key exists, so keep a `??` fallback) — ContactFormProps.contactErrors
+2026-12-04 — Preview vs Production deployments (a push to `main` deploys to production; any other branch gets its own preview URL, so test work goes on a feature branch) — feature-deploy-test
+2026-12-04 — Why push the client boundary down (`"use client"` on the whole page would break `generateMetadata`, async `getDictionary`, and ship static content as client JS; only the interactive form needs it) — components/contact-form.tsx vs app/[locale]/contact/page.tsx
+2026-12-04 — Props crossing the server→client boundary are serialized into the page (pass only the strings the component uses, never secrets or large objects) — ContactFormProps
+2026-12-04 — Server Action vs Route Handler for forms (an action needs no hand-written fetch but still needs `useActionState` on the client for pending/error state; the Route Handler is easier to test with curl and reusable) — chose /api/contact
+2026-12-04 — Reading serverless function logs (Vercel → Deployments → preview → Logs, filter by path; confirm the safe-logging strings appear only on failures) — /api/contact on the preview
+2026-12-04 — Resend test sender limits (`onboarding@resend.dev` only delivers to your own address and may land in spam; a verified domain is needed before a real launch) — `from` in app/api/contact/route.ts
+2026-12-04 — Production env vars are a separate checkbox from Preview (merging to `main` needs RESEND_API_KEY and CONTACT_TO_EMAIL ticked for Production) — Vercel settings, before merging the PR
+2026-12-04 — End-to-end verification order (backend alone with curl first, then the UI on a real phone, then logs; narrows a failure to one layer) — Task D
