@@ -66,3 +66,11 @@
 2026-12-04 — Honeypot input done right (off-screen with `absolute -left-[9999px]`, `tabIndex={-1}`, `autoComplete="off"`, `aria-hidden`; not `display:none`, which some bots skip) — name="website" in components/contact-form.tsx
 2026-12-04 — Contrast check by hand (terracotta #A63F2A on white is about 6.2:1, above the 4.5:1 minimum) — error text colour in components/contact-form.tsx
 2026-12-04 — `Record<string, string>` for JSON-typed lookups (lets you index with a runtime string; the cost is that TypeScript no longer checks the key exists, so keep a `??` fallback) — ContactFormProps.contactErrors
+2026-12-04 — Preview vs Production deployments (a push to `main` deploys to production; any other branch gets its own preview URL, so test work goes on a feature branch) — feature-deploy-test
+2026-12-04 — Why push the client boundary down (`"use client"` on the whole page would break `generateMetadata`, async `getDictionary`, and ship static content as client JS; only the interactive form needs it) — components/contact-form.tsx vs app/[locale]/contact/page.tsx
+2026-12-04 — Props crossing the server→client boundary are serialized into the page (pass only the strings the component uses, never secrets or large objects) — ContactFormProps
+2026-12-04 — Server Action vs Route Handler for forms (an action needs no hand-written fetch but still needs `useActionState` on the client for pending/error state; the Route Handler is easier to test with curl and reusable) — chose /api/contact
+2026-12-04 — Reading serverless function logs (Vercel → Deployments → preview → Logs, filter by path; confirm the safe-logging strings appear only on failures) — /api/contact on the preview
+2026-12-04 — Resend test sender limits (`onboarding@resend.dev` only delivers to your own address and may land in spam; a verified domain is needed before a real launch) — `from` in app/api/contact/route.ts
+2026-12-04 — Production env vars are a separate checkbox from Preview (merging to `main` needs RESEND_API_KEY and CONTACT_TO_EMAIL ticked for Production) — Vercel settings, before merging the PR
+2026-12-04 — End-to-end verification order (backend alone with curl first, then the UI on a real phone, then logs; narrows a failure to one layer) — Task D
