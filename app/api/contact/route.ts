@@ -1,12 +1,25 @@
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/contact-schema";
 
+const MAX_BODY_BYTES = 16 * 1024;
+
+// Failures that don't belong to one field go under the "form" key.
+function formError(code: string, status: number) {
+    return Response.json({ ok: false, errors: { form: code } }, { status });
+}
+
 export async function POST(request: Request) {
+    // The header is client-declared: a first filter, not a guarantee.
+    const length = Number(request.headers.get("content-length"));
+    if (length > MAX_BODY_BYTES) {
+        return formError("too_large", 413);
+    }
+
     let body: unknown;
     try {
         body = await request.json();
     } catch {
-        return Response.json({ error: "invalid_json" }, { status: 400 });
+        return formError("invalid_json", 400);
     }
 
     const result = contactSchema.safeParse(body);
@@ -24,14 +37,14 @@ export async function POST(request: Request) {
                 errors[field] = issue.message;
             }
         }
-        return Response.json({ errors }, { status: 400 });
+        return Response.json({ ok: false, errors }, { status: 400 });
     }
 
     const apiKey = process.env.RESEND_API_KEY;
     const to = process.env.CONTACT_TO_EMAIL;
     if (!apiKey || !to) {
         console.error("Contact email is not configured");
-        return Response.json({ ok: false }, { status: 500 });
+        return formError("server_error", 500);
     }
 
     const { firstname, lastname, email, phone, subject, message } = result.data;
@@ -55,11 +68,11 @@ export async function POST(request: Request) {
         });
         if (error) {
             console.error("Resend rejected the contact email:", error.name);
-            return Response.json({ ok: false }, { status: 500 });
+            return formError("server_error", 500);
         }
     } catch {
         console.error("Sending the contact email failed");
-        return Response.json({ ok: false }, { status: 500 });
+        return formError("server_error", 500);
     }
 
     return Response.json({ ok: true });

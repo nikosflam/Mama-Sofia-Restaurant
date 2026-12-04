@@ -46,3 +46,6 @@
 2026-12-04 — `from` vs `replyTo` (`from` must be a sender you control; `replyTo` lets you answer the visitor) — app/api/contact/route.ts
 2026-12-04 — Safe logging (fixed strings and `error.name` only; never bodies, addresses or keys) — app/api/contact/route.ts
 2026-12-04 — Status codes 500 vs 400 (server or config failure vs bad client input) — app/api/contact/route.ts
+2026-12-04 — Header injection and CRLF (a line break in a header value can add headers like Bcc; reject `\r\n` in `subject`) — noNewlines regex in lib/contact-schema.ts
+2026-12-04 — Consistent response shape as a client contract (`{ ok, errors }` with a `form` key for non-field errors) — formError helper in app/api/contact/route.ts
+2026-12-04 — `Content-Length` check and 413 (client-declared, so a first filter, not a limit; chunked or lying clients bypass it) — app/api/contact/route.ts
