@@ -39,3 +39,10 @@
 2026-12-04 — `try/catch` scope and `await request.json()` (declare with `let` outside the block; it returns a Promise and throws on bad JSON) — app/api/contact/route.ts
 2026-12-04 — Honeypot fake success (return 200 to a bot so it gets no signal to adapt) and HTTP status codes 200 vs 201 vs 400 — app/api/contact/route.ts
 2026-12-04 — Weak spot: `let body = unknown` (imported Zod's `unknown` value instead of typing the variable) and brace/scope errors in the first draft
+2026-12-04 — Server-only env variables (`process.env`; only `NEXT_PUBLIC_` names reach the browser) — RESEND_API_KEY, CONTACT_TO_EMAIL in app/api/contact/route.ts
+2026-12-04 — Lazy initialization vs import-time side effects (create the Resend client inside `POST`, so a missing key can't break `next build`) — app/api/contact/route.ts
+2026-12-04 — `{ data, error }` result pattern vs exceptions (the SDK returns errors, network failures still throw, so handle both) — app/api/contact/route.ts
+2026-12-04 — Plain text vs HTML body (`text` is never interpreted as markup, so no HTML injection from user input) — app/api/contact/route.ts
+2026-12-04 — `from` vs `replyTo` (`from` must be a sender you control; `replyTo` lets you answer the visitor) — app/api/contact/route.ts
+2026-12-04 — Safe logging (fixed strings and `error.name` only; never bodies, addresses or keys) — app/api/contact/route.ts
+2026-12-04 — Status codes 500 vs 400 (server or config failure vs bad client input) — app/api/contact/route.ts

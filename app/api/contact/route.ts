@@ -1,3 +1,4 @@
+import { Resend } from "resend";
 import { contactSchema } from "@/lib/contact-schema";
 
 export async function POST(request: Request) {
@@ -26,6 +27,40 @@ export async function POST(request: Request) {
         return Response.json({ errors }, { status: 400 });
     }
 
-    // TODO: send the email (needs a new dependency, so ask first).
+    const apiKey = process.env.RESEND_API_KEY;
+    const to = process.env.CONTACT_TO_EMAIL;
+    if (!apiKey || !to) {
+        console.error("Contact email is not configured");
+        return Response.json({ ok: false }, { status: 500 });
+    }
+
+    const { firstname, lastname, email, phone, subject, message } = result.data;
+    const text = [
+        `Name: ${firstname} ${lastname}`,
+        `Email: ${email}`,
+        ...(phone ? [`Phone: ${phone}`] : []),
+        "",
+        message,
+    ].join("\n");
+
+    try {
+        // Created here, not at import time: the constructor throws without a key.
+        const resend = new Resend(apiKey);
+        const { error } = await resend.emails.send({
+            from: "onboarding@resend.dev",
+            to,
+            replyTo: email,
+            subject: subject ?? "New contact form message",
+            text,
+        });
+        if (error) {
+            console.error("Resend rejected the contact email:", error.name);
+            return Response.json({ ok: false }, { status: 500 });
+        }
+    } catch {
+        console.error("Sending the contact email failed");
+        return Response.json({ ok: false }, { status: 500 });
+    }
+
     return Response.json({ ok: true });
 }
