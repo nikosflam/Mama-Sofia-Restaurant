@@ -33,3 +33,9 @@
 2026-12-02 — `.pipe()` to feed a trimmed string into `z.email()` — email in lib/contact-schema.ts
 2026-12-02 — Error codes instead of sentences, so text stays in the dictionaries — lib/contact-schema.ts
 2026-12-02 — Honeypot field (`max(0)`) as bot detection — website in lib/contact-schema.ts
+2026-12-04 — Route Handler (an exported function named after the HTTP method, e.g. `POST`, answers requests; other methods get 405) — app/api/contact/route.ts
+2026-12-04 — `safeParse` and discriminated unions (`success` true/false narrows the type so `result.error` is safe to read) — app/api/contact/route.ts
+2026-12-04 — `unknown` vs `any` (`unknown` forces a check before use; `let body: unknown` is a type, not the value `unknown`) — app/api/contact/route.ts
+2026-12-04 — `try/catch` scope and `await request.json()` (declare with `let` outside the block; it returns a Promise and throws on bad JSON) — app/api/contact/route.ts
+2026-12-04 — Honeypot fake success (return 200 to a bot so it gets no signal to adapt) and HTTP status codes 200 vs 201 vs 400 — app/api/contact/route.ts
+2026-12-04 — Weak spot: `let body = unknown` (imported Zod's `unknown` value instead of typing the variable) and brace/scope errors in the first draft
