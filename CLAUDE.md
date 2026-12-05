@@ -119,6 +119,12 @@ explain the problem and its impact, then propose the fix.
 - After each task, append one line per concept to `LEARNING_LOG.md`
   (date — concept — where it was used).
 - When he says "quiz me", use the `daily-quiz` skill.Interview-style quiz on the code written or reviewed today.
+- After each task, also append to `INTERVIEW_NOTES.md` one line per decision (choice, rejected
+  alternative, why), bug (symptom, how it was found, fix) or known tradeoff (limit, how to
+  remove it), in the format at the top of that file. Skip tasks that have none; don't repeat
+  what `LEARNING_LOG.md` already covers (concepts and his weak spots).
+- When he asks for a mock interview, base it on `INTERVIEW_NOTES.md` and the code: one question
+  at a time, with follow-ups, graded like the daily quiz.
 
 ## Safety
 - Never add dependencies without asking.

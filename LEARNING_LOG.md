@@ -108,3 +108,8 @@
 2026-12-05 — Mutation check: break the code on purpose and confirm a test fails, so a passing test means something — contact-schema max(50) → max(51)
 2026-12-05 — CI with GitHub Actions: pnpm/action-setup before setup-node, `--frozen-lockfile`, `concurrency` to cancel stale runs — .github/workflows/ci.yml
 2026-12-05 — `next typegen`: Next's global types (LayoutProps) only exist after dev/build/typegen, so a clean CI checkout must generate them before `tsc` — .github/workflows/ci.yml
+2026-12-05 — Weak spot: metadata alternates — thought a page without `alternates` falls back to home; it gets none. Missed that a layout has no path (only `params`), so it could only emit the home canonical and every page would claim to be the home page
+2026-12-05 — Weak spot: CI clean environment — knew `tsc` fails without `.next/` but not why it worked locally (`.next/` left by dev/build, gitignored) or that steps run in order so `build` never gets to type-check
+2026-12-05 — Weak spot: `.trim()` order (repeat) — confused "input passes validation" with "test passes" (the test fails, which is the point); thought the server gets spaces, but trim still runs last so it gets `""` that skipped `.min(1)`
+2026-12-05 — Weak spot: `inert` + effect cleanup — could not write it: selector `body > main, body > footer` (not the header, which holds the menu), `querySelectorAll<HTMLElement>` for the `.inert` type, and a cleanup that sets it back to false or the page stays dead after closing
+2026-12-05 — Weak spot: Client Component props — knew to pass less but not why: props are serialized into the RSC payload in the HTML for hydration, and structural typing lets extra properties through at runtime
