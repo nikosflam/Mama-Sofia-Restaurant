@@ -74,3 +74,23 @@
 2026-12-04 — Resend test sender limits (`onboarding@resend.dev` only delivers to your own address and may land in spam; a verified domain is needed before a real launch) — `from` in app/api/contact/route.ts
 2026-12-04 — Production env vars are a separate checkbox from Preview (merging to `main` needs RESEND_API_KEY and CONTACT_TO_EMAIL ticked for Production) — Vercel settings, before merging the PR
 2026-12-04 — End-to-end verification order (backend alone with curl first, then the UI on a real phone, then logs; narrows a failure to one layer) — Task D
+2026-12-05 — Weak spot: Zod `.trim()` order — saw that checks run in chain order but missed that a whitespace-only message passes `.min(1)` if trim comes last
+2026-12-05 — Weak spot: `safeParse` narrowing — spotted the inverted `if (result.success)` but didn't say it fails the type-check (`.error` and `.data` not on the narrowed type) or what happens at runtime
+2026-12-05 — Weak spot: `response.json()` on a non-JSON reply (e.g. Vercel's 401 HTML page) throws; without try/catch the status stays "sending" and the form hangs; the catch in handleSubmit sets server_error
+2026-12-05 — Weak spot: string-literal union — wrote `"isSending"` instead of `"sending"` (values must match exactly) and gave a vague reason; the point is impossible states (sending and error at once) can't exist
+2026-12-05 — Weak spot: honeypot fake success — gave "fewer retries" as the reason; the main reason is that an error response is a signal the bot author can learn from
+2026-12-05 — Weak spot: `as` on JSON — knew it does no validation but didn't say the typo ships and `price` is `undefined` at runtime (shows "undefined"/NaN or crashes)
+2026-12-05 — Live regions must exist before their text changes (render the `role="status"` container always; only its children are conditional) — result region in components/contact-form.tsx
+2026-12-05 — `role="status"` (polite) vs `role="alert"` (assertive, interrupts); one polite region is enough for a reply to the user's own action — components/contact-form.tsx
+2026-12-05 — Disabling a focused button drops focus to `<body>` (keyboard users lose their place, so move focus on purpose afterwards) — submit button in components/contact-form.tsx
+2026-12-05 — Focus management after submit (first invalid field in form order; otherwise the result message) — useEffect in components/contact-form.tsx
+2026-12-05 — `useEffect` runs after React commits to the DOM (so `aria-invalid` and the error text exist before focus lands, and the screen reader reads them) — components/contact-form.tsx
+2026-12-05 — `useRef` for a DOM element (a stable handle across renders; `.current` is null until mounted, hence `?.`) — resultRef in components/contact-form.tsx
+2026-12-05 — `tabIndex={-1}` (focusable by script, but not a Tab stop) — result region in components/contact-form.tsx
+2026-12-05 — Structural typing allows extra properties when passing a variable (so `dictionary={dict}` type-checks even though the whole dictionary gets serialized; an object literal written inline would get the excess-property check) — app/[locale]/contact/page.tsx
+2026-12-05 — Measuring the RSC payload (curl the built page and grep for dictionary keys: 51,828 → 50,472 bytes, and keys like `weekdays` no longer reach the client) — /en/contact
+2026-12-05 — Weak spot: default vs named imports — wrote `import { Link } from "next/link"`; `next/link` has a default export, so no braces
+2026-12-05 — Weak spot: prop shape — put `privacyHref` inside the `dictionary` type instead of a sibling prop, and forgot to destructure it
+2026-12-05 — Weak spot: variable vs property path — passed `contactPrivacyLink` (undefined in page.tsx; and it is link text, not a URL) instead of `` `/${locale}/privacy` ``
+2026-12-05 — Weak spot: JSX attributes vs expressions — wrote `className="..."` outside a tag; attributes go inside an opening tag, `{}` holds one expression
+2026-12-05 — `next/link` with a placeholder href (a real future path that 404s honestly, not `#`) and `{" "}` because JSX drops whitespace at line breaks — privacy link in components/contact-form.tsx

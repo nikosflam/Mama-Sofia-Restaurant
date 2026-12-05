@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import Link from "next/link";
 
 const contactFieldClasses =
   "w-full rounded-sm border border-charcoal/30 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-white";
@@ -18,8 +19,11 @@ type ContactFormProps = {
     contactFormSubmit: string;
     contactFormSuccess: string;
     contactPrivacyNotice: string;
+    contactPrivacyLink: string;
     contactErrors: Record<string, string>;
   };
+  // Not dictionary text: a URL built from the locale in page.tsx.
+  privacyHref: string;
 };
 
 // The shape returned by app/api/contact/route.ts.
@@ -27,9 +31,28 @@ type ContactResult = { ok: boolean; errors?: Record<string, string> };
 
 type Status = "idle" | "sending" | "success" | "error";
 
-export default function ContactForm({ dictionary }: ContactFormProps) {
+// Form order, so focus goes to the first invalid field a user would reach.
+const fieldNames = ["firstname", "lastname", "email", "phone", "subject", "message"];
+
+export default function ContactForm({ dictionary, privacyHref }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  // Runs after React has rendered the errors, so aria-invalid and the
+  // error text already exist when the field receives focus.
+  useEffect(() => {
+    if (status === "success") {
+      resultRef.current?.focus();
+    } else if (status === "error") {
+      const firstInvalid = fieldNames.find((name) => errors[name]);
+      if (firstInvalid) {
+        document.getElementById(`contact-${firstInvalid}`)?.focus();
+      } else {
+        resultRef.current?.focus();
+      }
+    }
+  }, [status, errors]);
 
   // An unknown code from the server falls back to the generic message.
   const messageFor = (code: string) =>
@@ -187,19 +210,35 @@ export default function ContactForm({ dictionary }: ContactFormProps) {
         >
           {dictionary.contactFormSubmit}
         </button>
-        <div role="status">
+        {/* Always rendered: screen readers only announce changes inside a
+            live region that already exists. tabIndex -1 lets us focus it. */}
+        <div
+          ref={resultRef}
+          role="status"
+          tabIndex={-1}
+          className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+        >
           {status === "success" && (
             <p className="mt-4 font-medium text-olive">
               {dictionary.contactFormSuccess}
             </p>
           )}
+          {errors.form && (
+            <p className={`mt-4 ${fieldErrorClasses}`}>
+              {messageFor(errors.form)}
+            </p>
+          )}
         </div>
-        {errors.form && (
-          <p role="alert" className={`mt-4 ${fieldErrorClasses}`}>
-            {messageFor(errors.form)}
-          </p>
-        )}
-        <p className="mt-4 text-sm">{dictionary.contactPrivacyNotice}</p>
+        <p className="mt-4 text-sm">
+          {dictionary.contactPrivacyNotice}{" "}
+          {/* Placeholder: the privacy page does not exist yet. */}
+          <Link
+            href={privacyHref}
+            className="rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+          >
+            {dictionary.contactPrivacyLink}
+          </Link>
+        </p>
       </div>
     </form>
   );

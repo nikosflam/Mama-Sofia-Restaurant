@@ -41,6 +41,21 @@ export default async function Page({
   const dict = await getDictionary(locale);
   const hours = groupOpeningHours(site.openingHours, dict.weekdays);
   const address = site.address[locale];
+  // Props of a Client Component are serialized into the page, so pass only
+  // the strings the form uses instead of the whole dictionary.
+  const formText = {
+    firstName: dict.firstName,
+    lastName: dict.lastName,
+    email: dict.email,
+    phone: dict.phone,
+    subject: dict.subject,
+    message: dict.message,
+    contactFormSubmit: dict.contactFormSubmit,
+    contactFormSuccess: dict.contactFormSuccess,
+    contactPrivacyNotice: dict.contactPrivacyNotice,
+    contactErrors: dict.contactErrors,
+    contactPrivacyLink: dict.contactPrivacyLink,
+  };
 
   return (
     <main>
@@ -63,7 +78,10 @@ export default async function Page({
           >
             {dict.contactFormTitle}
           </h2>
-          <ContactForm dictionary={dict} />
+          <ContactForm
+            dictionary={formText}
+            privacyHref={`/${locale}/privacy`}
+          />
         </div>
       </section>
       <section
