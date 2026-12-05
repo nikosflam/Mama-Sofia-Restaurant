@@ -94,3 +94,8 @@
 2026-12-05 — Weak spot: variable vs property path — passed `contactPrivacyLink` (undefined in page.tsx; and it is link text, not a URL) instead of `` `/${locale}/privacy` ``
 2026-12-05 — Weak spot: JSX attributes vs expressions — wrote `className="..."` outside a tag; attributes go inside an opening tag, `{}` holds one expression
 2026-12-05 — `next/link` with a placeholder href (a real future path that 404s honestly, not `#`) and `{" "}` because JSX drops whitespace at line breaks — privacy link in components/contact-form.tsx
+2026-12-05 — Arrays in JSON dictionaries rendered with `.map()` and a stable `key` (the heading) — privacy sections in app/[locale]/privacy/page.tsx
+2026-12-05 — Per-page `generateMetadata` + `getLocalizedAlternates` for canonical/hreflang (layout sets none) — app/[locale]/privacy/page.tsx
+2026-12-05 — `<address>` for the contact details of the page owner, `not-italic` to reset the browser default — privacy page contact section
+2026-12-05 — Responsive grid steps (`md:grid-cols-2 lg:grid-cols-4`) so a 4th column doesn't squeeze tablets — components/footer.tsx
+2026-12-05 — GDPR Art. 13 notice contents (legal basis, processors like hosting, right to complain to the DPA) as data, not code — dictionaries/*.json privacySections
