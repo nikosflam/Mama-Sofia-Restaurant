@@ -28,11 +28,17 @@ export const brothers = [
       en: [
         "The Art of the Pour. For Dimitris, a great drinking experience is about discovery.",
         "Growing up in a family rooted in hospitality, he developed an appreciation for the people, traditions and experiences that bring a place to life. But his curiosity extended beyond the familiar, leading him to explore the world of craft beer, different brewing traditions and the creativity behind modern cocktails.",
-        "At Beerõkouto, Dimitris brings that curiosity behind the bar. From discovering distinctive beers to exploring new combinations and developing creative cocktails, his approach is driven by experimentation, knowledge and a desire to give every guest something worth remembering.",
+        "At Mama Sofia, Dimitris brings that curiosity behind the bar. From discovering distinctive beers to exploring new combinations and developing creative cocktails, his approach is driven by experimentation, knowledge and a desire to give every guest something worth remembering.",
         "Together with his brother Sotiris, he also contributes to shaping the creative identity of Beerõkouto, helping transform their shared ideas into an experience that goes beyond the ordinary.",
         "For Dimitris, it's not just about what's in the glass. It's about the story, craftsmanship and experience behind every pour.",
       ],
-      el: ["Η ιστορία του Δημήτρη θα προστεθεί σύντομα."],
+      el: [
+        "Η τέχνη του σερβιρίσματος. Για τον Δημήτρη, μια ξεχωριστή εμπειρία στο ποτό έχει να κάνει με την ανακάλυψη.",
+        "Μεγαλώνοντας σε μια οικογένεια με ρίζες στη φιλοξενία, έμαθε να εκτιμά τους ανθρώπους, τις παραδόσεις και τις εμπειρίες που δίνουν ζωή σε έναν τόπο. Η περιέργειά του όμως πήγε πέρα από τα γνώριμα και τον οδήγησε να εξερευνήσει τον κόσμο της craft μπύρας, διαφορετικές παραδόσεις ζυθοποιίας και τη δημιουργικότητα πίσω από τα σύγχρονα κοκτέιλ.",
+        "Στη Μαμά Σοφία, ο Δημήτρης φέρνει αυτή την περιέργεια πίσω από το μπαρ. Από την ανακάλυψη ξεχωριστών μπυρών μέχρι νέους συνδυασμούς και δημιουργικά κοκτέιλ, η προσέγγισή του βασίζεται στον πειραματισμό, στη γνώση και στην επιθυμία να προσφέρει σε κάθε επισκέπτη κάτι που αξίζει να θυμάται.",
+        "Μαζί με τον αδελφό του, τον Σωτήρη, συμβάλλει επίσης στη δημιουργική ταυτότητα του Beerõkouto, μετατρέποντας τις κοινές τους ιδέες σε μια εμπειρία που ξεφεύγει από το συνηθισμένο.",
+        "Για τον Δημήτρη, δεν μετράει μόνο τι υπάρχει μέσα στο ποτήρι. Μετράει η ιστορία, η μαστοριά και η εμπειρία πίσω από κάθε σερβίρισμα.",
+      ],
     },
   },
   {
@@ -49,20 +55,26 @@ export const brothers = [
         "Growing up in a family with a long-standing history in hospitality, he developed an early understanding of the restaurant world. Over time, his passion for food, art and design evolved into a distinctive creative perspective, strongly influenced by Japanese culture and aesthetics.",
         "The Japanese approach to craftsmanship, simplicity, balance and presentation has become an important source of inspiration for him. It is an influence that extends beyond the kitchen, finding its way into the atmosphere, artistic details and overall identity of Beerõkouto.",
         "With a strong involvement in the food and business side of the restaurant, Sotiris brings together culinary creativity and entrepreneurial thinking. His vision is to create an experience where every dish, detail and element of the space has a purpose.",
-        "Alongside his brother Dimitris, he continues to shape Beerõkouto into something that reflects both their shared roots and their individual inspirations.",
+        "Alongside his brother Dimitris, he continues to shape Mama Sofia into something that reflects both their shared roots and their individual inspirations.",
       ],
-      el: ["Η ιστορία του Σωτήρη θα προστεθεί σύντομα."],
+      el: [
+        "Η τέχνη του πιάτου. Για τον Σωτήρη, η δημιουργικότητα ξεκινά από την περιέργεια και την προσοχή στη λεπτομέρεια.",
+        "Μεγαλώνοντας σε μια οικογένεια με μακρά ιστορία στη φιλοξενία, γνώρισε από νωρίς τον κόσμο της εστίασης. Με τον καιρό, η αγάπη του για το φαγητό, την τέχνη και τον σχεδιασμό εξελίχθηκε σε μια ξεχωριστή δημιουργική ματιά, έντονα επηρεασμένη από την ιαπωνική κουλτούρα και αισθητική.",
+        "Η ιαπωνική προσέγγιση στη μαστοριά, την απλότητα, την ισορροπία και την παρουσίαση έχει γίνει σημαντική πηγή έμπνευσης για εκείνον. Είναι μια επιρροή που ξεπερνά την κουζίνα και φαίνεται στην ατμόσφαιρα, στις καλλιτεχνικές λεπτομέρειες και στη συνολική ταυτότητα του Beerõkouto.",
+        "Με ενεργό ρόλο στην κουζίνα και στη διοίκηση του εστιατορίου, ο Σωτήρης συνδυάζει τη μαγειρική δημιουργικότητα με την επιχειρηματική σκέψη. Το όραμά του είναι μια εμπειρία όπου κάθε πιάτο, κάθε λεπτομέρεια και κάθε στοιχείο του χώρου έχει τον σκοπό του.",
+        "Μαζί με τον αδελφό του, τον Δημήτρη, συνεχίζει να διαμορφώνει τη Μαμά Σοφία σε κάτι που αντανακλά τόσο τις κοινές τους ρίζες όσο και τις προσωπικές τους εμπνεύσεις.",
+      ],
     },
   },
 ] satisfies Brother[];
 
 export const familyStory: LocalizedParagraphs = {
   en: [
-    "Beerõkouto brings together the brothers' shared family roots in hospitality and their individual passions: Dimitris's curiosity for drinks and Sotiris's creativity in food, art, and design.",
+    "Mama Sofia brings together the brothers' shared family roots in hospitality and their individual passions: Dimitris's curiosity for drinks and Sotiris's creativity in food, art, and design.",
     "Together, they shape a welcoming experience that reflects both their roots and their own ideas.",
   ],
   el: [
-    "Το Beerõkouto ενώνει τις κοινές οικογενειακές τους ρίζες στη φιλοξενία με τις ξεχωριστές τους δημιουργικές αναζητήσεις: την περιέργεια του Δημήτρη για τα ποτά και τη δημιουργικότητα του Σωτήρη στο φαγητό, την τέχνη και τον σχεδιασμό.",
+    "Το Mama Sofia ενώνει τις κοινές οικογενειακές τους ρίζες στη φιλοξενία με τις ξεχωριστές τους δημιουργικές αναζητήσεις: την περιέργεια του Δημήτρη για τα ποτά και τη δημιουργικότητα του Σωτήρη στο φαγητό, την τέχνη και τον σχεδιασμό.",
     "Μαζί διαμορφώνουν μια φιλόξενη εμπειρία που αντανακλά τόσο τις ρίζες τους όσο και τις δικές τους ιδέες.",
   ],
 };

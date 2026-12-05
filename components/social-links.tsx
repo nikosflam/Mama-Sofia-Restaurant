@@ -41,11 +41,13 @@ const socialIcons: Record<SocialId, ReactNode> = {
 };
 
 type SocialLinksProps = {
+  opensInNewTabLabel: string;
   className?: string;
   linkFocusClassName?: string;
 };
 
 export default function SocialLinks({
+  opensInNewTabLabel,
   className,
   linkFocusClassName = "focus-visible:ring-olive focus-visible:ring-offset-white",
 }: SocialLinksProps) {
@@ -57,7 +59,8 @@ export default function SocialLinks({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={socialLinkLabels[id]}
+            // aria-label replaces the link's content, so the new-tab hint goes inside it.
+            aria-label={`${socialLinkLabels[id]} (${opensInNewTabLabel})`}
             className={`flex h-11 w-11 items-center justify-center rounded-full bg-olive text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${linkFocusClassName}`}
           >
             {socialIcons[id]}

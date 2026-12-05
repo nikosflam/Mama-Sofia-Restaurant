@@ -79,6 +79,15 @@ export default function Header({
     document.body.style.width = "100%";
     document.body.style.overflow = "hidden";
 
+    // The overlay only blocks the mouse. inert also removes the page behind
+    // the menu from the Tab order and from screen readers.
+    const background = document.querySelectorAll<HTMLElement>(
+      "body > main, body > footer",
+    );
+    background.forEach((element) => {
+      element.inert = true;
+    });
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setOpen(false);
@@ -88,6 +97,9 @@ export default function Header({
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      background.forEach((element) => {
+        element.inert = false;
+      });
       document.body.style.overflow = previousBodyOverflow;
       document.body.style.position = previousBodyPosition;
       document.body.style.top = previousBodyTop;
@@ -145,6 +157,8 @@ export default function Header({
           <Link
             href={`/${locale}`}
             onClick={closeMenu}
+            // The logo sits under the overlay while the menu is open.
+            inert={open}
             className={getNavLinkClassName(
               isHome,
               "font-heading text-xl font-bold tracking-tight",

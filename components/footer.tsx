@@ -18,6 +18,7 @@ type FooterProps = {
     footerSocial: string;
     mapLink: string;
     menu: string;
+    opensInNewTab: string;
     phone: string;
     privacyTitle: string;
     visitUs: string;
@@ -77,6 +78,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
                   className={footerLinkClasses}
                 >
                   {dictionary.mapLink}
+                  <span className="sr-only"> {dictionary.opensInNewTab}</span>
                 </a>
               </p>
             </address>
@@ -127,7 +129,10 @@ export default function Footer({ locale, dictionary }: FooterProps) {
             >
               {dictionary.footerSocial}
             </h2>
-            <SocialLinks linkFocusClassName="focus-visible:ring-sand focus-visible:ring-offset-charcoal" />
+            <SocialLinks
+              opensInNewTabLabel={dictionary.opensInNewTab}
+              linkFocusClassName="focus-visible:ring-sand focus-visible:ring-offset-charcoal"
+            />
           </section>
 
           <section aria-labelledby="footer-legal-heading">

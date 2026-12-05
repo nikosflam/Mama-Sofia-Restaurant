@@ -29,6 +29,7 @@
       "invalid_email": "Please enter a valid email address.",
       "invalid_chars": "Line breaks are not allowed here.",
       "too_large": "Your message is too large.",
+      "rate_limited": "You have sent several messages in a short time. Please wait a few minutes or call us.",
       "server_error": "Something went wrong. Please try again or call us."
     },
     "contactPrivacyLink": "Privacy Policy",
