@@ -58,9 +58,9 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 **Images.** Any `quality` value used on `next/image` must be listed in `images.qualities` in `next.config.ts`.
 
 **Current state.**
-- The contact form sends email through `/api/contact` (Resend test sender; no rate limit yet).
-- `siteUrl` is still the placeholder `https://example.com`.
-- The Greek brother stories are placeholders.
+- The contact form sends email through `/api/contact` (Resend test sender; in-memory rate limit per server instance, 5 per 10 minutes per IP).
+- `siteUrl` is `https://beerokouto.vercel.app`.
+- The privacy page is at `/[locale]/privacy`; its text is in `privacySections` in the dictionaries.
 - `README.md` is a task list, not setup documentation.
 
 ## 1. Think before coding

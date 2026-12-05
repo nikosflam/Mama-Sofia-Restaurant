@@ -68,10 +68,15 @@ export default async function Page({
         </div>
       </section>
       <div className="mx-auto flex max-w-6xl justify-end px-4 py-4 sm:px-6">
-        <SocialLinks />
+        <SocialLinks opensInNewTabLabel={dict.opensInNewTab} />
       </div>
       <MenuPreview locale={locale} dictionary={dict} />
-      <About locale={locale} dictionary={dict} />
+      {/* About is a Client Component: its props are serialized into the page,
+          so pass only the strings it uses. */}
+      <About
+        locale={locale}
+        dictionary={{ about: dict.about, chooseBrother: dict.chooseBrother }}
+      />
       <Reviews title={dict.reviewsTitle} />
       <VisitUs locale={locale} dictionary={dict} />
       <Events

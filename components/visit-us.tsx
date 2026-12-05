@@ -13,6 +13,7 @@ type VisitUsProps = {
     phone: string;
     address: string;
     mapLink: string;
+    opensInNewTab: string;
     openingHours: string;
     hoursUnavailable: string;
     weekdays: Record<Weekday, string>;
@@ -60,6 +61,7 @@ export default function VisitUs({ locale, dictionary }: VisitUsProps) {
                 className={`mt-2 inline-block ${visitLinkClasses}`}
               >
                 {dictionary.mapLink}
+                <span className="sr-only"> {dictionary.opensInNewTab}</span>
               </a>
             </dd>
           </div>

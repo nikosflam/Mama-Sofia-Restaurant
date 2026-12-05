@@ -99,3 +99,8 @@
 2026-12-05 — `<address>` for the contact details of the page owner, `not-italic` to reset the browser default — privacy page contact section
 2026-12-05 — Responsive grid steps (`md:grid-cols-2 lg:grid-cols-4`) so a 4th column doesn't squeeze tablets — components/footer.tsx
 2026-12-05 — GDPR Art. 13 notice contents (legal basis, processors like hosting, right to complain to the DPA) as data, not code — dictionaries/*.json privacySections
+2026-12-05 — `inert`: removes elements from Tab order and the accessibility tree; set on the page behind the open mobile menu — components/header.tsx
+2026-12-05 — Client Component props are serialized into the HTML: pass only the strings used, not the whole dictionary — About in app/[locale]/page.tsx
+2026-12-05 — Fixed-window rate limit in memory (Map of IP → count/reset time), and why it is per instance on serverless — app/api/contact/route.ts
+2026-12-05 — Trust bytes, not headers: `request.text()` + `TextEncoder` byte length instead of `content-length` alone — app/api/contact/route.ts
+2026-12-05 — `aria-label` replaces a link's content, so extra hints (new tab) must go inside the label — components/social-links.tsx
