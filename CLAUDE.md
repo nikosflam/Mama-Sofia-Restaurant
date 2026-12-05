@@ -24,8 +24,13 @@ pnpm lint                 # ESLint (flat config: core-web-vitals + typescript)
 pnpm exec tsc --noEmit    # type-check only
 pnpm build                # production build, includes a type-check
 pnpm start                # serve the production build
+pnpm test                 # Vitest, run once
+pnpm exec vitest          # Vitest in watch mode
+pnpm exec vitest run lib/contact-schema.test.ts -t "honeypot"   # one file / matching tests
 ```
-There is no test runner or test script, so there is no single-test command.
+Tests sit next to the code they test (`*.test.ts`). In a fresh checkout, run `pnpm exec next typegen` before `tsc --noEmit`, or `LayoutProps` is undefined.
+
+CI (`.github/workflows/ci.yml`) runs install, lint, typegen, tsc, test and build on every push to `main` and every pull request.
 
 Next.js APIs may differ from what you remember. Check the docs for the installed version in `node_modules/next/dist/docs/`.
 

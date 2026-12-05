@@ -104,3 +104,7 @@
 2026-12-05 — Fixed-window rate limit in memory (Map of IP → count/reset time), and why it is per instance on serverless — app/api/contact/route.ts
 2026-12-05 — Trust bytes, not headers: `request.text()` + `TextEncoder` byte length instead of `content-length` alone — app/api/contact/route.ts
 2026-12-05 — `aria-label` replaces a link's content, so extra hints (new tab) must go inside the label — components/social-links.tsx
+2026-12-05 — Unit testing a Zod schema with Vitest: `safeParse`, testing the error codes the client sees, `it.each` for tables of cases — lib/contact-schema.test.ts
+2026-12-05 — Mutation check: break the code on purpose and confirm a test fails, so a passing test means something — contact-schema max(50) → max(51)
+2026-12-05 — CI with GitHub Actions: pnpm/action-setup before setup-node, `--frozen-lockfile`, `concurrency` to cancel stale runs — .github/workflows/ci.yml
+2026-12-05 — `next typegen`: Next's global types (LayoutProps) only exist after dev/build/typegen, so a clean CI checkout must generate them before `tsc` — .github/workflows/ci.yml
