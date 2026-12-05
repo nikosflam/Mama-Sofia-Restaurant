@@ -231,7 +231,6 @@ export default function ContactForm({ dictionary, privacyHref }: ContactFormProp
         </div>
         <p className="mt-4 text-sm">
           {dictionary.contactPrivacyNotice}{" "}
-          {/* Placeholder: the privacy page does not exist yet. */}
           <Link
             href={privacyHref}
             className="rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"

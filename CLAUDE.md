@@ -59,7 +59,6 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 
 **Current state.**
 - The contact form sends email through `/api/contact` (Resend test sender; no rate limit yet).
-- The privacy link under the contact form points to `/[locale]/privacy`, which does not exist yet.
 - `siteUrl` is still the placeholder `https://example.com`.
 - The Greek brother stories are placeholders.
 - `README.md` is a task list, not setup documentation.

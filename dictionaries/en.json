@@ -34,6 +34,44 @@
     "contactPrivacyLink": "Privacy Policy",
     "contactFormSubmit": "Send message",
     "contactPrivacyNotice": "We collect these details to respond to your message and use them only to reply.",
+    "privacyTitle": "Privacy Policy",
+    "privacySections": [
+
+      {
+        "heading": "What we collect",
+        "body": "Your first and last name, your email address, your phone number (if you give it), the subject and your message."
+      },
+      {
+        "heading": "Why we collect it",
+        "body": "Only to reply to your message. We don't use your details for marketing and we don't sell them."
+      },
+      {
+        "heading": "Why we are allowed to use it",
+        "body": "You sent us a message and expect an answer, so we have a legitimate interest in using your details to reply. This is the legal basis in Article 6(1)(f) of the GDPR."
+      },
+      {
+        "heading": "Who receives it",
+        "body": "The restaurant receives your message by email. To deliver it, we use Resend, an email service based in the United States. Resend handles your details only to send that email to us. We share them with no one else."
+      },
+      {
+        "heading": "Website hosting",
+        "body": "Our website is hosted by Vercel, a company based in the United States. Like any web server, it automatically records technical details of each visit, such as your IP address and browser, to keep the site running and secure. These logs are kept only for a short time."
+      },
+      {
+        "heading": "How long we keep it",
+        "body": "We keep your message only as long as we need to answer it, and we delete it within 12 months at the latest."
+      },
+      {
+        "heading": "How to ask for deletion",
+        "body": "You can ask us at any time to delete your details. Contact us using the details below. We will delete them and confirm within one month."
+      },
+      {
+        "heading": "Your right to complain",
+        "body": "If you think we have handled your details wrongly, you can complain to the Hellenic Data Protection Authority (www.dpa.gr)."
+      }
+    ],
+    "privacyContactHeading": "Contact us",
+    "footerLegal": "Legal",
     "heroTitle": "Welcome to Mama Sofia Anessis",
     "heroCta": "View our menu",
     "heroImageAlt": "Lit stone facade of Mama Sofia Anessis with outdoor dining",

@@ -12,12 +12,14 @@ type FooterProps = {
     contact: string;
     events: string;
     footerHome: string;
+    footerLegal: string;
     footerNavigation: string;
     footerSitemap: string;
     footerSocial: string;
     mapLink: string;
     menu: string;
     phone: string;
+    privacyTitle: string;
     visitUs: string;
     about: string;
     openingHours: string;
@@ -48,7 +50,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
   return (
     <footer className="mt-auto bg-charcoal text-sand">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <section aria-labelledby="footer-contact-heading">
             <h2
               id="footer-contact-heading"
@@ -126,6 +128,22 @@ export default function Footer({ locale, dictionary }: FooterProps) {
               {dictionary.footerSocial}
             </h2>
             <SocialLinks linkFocusClassName="focus-visible:ring-sand focus-visible:ring-offset-charcoal" />
+          </section>
+
+          <section aria-labelledby="footer-legal-heading">
+            <h2
+              id="footer-legal-heading"
+              className="mb-4 font-heading text-2xl"
+            >
+              {dictionary.footerLegal}
+            </h2>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link href={`/${locale}/privacy`} className={footerLinkClasses}>
+                  {dictionary.privacyTitle}
+                </Link>
+              </li>
+            </ul>
           </section>
         </div>
       </div>
