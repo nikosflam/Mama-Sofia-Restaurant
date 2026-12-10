@@ -58,3 +58,4 @@ One line per entry, newest at the bottom:
 2026-12-05 — tradeoff — Resend test sender only delivers to the Resend account's own email — remove by verifying a domain and sending from it — app/api/contact/route.ts
 2026-12-05 — tradeoff — all `[locale]` routes render per request, rejected ISR — keeps the upcoming/past event split and footer year correct without revalidation; costs some speed — app/[locale]/
 2026-12-05 — tradeoff — Lighthouse 100s were measured on localhost — no network delay, so performance is flattered; remove by measuring the deployed site — (process)
+2026-12-10 — decision — Prettier config is only `semi`, `singleQuote:false`, `tabWidth:2` (the rest are defaults); `*.md`, lockfile and `.claude/` are in `.prettierignore` — rejected formatting Markdown, because the notes are hand-written and CLAUDE.md is rewritten separately; reformat done as its own commit so `.git-blame-ignore-revs` can hide it — .prettierrc.json, .prettierignore

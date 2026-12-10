@@ -29,6 +29,8 @@ jobs:
       # so CI installs exactly what was tested locally.
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      # Fails if any file is not Prettier-formatted; fix locally with `pnpm format`.
+      - run: pnpm format:check
       # A fresh checkout has no .next/ folder, so Next's generated types
       # (LayoutProps, next-env.d.ts) must be created before tsc runs.
       - run: pnpm exec next typegen
