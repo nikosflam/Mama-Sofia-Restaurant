@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { brothers } from "./about";
@@ -29,6 +29,43 @@ describe("image paths in data/", () => {
 
   it("every image path exists in public/", () => {
     const missing = paths.filter(
+      (imagePath) => !existsSync(path.join(process.cwd(), "public", imagePath)),
+    );
+    expect(missing).toEqual([]);
+  });
+});
+
+// Components also hard-code some paths (hero image, Open Graph image). A quoted
+// string that looks like an image path is checked the same way as the data.
+// `\1` closes with the same quote it opened with, so "Sofia's" stays one string.
+const QUOTED_STRING = /(["'])(.*?)\1/g;
+
+function tsxFiles(dir: string): string[] {
+  return readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".tsx"))
+    .map((file) => path.join(dir, file));
+}
+
+const componentPaths = [
+  ...new Set(
+    ["app", "components"]
+      .flatMap(tsxFiles)
+      .flatMap((file) =>
+        [...readFileSync(file, "utf8").matchAll(QUOTED_STRING)].map(
+          (match) => match[2] ?? "",
+        ),
+      )
+      .filter((text) => IMAGE_PATH.test(text)),
+  ),
+];
+
+describe("image paths in app/ and components/", () => {
+  it("finds at least one image path (so the test cannot pass by checking nothing)", () => {
+    expect(componentPaths.length).toBeGreaterThan(0);
+  });
+
+  it("every image path exists in public/", () => {
+    const missing = componentPaths.filter(
       (imagePath) => !existsSync(path.join(process.cwd(), "public", imagePath)),
     );
     expect(missing).toEqual([]);
