@@ -1,4 +1,5 @@
 import Link from "next/link";
+import OpeningHoursContent from "@/components/opening-hours-content";
 import SocialLinks from "@/components/social-links";
 import { groupOpeningHours } from "@/lib/hours";
 import type { Locale } from "@/lib/dictionaries";
@@ -81,21 +82,12 @@ export default function Footer({ locale, dictionary }: FooterProps) {
             </address>
             <div className="mt-4">
               <h3 className="font-semibold">{dictionary.openingHours}</h3>
-              {openingHours.type === "none" ? (
-                <p className="mt-1 text-sm">{dictionary.hoursUnavailable}</p>
-              ) : openingHours.type === "range" ? (
-                <p className="mt-1 text-sm">
-                  {openingHours.days}: {openingHours.periods}
-                </p>
-              ) : (
-                <ul className="mt-1 space-y-2 text-sm">
-                  {openingHours.entries.map((entry) => (
-                    <li key={entry.day}>
-                      {entry.day}: {entry.periods}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <div className="mt-1 text-sm">
+                <OpeningHoursContent
+                  summary={openingHours}
+                  unavailableLabel={dictionary.hoursUnavailable}
+                />
+              </div>
             </div>
           </section>
 
