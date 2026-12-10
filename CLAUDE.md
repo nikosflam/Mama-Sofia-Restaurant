@@ -62,8 +62,6 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 
 **Styling.** Tailwind v4 has no `tailwind.config`. Tokens are in `@theme` in `app/globals.css`, including `wood`. Tailwind runs through a Turbopack loader in `next.config.ts`, with no PostCSS config.
 
-**Images.** Any `quality` value used on `next/image` must be listed in `images.qualities` in `next.config.ts`.
-
 **Current state.**
 - The contact form sends email through `/api/contact` (Resend test sender; in-memory rate limit per server instance, 5 per 10 minutes per IP).
 - `siteUrl` is `https://beerokouto.vercel.app`.
