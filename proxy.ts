@@ -3,7 +3,9 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const locale = pathname.split("/")[1];
+  // split()[1] is `string | undefined` once noUncheckedIndexedAccess is on;
+  // "" is not a locale, so a missing segment falls through to the redirect.
+  const locale = pathname.split("/")[1] ?? "";
 
   if (i18n.locales.includes(locale)) {
     return NextResponse.next();
