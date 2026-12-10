@@ -196,11 +196,7 @@ export default function Header({
               className="h-6 w-6"
             >
               <path
-                d={
-                  open
-                    ? "M6 6l12 12M18 6L6 18"
-                    : "M4 6h16M4 12h16M4 18h16"
-                }
+                d={open ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"}
               />
             </svg>
           </button>

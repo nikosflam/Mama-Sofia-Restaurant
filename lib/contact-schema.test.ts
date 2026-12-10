@@ -45,7 +45,11 @@ describe("contactSchema", () => {
     });
 
     it("turns an empty subject and phone into undefined", () => {
-      const result = contactSchema.parse({ ...valid, subject: "", phone: "  " });
+      const result = contactSchema.parse({
+        ...valid,
+        subject: "",
+        phone: "  ",
+      });
       expect(result.subject).toBeUndefined();
       expect(result.phone).toBeUndefined();
     });

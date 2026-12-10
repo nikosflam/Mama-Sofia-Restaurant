@@ -42,10 +42,7 @@ export default function VisitUs({ locale, dictionary }: VisitUsProps) {
           <div>
             <dt className="font-semibold">{dictionary.phone}</dt>
             <dd className="mt-2">
-              <a
-                href={`tel:${site.phone.e164}`}
-                className={visitLinkClasses}
-              >
+              <a href={`tel:${site.phone.e164}`} className={visitLinkClasses}>
                 {site.phone.display}
               </a>
             </dd>
