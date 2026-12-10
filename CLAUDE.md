@@ -129,4 +129,5 @@ explain the problem and its impact, then propose the fix.
 ## Safety
 - Never add dependencies without asking.
 - Never commit, push, or delete files unless he asks.
-- Don't touch `.env*` or secrets.
+- Don't touch `.env*` or secrets. 
+- Never push without my explicit approval in this conversation; ask before every push.
