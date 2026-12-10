@@ -16,10 +16,7 @@ type MenuPreviewProps = {
 
 const previewItems = (menuData as Dish[]).filter((item) => item.featured);
 
-export default function MenuPreview({
-  locale,
-  dictionary,
-}: MenuPreviewProps) {
+export default function MenuPreview({ locale, dictionary }: MenuPreviewProps) {
   if (previewItems.length === 0) {
     return null;
   }

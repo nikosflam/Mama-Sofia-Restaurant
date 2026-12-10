@@ -1,106 +1,105 @@
 {
-    "title": "Mama Sofia Anessis",
-    "description": "Drinks by Mama Sofia Anessis",
-    "mainNavigation": "Main navigation",
-    "footerNavigation": "Footer navigation",
-    "footerSitemap": "Sitemap",
-    "footerSocial": "Follow us",
-    "footerCredit": "Web Development by nikosflam",
-    "footerHome": "Home",
-    "allRightsReserved": "All rights reserved.",
-    "chooseLanguage": "Choose language",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "menu": "Menu",
-    "contact": "Contact",
-    "contactTitle": "Contact",
-    "contactIntro": "Get in touch with us.",
-    "firstName": "First name",
-    "lastName": "Last name",
-    "email": "Email",
-    "subject": "Subject",
-    "message": "Message",
-    "contactFormTitle": "Send us a message",
-    "contactFormSuccess": "Thank you! Your message was sent.",
-    "contactErrors": {
-      "required": "This field is required.",
-      "too_short": "Please write at least 10 characters.",
-      "too_long": "This text is too long.",
-      "invalid_email": "Please enter a valid email address.",
-      "invalid_chars": "Line breaks are not allowed here.",
-      "too_large": "Your message is too large.",
-      "rate_limited": "You have sent several messages in a short time. Please wait a few minutes or call us.",
-      "server_error": "Something went wrong. Please try again or call us."
+  "title": "Mama Sofia Anessis",
+  "description": "Drinks by Mama Sofia Anessis",
+  "mainNavigation": "Main navigation",
+  "footerNavigation": "Footer navigation",
+  "footerSitemap": "Sitemap",
+  "footerSocial": "Follow us",
+  "footerCredit": "Web Development by nikosflam",
+  "footerHome": "Home",
+  "allRightsReserved": "All rights reserved.",
+  "chooseLanguage": "Choose language",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "menu": "Menu",
+  "contact": "Contact",
+  "contactTitle": "Contact",
+  "contactIntro": "Get in touch with us.",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "email": "Email",
+  "subject": "Subject",
+  "message": "Message",
+  "contactFormTitle": "Send us a message",
+  "contactFormSuccess": "Thank you! Your message was sent.",
+  "contactErrors": {
+    "required": "This field is required.",
+    "too_short": "Please write at least 10 characters.",
+    "too_long": "This text is too long.",
+    "invalid_email": "Please enter a valid email address.",
+    "invalid_chars": "Line breaks are not allowed here.",
+    "too_large": "Your message is too large.",
+    "rate_limited": "You have sent several messages in a short time. Please wait a few minutes or call us.",
+    "server_error": "Something went wrong. Please try again or call us."
+  },
+  "contactPrivacyLink": "Privacy Policy",
+  "contactFormSubmit": "Send message",
+  "contactPrivacyNotice": "We collect these details to respond to your message and use them only to reply.",
+  "privacyTitle": "Privacy Policy",
+  "privacySections": [
+    {
+      "heading": "What we collect",
+      "body": "Your first and last name, your email address, your phone number (if you give it), the subject and your message."
     },
-    "contactPrivacyLink": "Privacy Policy",
-    "contactFormSubmit": "Send message",
-    "contactPrivacyNotice": "We collect these details to respond to your message and use them only to reply.",
-    "privacyTitle": "Privacy Policy",
-    "privacySections": [
-
-      {
-        "heading": "What we collect",
-        "body": "Your first and last name, your email address, your phone number (if you give it), the subject and your message."
-      },
-      {
-        "heading": "Why we collect it",
-        "body": "Only to reply to your message. We don't use your details for marketing and we don't sell them."
-      },
-      {
-        "heading": "Why we are allowed to use it",
-        "body": "You sent us a message and expect an answer, so we have a legitimate interest in using your details to reply. This is the legal basis in Article 6(1)(f) of the GDPR."
-      },
-      {
-        "heading": "Who receives it",
-        "body": "The restaurant receives your message by email. To deliver it, we use Resend, an email service based in the United States. Resend handles your details only to send that email to us. We share them with no one else."
-      },
-      {
-        "heading": "Website hosting",
-        "body": "Our website is hosted by Vercel, a company based in the United States. Like any web server, it automatically records technical details of each visit, such as your IP address and browser, to keep the site running and secure. These logs are kept only for a short time."
-      },
-      {
-        "heading": "How long we keep it",
-        "body": "We keep your message only as long as we need to answer it, and we delete it within 12 months at the latest."
-      },
-      {
-        "heading": "How to ask for deletion",
-        "body": "You can ask us at any time to delete your details. Contact us using the details below. We will delete them and confirm within one month."
-      },
-      {
-        "heading": "Your right to complain",
-        "body": "If you think we have handled your details wrongly, you can complain to the Hellenic Data Protection Authority (www.dpa.gr)."
-      }
-    ],
-    "privacyContactHeading": "Contact us",
-    "footerLegal": "Legal",
-    "heroTitle": "Welcome to Mama Sofia Anessis",
-    "heroCta": "View our menu",
-    "heroImageAlt": "Lit stone facade of Mama Sofia Anessis with outdoor dining",
-    "menuPreview": "Menu Preview",
-    "menuPreviewDescription": "A selection from our menu.",
-    "menuPreviewCta": "View the full menu",
-    "about": "About",
-    "chooseBrother": "Choose a brother",
-    "reviewsTitle": "Reviews",
-    "visitUs": "Visit Us",
-    "phone": "Phone",
-    "address": "Address",
-    "mapLink": "Open in Google Maps",
-    "opensInNewTab": "opens in a new tab",
-    "openingHours": "Opening Hours",
-    "hoursUnavailable": "Opening hours are not available.",
-    "events": "Events",
-    "pastEvents": "Past events",
-    "finished": "Finished",
-    "drinks": "Drinks",
-    "dishes": "Dishes",
-    "weekdays": {
-        "monday": "Monday",
-        "tuesday": "Tuesday",
-        "wednesday": "Wednesday",
-        "thursday": "Thursday",
-        "friday": "Friday",
-        "saturday": "Saturday",
-        "sunday": "Sunday"
+    {
+      "heading": "Why we collect it",
+      "body": "Only to reply to your message. We don't use your details for marketing and we don't sell them."
+    },
+    {
+      "heading": "Why we are allowed to use it",
+      "body": "You sent us a message and expect an answer, so we have a legitimate interest in using your details to reply. This is the legal basis in Article 6(1)(f) of the GDPR."
+    },
+    {
+      "heading": "Who receives it",
+      "body": "The restaurant receives your message by email. To deliver it, we use Resend, an email service based in the United States. Resend handles your details only to send that email to us. We share them with no one else."
+    },
+    {
+      "heading": "Website hosting",
+      "body": "Our website is hosted by Vercel, a company based in the United States. Like any web server, it automatically records technical details of each visit, such as your IP address and browser, to keep the site running and secure. These logs are kept only for a short time."
+    },
+    {
+      "heading": "How long we keep it",
+      "body": "We keep your message only as long as we need to answer it, and we delete it within 12 months at the latest."
+    },
+    {
+      "heading": "How to ask for deletion",
+      "body": "You can ask us at any time to delete your details. Contact us using the details below. We will delete them and confirm within one month."
+    },
+    {
+      "heading": "Your right to complain",
+      "body": "If you think we have handled your details wrongly, you can complain to the Hellenic Data Protection Authority (www.dpa.gr)."
     }
+  ],
+  "privacyContactHeading": "Contact us",
+  "footerLegal": "Legal",
+  "heroTitle": "Welcome to Mama Sofia Anessis",
+  "heroCta": "View our menu",
+  "heroImageAlt": "Lit stone facade of Mama Sofia Anessis with outdoor dining",
+  "menuPreview": "Menu Preview",
+  "menuPreviewDescription": "A selection from our menu.",
+  "menuPreviewCta": "View the full menu",
+  "about": "About",
+  "chooseBrother": "Choose a brother",
+  "reviewsTitle": "Reviews",
+  "visitUs": "Visit Us",
+  "phone": "Phone",
+  "address": "Address",
+  "mapLink": "Open in Google Maps",
+  "opensInNewTab": "opens in a new tab",
+  "openingHours": "Opening Hours",
+  "hoursUnavailable": "Opening hours are not available.",
+  "events": "Events",
+  "pastEvents": "Past events",
+  "finished": "Finished",
+  "drinks": "Drinks",
+  "dishes": "Dishes",
+  "weekdays": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  }
 }

@@ -53,10 +53,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <section aria-labelledby="footer-contact-heading">
-            <h2
-              id="footer-contact-heading"
-              className="font-heading text-2xl"
-            >
+            <h2 id="footer-contact-heading" className="font-heading text-2xl">
               {site.name}
             </h2>
             <address className="mt-4 space-y-3 text-sm not-italic">

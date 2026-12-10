@@ -32,9 +32,19 @@ type ContactResult = { ok: boolean; errors?: Record<string, string> };
 type Status = "idle" | "sending" | "success" | "error";
 
 // Form order, so focus goes to the first invalid field a user would reach.
-const fieldNames = ["firstname", "lastname", "email", "phone", "subject", "message"];
+const fieldNames = [
+  "firstname",
+  "lastname",
+  "email",
+  "phone",
+  "subject",
+  "message",
+];
 
-export default function ContactForm({ dictionary, privacyHref }: ContactFormProps) {
+export default function ContactForm({
+  dictionary,
+  privacyHref,
+}: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const resultRef = useRef<HTMLDivElement>(null);
@@ -195,12 +205,7 @@ export default function ContactForm({ dictionary, privacyHref }: ContactFormProp
       </div>
       {/* Honeypot: humans never see or reach it; bots fill it in. */}
       <div aria-hidden="true" className="absolute -left-[9999px]">
-        <input
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="sm:col-span-2">
         <button

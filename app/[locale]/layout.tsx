@@ -6,7 +6,7 @@ import Header from "@/components/header";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { site, siteUrl } from "@/lib/site";
 import "../globals.css";
-  
+
 const ebGaramond = EB_Garamond({
   variable: "--font-eb-garamond",
   subsets: ["latin"],
@@ -81,10 +81,7 @@ export default async function RootLayout({
           closeMenu={dictionary.closeMenu}
         />
         {children}
-        <Footer
-          locale={locale}
-          dictionary={dictionary}
-        />
+        <Footer locale={locale} dictionary={dictionary} />
       </body>
     </html>
   );

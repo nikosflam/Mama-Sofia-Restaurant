@@ -36,9 +36,13 @@ export const site = {
     en: "28 Orfeos Street, Old Town, Rhodes 85 100",
     el: "Οδός Ορφέως 28, Παλιά Πόλη, Ρόδος 85 100",
   } satisfies LocalizedText,
-  mapUrl: "https://www.google.gr/maps/place/%CE%9C%CE%B1%CE%BC%CE%AC+%CE%A3%CE%BF%CF%86%CE%AF%CE%B1/@36.4436104,28.2226686,15z/data=!4m6!3m5!1s0x149561e95418823d:0x50e3a1d86a6377bb!8m2!3d36.4441769!4d28.2235168!16s%2Fg%2F1tfdv71t?entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+  mapUrl:
+    "https://www.google.gr/maps/place/%CE%9C%CE%B1%CE%BC%CE%AC+%CE%A3%CE%BF%CF%86%CE%AF%CE%B1/@36.4436104,28.2226686,15z/data=!4m6!3m5!1s0x149561e95418823d:0x50e3a1d86a6377bb!8m2!3d36.4441769!4d28.2235168!16s%2Fg%2F1tfdv71t?entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
   socialUrls: [
-    { id: "instagram", url: "https://www.instagram.com/mama_sofiarestaurant/?hl=en" },
+    {
+      id: "instagram",
+      url: "https://www.instagram.com/mama_sofiarestaurant/?hl=en",
+    },
     { id: "untappd", url: "https://untappd.com/v/beerokouto/11943164" },
     {
       id: "tripadvisor",
