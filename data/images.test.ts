@@ -6,6 +6,10 @@ import events from "./events.json";
 import menu from "./menu.json";
 import reviews from "./reviews.json";
 
+// The repo root, resolved from this file (data/) instead of the working
+// directory, so the test passes wherever Vitest is started from.
+const ROOT = path.join(import.meta.dirname, "..");
+
 const IMAGE_PATH = /^\/.+\.(jpe?g|png|webp|avif|gif|svg)$/i;
 
 // Collects every string in the data that looks like an image path, wherever it
@@ -29,7 +33,7 @@ describe("image paths in data/", () => {
 
   it("every image path exists in public/", () => {
     const missing = paths.filter(
-      (imagePath) => !existsSync(path.join(process.cwd(), "public", imagePath)),
+      (imagePath) => !existsSync(path.join(ROOT, "public", imagePath)),
     );
     expect(missing).toEqual([]);
   });
@@ -41,7 +45,10 @@ describe("image paths in data/", () => {
 const QUOTED_STRING = /(["'])(.*?)\1/g;
 
 function tsxFiles(dir: string): string[] {
-  return readdirSync(dir, { recursive: true, encoding: "utf8" })
+  return readdirSync(path.join(ROOT, dir), {
+    recursive: true,
+    encoding: "utf8",
+  })
     .filter((file) => file.endsWith(".tsx"))
     .map((file) => path.join(dir, file));
 }
@@ -51,9 +58,11 @@ const componentPaths = [
     ["app", "components"]
       .flatMap(tsxFiles)
       .flatMap((file) =>
-        [...readFileSync(file, "utf8").matchAll(QUOTED_STRING)].map(
-          (match) => match[2] ?? "",
-        ),
+        [
+          ...readFileSync(path.join(ROOT, file), "utf8").matchAll(
+            QUOTED_STRING,
+          ),
+        ].map((match) => match[2] ?? ""),
       )
       .filter((text) => IMAGE_PATH.test(text)),
   ),
@@ -66,7 +75,7 @@ describe("image paths in app/ and components/", () => {
 
   it("every image path exists in public/", () => {
     const missing = componentPaths.filter(
-      (imagePath) => !existsSync(path.join(process.cwd(), "public", imagePath)),
+      (imagePath) => !existsSync(path.join(ROOT, "public", imagePath)),
     );
     expect(missing).toEqual([]);
   });
