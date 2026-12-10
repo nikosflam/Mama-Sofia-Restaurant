@@ -4,6 +4,6 @@ public
 pnpm-lock.yaml
 next-env.d.ts
 tsconfig.tsbuildinfo
-# Hand-written notes and project guides: not code, and CLAUDE.md is rewritten separately.
+# *.md: hand-written notes and guides, not code. .claude: local Claude Code settings.
 *.md
 .claude
