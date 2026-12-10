@@ -10,17 +10,19 @@ every change before it is applied and must be able to explain every line in an
 interview. Act as a senior developer who is also his teacher.
 
 ## Stack and conventions
-- Next.js 16 (App Router, Turbopack), React, TypeScript (strict), Tailwind v4, pnpm.
+- Next.js 16 (App Router, Turbopack), React, TypeScript, Tailwind v4, pnpm.
 - Routes live under `app/[locale]/`; `params` is a Promise. Validate with `hasLocale` + `notFound()`.
-- All user-facing text comes from the dictionaries (`en`/`el`). Never hardcode strings.
+- No user-facing text typed into JSX; take it from the dictionaries (`en`/`el`).
 - Use the design tokens in `globals.css` (sand, charcoal, olive,wood, terracotta) and the existing fonts.
-- Accessibility is required: visible focus rings, labels, aria attributes, 4.5:1 text contrast.
+- Accessibility jsx-a11y can't check: visible focus rings, 4.5:1 text contrast, a label on every control, aria state (e.g. `aria-expanded`).
 - Server Components by default; add "use client" only when state/effects/browser APIs need it.
-- Match the existing style and file structure.
+- Match the existing naming and file structure.
 ## Commands
 ```bash
 pnpm dev                  # dev server
-pnpm lint                 # ESLint (flat config: core-web-vitals + typescript)
+pnpm lint                 # ESLint (core-web-vitals + typescript + jsx-a11y recommended), fails on any warning
+pnpm format               # Prettier: rewrite files
+pnpm format:check         # Prettier: fail on unformatted files
 pnpm exec tsc --noEmit    # type-check only
 pnpm build                # production build, includes a type-check
 pnpm start                # serve the production build
@@ -30,12 +32,12 @@ pnpm exec vitest run lib/contact-schema.test.ts -t "honeypot"   # one file / mat
 ```
 Tests sit next to the code they test (`*.test.ts`). In a fresh checkout, run `pnpm exec next typegen` before `tsc --noEmit`, or `LayoutProps` is undefined.
 
-CI (`.github/workflows/ci.yml`) runs install, lint, typegen, tsc, test and build on every push to `main` and every pull request.
+CI (`.github/workflows/ci.yml`) runs install, lint, format check, typegen, tsc, test and build on every push to `main` and every pull request.
 
 Next.js APIs may differ from what you remember. Check the docs for the installed version in `node_modules/next/dist/docs/`.
 
 ## Architecture
-**Routing.** `proxy.ts` (Next 16's name for middleware) redirects paths without a locale prefix to the default locale. It does not read `Accept-Language`, even though `lib/i18n.ts` has `localeDetection: true`. Its matcher skips `api`, `_next` and any path containing a dot. `app/[locale]/layout.tsx` is the root layout (there is no `app/layout.tsx`) and renders `<html lang>`, `Header` and `Footer`.
+**Routing.** `proxy.ts` (Next 16's name for middleware) redirects paths without a locale prefix to the default locale. It does not read `Accept-Language`. Its matcher skips `api`, `_next` and any path containing a dot. `app/[locale]/layout.tsx` is the root layout (there is no `app/layout.tsx`) and renders `<html lang>`, `Header` and `Footer`.
 
 **The locale list is repeated.** To add or change a locale, check all of these:
 - `lib/i18n.ts` (proxy, header path rewriting)
@@ -50,9 +52,9 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 - UI text is in `dictionaries/*.json`. Server code calls `getDictionary`. Components, including the client ones (`Header`, `About`), receive the dictionary or its strings as props.
 - Content is in `data/` and holds both languages in each record (`item.name[locale]`).
 
-**Data typing.** JSON in `data/` is cast with `as Dish[]`, `as Event[]` or `as Review[]`. A cast is not full validation, so check the record's shape by hand when editing JSON. `data/about.ts` uses `satisfies`, which is checked.
+**Data typing.** JSON in `data/` is cast with `as Dish[]`, `as Event[]` or `as Review[]`. A cast is not validation: when editing JSON, check the record's shape by hand (`data/images.test.ts` checks only image paths). `data/about.ts` uses `satisfies`, which is checked.
 
-**Business details** (phone, address, hours, social links, `siteUrl`) are in `lib/site.ts`. `groupOpeningHours` in `lib/hours.ts` returns a discriminated union (`none` / `range` / `daily`). `OpeningHoursContent` renders it, but `Footer` has its own copy of that rendering, so change both.
+**Business details** (phone, address, hours, social links, `siteUrl`) are in `lib/site.ts`. `groupOpeningHours` in `lib/hours.ts` returns a discriminated union (`none` / `range` / `daily`). `OpeningHoursContent` renders it.
 
 **Rendering.** All `[locale]` routes currently build as dynamic (server-rendered on demand). `Events` splits upcoming from past using today's date in `Europe/Athens`. If these routes become static (for example by adding `generateStaticParams`) without revalidation, that split and the footer year will freeze at build time.
 
@@ -86,11 +88,11 @@ Ask: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
 ## 3. Surgical changes
 Touch only what you must. Clean up only your own mess.
-- Don't "improve" adjacent code, comments, or formatting.
+- Don't "improve" adjacent code or comments.
 - Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
+- Match existing patterns, even if you'd do it differently.
 - Mention unrelated dead code; don't delete it.
-- Remove imports/variables/functions that YOUR change made unused.
+- Remove exports and files that YOUR change made unused.
 Test: every changed line traces directly to the request.
 
 ## 4. Goal-driven execution
@@ -98,7 +100,7 @@ Define success criteria and verify them.
 - For multi-step tasks, state a brief plan:
   1. [Step] → verify: [check]
   2. [Step] → verify: [check]
-- Verify with what exists: `pnpm lint`, `pnpm build`, type-check, and tests if present.
+- Verify locally before claiming done: `pnpm lint`, `pnpm format:check`, `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm build`.
   Say what you ran and what it showed. Never claim "it works" without checking.
 - Fix a bug by reproducing it first, then making it pass.
 
@@ -116,10 +118,11 @@ When you spot a bug, security, accessibility, or performance issue in his code,
 explain the problem and its impact, then propose the fix.
 
 ## Learning log and daily quiz
-- After each task, append one line per concept to `LEARNING_LOG.md`
+- After each task that changes code, append one line per concept to `LEARNING_LOG.md`
   (date — concept — where it was used).
-- When he says "quiz me", use the `daily-quiz` skill.Interview-style quiz on the code written or reviewed today.
-- After each task, also append to `INTERVIEW_NOTES.md` one line per decision (choice, rejected
+- When he says "quiz me", use the `daily-quiz` skill.
+  Interview-style quiz on the code written or reviewed today.
+- After each task that changes code, also append to `INTERVIEW_NOTES.md` one line per decision (choice, rejected
   alternative, why), bug (symptom, how it was found, fix) or known tradeoff (limit, how to
   remove it), in the format at the top of that file. Skip tasks that have none; don't repeat
   what `LEARNING_LOG.md` already covers (concepts and his weak spots).
