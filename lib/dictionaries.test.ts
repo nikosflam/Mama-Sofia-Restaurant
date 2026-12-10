@@ -8,8 +8,14 @@ function flatten(value: unknown, prefix = ""): Record<string, string> {
   if (typeof value === "string") {
     return { [prefix]: value };
   }
+  if (typeof value !== "object" || value === null) {
+    const found = value === null ? "null" : typeof value;
+    throw new Error(
+      `Dictionary value at "${prefix}" must be a string, got ${found}`,
+    );
+  }
   const result: Record<string, string> = {};
-  for (const [key, child] of Object.entries(value as object)) {
+  for (const [key, child] of Object.entries(value)) {
     Object.assign(result, flatten(child, prefix ? `${prefix}.${key}` : key));
   }
   return result;
