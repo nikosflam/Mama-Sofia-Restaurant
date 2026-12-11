@@ -77,7 +77,14 @@ export default async function Page({
         locale={locale}
         dictionary={{ about: dict.about, chooseBrother: dict.chooseBrother }}
       />
-      <Reviews title={dict.reviewsTitle} />
+      <Reviews
+        labels={{
+          title: dict.reviewsTitle,
+          previousReview: dict.previousReview,
+          nextReview: dict.nextReview,
+          slideLabel: dict.slideLabel,
+        }}
+      />
       <VisitUs locale={locale} dictionary={dict} />
       <Events
         locale={locale}

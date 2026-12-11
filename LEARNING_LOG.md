@@ -158,3 +158,9 @@
 2026-12-11 — Testing Library queries by role (`getAllByRole("heading", { level: 3 })` finds elements the way a user or screen reader sees them, not by CSS class) — `components/menu-preview.test.tsx`
 2026-12-11 — Test cleanup (without `cleanup` after each test, the DOM of one render stays in the next test) — `vitest.setup.ts`
 2026-12-11 — `it.each` (runs one test body once per value in a list) — `components/menu-preview.test.tsx`
+2026-12-11 — Modulo with negative numbers (`%` keeps the sign of the left side, so `-1 % 5` is `-1`; add the length first to wrap backwards) — `goTo` in `components/reviews-carousel.tsx`
+2026-12-11 — Functional state update (`setState((index) => …)` computes the next value from the latest state, not from a stale closure) — `goTo` in `components/reviews-carousel.tsx`
+2026-12-11 — `useId` (React gives a stable unique id for `aria-labelledby` / `aria-controls`, the same on server and client) — `components/reviews-carousel.tsx`
+2026-12-11 — ARIA carousel pattern (`aria-roledescription`, `aria-live="polite"`, `role="group"` slides labelled "2 of 5") — `components/reviews-carousel.tsx`
+2026-12-11 — `invisible` vs `hidden` (`invisible` keeps the element's space in layout, so stacked slides don't change the height) — `components/reviews-carousel.tsx`
+2026-12-11 — `user-event` vs `fireEvent` (user-event simulates the whole sequence of a real click or key press, including focus) — `components/reviews-carousel.test.tsx`
