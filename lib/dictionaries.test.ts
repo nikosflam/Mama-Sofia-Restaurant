@@ -38,6 +38,14 @@ describe("dictionaries", () => {
   it.each([
     ["en", flatEn],
     ["el", flatEl],
+  ])("%s slideLabel has {current} and {total}", (_locale, flat) => {
+    expect(flat.slideLabel).toContain("{current}");
+    expect(flat.slideLabel).toContain("{total}");
+  });
+
+  it.each([
+    ["en", flatEn],
+    ["el", flatEl],
   ])("%s has no empty values", (_locale, flat) => {
     const empty = Object.entries(flat)
       .filter(([, text]) => text.trim() === "")
