@@ -175,3 +175,11 @@
 2026-12-11 — Speech-bubble tail with CSS (a rotated square whose two outer borders continue the card's border) — `components/reviews-carousel.tsx`
 2026-12-11 — Decorative vs meaningful content for screen readers (`aria-hidden` on stars and dots, the rating kept as `sr-only` "5/5") — `components/reviews-carousel.tsx`
 2026-12-11 — Icon-only buttons need `aria-label` (the label comes from the dictionary, so Greek works) — Prev/Next in `components/reviews-carousel.tsx`
+2026-12-11 — Async Server Component tested by awaiting it: `render(await Page({ params: Promise.resolve({ locale }) }))` — `app/[locale]/about/page.test.tsx`
+2026-12-11 — `generateMetadata` runs separately from the page, so each one guards the locale with `hasLocale` + `notFound()` — `app/[locale]/about/page.tsx`
+2026-12-11 — `satisfies` checks a value's shape without widening its type (vs a `: Type` annotation) — `greekDishesIntro` in `data/about.ts`
+2026-12-11 — `noUncheckedIndexedAccess`: `array[0]` is `T | undefined`, and Vitest doesn't type-check, so only `tsc` catches it — `components/about.test.tsx`
+2026-12-11 — Testing that something is absent (`queryByText` returns `null`, `getByText` throws) — `components/about.test.tsx`
+2026-12-11 — Heading outline: one `h1` per page, `h2` per section, no skipped levels — `app/[locale]/about/page.tsx`
+2026-12-11 — Link vs button: navigation is a real `<a href>` (Next `Link`), found in tests by `role="link"` — Greek dishes CTA in `app/[locale]/about/page.tsx`
+2026-12-11 — Red-green-refactor: write the failing test first and check it fails for the right reason (missing module, missing key, wrong `href`) — all of spec 4

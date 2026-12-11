@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { brothers, familyStory } from "@/data/about";
+import { brothers } from "@/data/about";
 import { useState } from "react";
 import type { BrotherId } from "@/data/about";
 import type { Locale } from "@/lib/dictionaries";
@@ -73,12 +73,6 @@ export default function About({ locale, dictionary }: AboutProps) {
             </div>
           </div>
         </article>
-
-        <div className="mx-auto mt-10 max-w-3xl space-y-4 text-center text-lg leading-relaxed">
-          {familyStory[locale].map((paragraph, index) => (
-            <p key={`family-story-${index}`}>{paragraph}</p>
-          ))}
-        </div>
       </div>
     </section>
   );

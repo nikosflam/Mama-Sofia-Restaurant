@@ -42,7 +42,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
   );
   const sitemapLinks = [
     { href: `/${locale}`, label: dictionary.footerHome },
-    { href: `/${locale}#about`, label: dictionary.about },
+    { href: `/${locale}/about`, label: dictionary.about },
     { href: `/${locale}/menu`, label: dictionary.menu },
     { href: `/${locale}/contact`, label: dictionary.contact },
     { href: `/${locale}#visit-us`, label: dictionary.visitUs },

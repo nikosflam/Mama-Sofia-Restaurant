@@ -78,3 +78,14 @@ export const familyStory: LocalizedParagraphs = {
     "Μαζί διαμορφώνουν μια φιλόξενη εμπειρία που αντανακλά τόσο τις ρίζες τους όσο και τις δικές τους ιδέες.",
   ],
 };
+
+export const greekDishesIntro = {
+  en: [
+    "Alongside our beers and drinks, our kitchen serves Greek dishes made the way we grew up eating them.",
+    "Have a look at the menu and find something to share at the table.",
+  ],
+  el: [
+    "Δίπλα στις μπύρες και τα ποτά μας, η κουζίνα μας σερβίρει ελληνικά πιάτα, όπως τα μάθαμε στο τραπέζι της οικογένειας.",
+    "Δείτε το μενού και διαλέξτε κάτι για να μοιραστείτε στο τραπέζι.",
+  ],
+} satisfies LocalizedParagraphs;
