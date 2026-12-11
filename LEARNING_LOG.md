@@ -200,3 +200,5 @@
 2026-12-11 — Tailwind named groups (`group/reveal`, `group-data-[reveal=hidden]/reveal:`) to style children from a parent's data attribute — components/reveal.tsx, components/social-links.tsx
 2026-12-11 — CSS custom property per item (`--i`) with `calc(var(--i)*60ms)` for a staggered `transition-delay`; `as CSSProperties` cast — components/social-links.tsx
 2026-12-11 — `it.each` to run the same test over a prop's values — components/reveal.test.tsx
+2026-12-11 — Static image import (`StaticImageData`: Next gives width, height and blur placeholder at build time) — `data/dish-photos.ts`
+2026-12-11 — `noUncheckedIndexedAccess` (indexing a Record may give `undefined`) and the `!` non-null assertion — `dishPhotos[item.id]!` in `components/menu-preview.tsx`
