@@ -53,22 +53,30 @@ function tsxFiles(dir: string): string[] {
     .map((file) => path.join(dir, file));
 }
 
+// A static import (`from "@/public/x.jpg"`) names the same file, so its
+// specifier is turned into the "/x.jpg" form the rest of the test checks.
+const PUBLIC_IMPORT = /from\s+"@\/public(\/[^"]+)"/g;
+
 const componentPaths = [
   ...new Set(
     ["app", "components"]
       .flatMap(tsxFiles)
-      .flatMap((file) =>
-        [
-          ...readFileSync(path.join(ROOT, file), "utf8").matchAll(
-            QUOTED_STRING,
-          ),
-        ].map((match) => match[2] ?? ""),
-      )
+      .flatMap((file) => {
+        const source = readFileSync(path.join(ROOT, file), "utf8");
+        return [
+          ...[...source.matchAll(QUOTED_STRING)].map((match) => match[2] ?? ""),
+          ...[...source.matchAll(PUBLIC_IMPORT)].map((match) => match[1] ?? ""),
+        ];
+      })
       .filter((text) => IMAGE_PATH.test(text)),
   ),
 ];
 
 describe("image paths in app/ and components/", () => {
+  it("finds the hero photo, which is a static import", () => {
+    expect(componentPaths).toContain("/anessis-hero-front.jpg");
+  });
+
   it("finds at least one image path (so the test cannot pass by checking nothing)", () => {
     expect(componentPaths.length).toBeGreaterThan(0);
   });

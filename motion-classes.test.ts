@@ -9,19 +9,23 @@ const ROOT = import.meta.dirname;
 // Tailwind v4's translate-* and scale-* set the CSS `translate` and `scale`
 // properties, so `transform: none` can't undo them for a user who asked for
 // less motion. Only `motion-safe:` keeps them off, so a hover or press movement
-// without it is a bug.
+// without it is a bug. Keyframe animations (`animate-*`) are the same, on any
+// state.
 const MOVEMENT = /^-?(translate|scale)(-|$)/;
+const ANIMATION = /^animate-/;
 
 // Splits each class token on ":" (variants first, the utility last) and
-// returns the tokens that move on hover/active without `motion-safe:`.
+// returns the tokens that move on hover/active, or animate, without
+// `motion-safe:`.
 function unsafeMotionClasses(source: string): string[] {
   return (source.match(/[^\s"'`]+/g) ?? []).filter((token) => {
     const parts = token.split(":");
     const utility = parts.pop() ?? "";
+    if (parts.includes("motion-safe")) return false;
     return (
-      MOVEMENT.test(utility) &&
-      (parts.includes("hover") || parts.includes("active")) &&
-      !parts.includes("motion-safe")
+      ANIMATION.test(utility) ||
+      (MOVEMENT.test(utility) &&
+        (parts.includes("hover") || parts.includes("active")))
     );
   });
 }
@@ -36,6 +40,12 @@ function tsxFiles(dir: string): string[] {
 }
 
 describe("unsafeMotionClasses", () => {
+  it("flags animate-* utilities without motion-safe", () => {
+    expect(
+      unsafeMotionClasses("animate-fade-up motion-safe:animate-hero-zoom"),
+    ).toEqual(["animate-fade-up"]);
+  });
+
   it("flags hover and active movement without motion-safe", () => {
     expect(
       unsafeMotionClasses(
@@ -64,7 +74,7 @@ describe("button motion in app/ and components/", () => {
     expect(files.length).toBeGreaterThan(0);
   });
 
-  it("every hover/active translate or scale class is behind motion-safe:", () => {
+  it("every hover/active movement and animate-* class is behind motion-safe:", () => {
     const found = files.flatMap((file) =>
       unsafeMotionClasses(readFileSync(path.join(ROOT, file), "utf8")).map(
         (token) => `${file}: ${token}`,

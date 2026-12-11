@@ -68,7 +68,8 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${ebGaramond.variable} ${inter.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${ebGaramond.variable} ${inter.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-sand text-charcoal font-body">
         <Header

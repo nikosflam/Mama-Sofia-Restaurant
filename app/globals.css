@@ -6,6 +6,31 @@
   --color-charcoal: #1e1b18;
   --color-wood: #6b4a32;
   --color-terracotta: #a63f2a;
+
+  /* Hero load motion. scale/translate (not transform) so nothing fights the
+     button hover lift. Always used behind motion-safe:. */
+  --animate-hero-zoom: hero-zoom 1.2s ease-out both;
+  --animate-fade-up: fade-up 600ms ease-out both;
+
+  @keyframes hero-zoom {
+    from {
+      scale: 1.05;
+    }
+    to {
+      scale: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
 }
 
 @theme inline {
