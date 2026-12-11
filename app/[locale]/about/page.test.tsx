@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { familyStory, greekDishesIntro } from "@/data/about";
+import menu from "@/data/menu.json";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
+import type { Dish } from "@/types/menu";
 import Page, { generateMetadata } from "./page";
 
 // jsdom has neither matchMedia nor IntersectionObserver, and Reveal needs both.
@@ -73,6 +75,32 @@ describe("About page, Greek dishes", () => {
       }
       const link = screen.getByRole("link", { name: dict.menuPreviewCta });
       expect(link.getAttribute("href")).toBe(`/${locale}/menu`);
+    },
+  );
+});
+
+describe("About page, featured dish cards", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "shows one h3 and a blur photo per featured dish, in data order (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+      const featured = (menu as Dish[]).filter((d) => d.featured);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const section = screen
+        .getByRole("heading", { level: 2, name: dict.greekDishes })
+        .closest("section")!;
+      const names = Array.from(section.querySelectorAll("h3")).map(
+        (h) => h.textContent,
+      );
+      expect(names).toEqual(featured.map((d) => d.name[locale]));
+      for (const dish of featured) {
+        const photo = within(section).getByRole("img", {
+          name: dish.name[locale],
+        });
+        expect(photo.style.backgroundImage).toContain("data:image");
+      }
     },
   );
 });
