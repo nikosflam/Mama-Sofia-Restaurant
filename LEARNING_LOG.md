@@ -151,3 +151,6 @@
 2026-12-10 — Weak spot: approvals and deletion — thought `git branch -d` protects uncommitted changes (it only refuses unmerged commits) and missed that the real risk was an ambiguous scope plus remote deletes (`git push origin --delete`), which act outside the machine
 2026-12-10 — Weak spot: CI clean environment (repeat) — could not explain why `tsc` passes locally but fails in CI: `.next/types` exists locally from dev/build, is gitignored, and is missing in a fresh checkout until `next typegen` runs
 2026-12-10 — Weak spot: `typeof null` — `typeof null === "object"`, so an object check needs an explicit `value === null` guard or `Object.entries(null)` crashes with an unhelpful TypeError
+2026-12-11 — String literal union (a type that allows only the listed exact strings) — `Dish.category` in `types/menu.ts`
+2026-12-11 — Property access on a union type (a key must exist on every member to be read) — `dict.beers`, since `getDictionary` returns `typeof en | typeof el`
+2026-12-11 — Returning `null` from a component to render nothing — `MenuSection` hides a category with no items, `app/[locale]/menu/page.tsx`

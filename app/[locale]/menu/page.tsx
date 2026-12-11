@@ -77,6 +77,7 @@ export default async function Page({
   }
   const dict = await getDictionary(locale);
   const menu = menuData as Dish[];
+  const beers = menu.filter((item) => item.category === "beer");
   const drinks = menu.filter((item) => item.category === "drink");
   const dishes = menu.filter((item) => item.category === "dish");
   const currencyFormatter = createCurrencyFormatter(locale);
@@ -86,6 +87,12 @@ export default async function Page({
       <h1 className="mb-8 text-center text-3xl sm:text-4xl md:text-5xl">
         {dict.menu}
       </h1>
+      <MenuSection
+        title={dict.beers}
+        items={beers}
+        locale={locale}
+        currencyFormatter={currencyFormatter}
+      />
       <MenuSection
         title={dict.drinks}
         items={drinks}

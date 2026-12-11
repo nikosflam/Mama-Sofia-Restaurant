@@ -3,7 +3,7 @@ export type Dish = {
   description: LocalizedText;
   id: string;
   price: number;
-  category: "dish" | "drink";
+  category: "dish" | "drink" | "beer";
   featured?: boolean;
   allergens: string[]; //TODO: consider using a more structured type for allergens, e.g. an enum or a union of string literals
   photo?: string;
