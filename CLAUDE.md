@@ -30,7 +30,7 @@ pnpm test                 # Vitest, run once
 pnpm exec vitest          # Vitest in watch mode
 pnpm exec vitest run lib/contact-schema.test.ts -t "honeypot"   # one file / matching tests
 ```
-Tests sit next to the code they test (`*.test.ts`). In a fresh checkout, run `pnpm exec next typegen` before `tsc --noEmit`, or `LayoutProps` is undefined.
+Tests sit next to the code they test (`*.test.ts`). Component tests are `*.test.tsx` next to the component and start with `// @vitest-environment jsdom`; without that comment a file runs in node, where there is no DOM. `vitest.setup.ts` unmounts rendered components after each test. In a fresh checkout, run `pnpm exec next typegen` before `tsc --noEmit`, or `LayoutProps` is undefined.
 
 CI (`.github/workflows/ci.yml`) runs install, lint, format check, typegen, tsc, test and build on every push to `main` and every pull request.
 

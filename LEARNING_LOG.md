@@ -154,3 +154,7 @@
 2026-12-11 — String literal union (a type that allows only the listed exact strings) — `Dish.category` in `types/menu.ts`
 2026-12-11 — Property access on a union type (a key must exist on every member to be read) — `dict.beers`, since `getDictionary` returns `typeof en | typeof el`
 2026-12-11 — Returning `null` from a component to render nothing — `MenuSection` hides a category with no items, `app/[locale]/menu/page.tsx`
+2026-12-11 — Per-file Vitest environment (a `// @vitest-environment jsdom` comment makes only that file run in a fake browser DOM) — `components/menu-preview.test.tsx`
+2026-12-11 — Testing Library queries by role (`getAllByRole("heading", { level: 3 })` finds elements the way a user or screen reader sees them, not by CSS class) — `components/menu-preview.test.tsx`
+2026-12-11 — Test cleanup (without `cleanup` after each test, the DOM of one render stays in the next test) — `vitest.setup.ts`
+2026-12-11 — `it.each` (runs one test body once per value in a list) — `components/menu-preview.test.tsx`
