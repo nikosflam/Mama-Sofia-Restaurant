@@ -2,14 +2,70 @@
   {
     "id": "4",
     "name": {
-      "en": "Mythos Beer",
-      "el": "Μπύρα Mythos"
+      "en": "Mythos",
+      "el": "Mythos"
     },
     "description": {
       "en": "A refreshing Greek lager.",
       "el": "Μια δροσιστική ελληνική lager."
     },
     "price": 5.5,
+    "category": "beer",
+    "allergens": []
+  },
+  {
+    "id": "5",
+    "name": {
+      "en": "Fix Hellas",
+      "el": "Fix Hellas"
+    },
+    "description": {
+      "en": "A classic Greek lager with a crisp, clean finish.",
+      "el": "Μια κλασική ελληνική lager με καθαρή, τραγανή επίγευση."
+    },
+    "price": 5,
+    "category": "beer",
+    "allergens": []
+  },
+  {
+    "id": "6",
+    "name": {
+      "en": "Alfa",
+      "el": "Alfa"
+    },
+    "description": {
+      "en": "A smooth, golden Greek lager.",
+      "el": "Μια απαλή, χρυσαφένια ελληνική lager."
+    },
+    "price": 5,
+    "category": "beer",
+    "allergens": []
+  },
+  {
+    "id": "7",
+    "name": {
+      "en": "Nissos Pilsner",
+      "el": "Nissos Pilsner"
+    },
+    "description": {
+      "en": "An unfiltered craft pilsner brewed on the island of Tinos.",
+      "el": "Μια αφιλτράριστη craft pilsner από την Τήνο."
+    },
+    "price": 6.5,
+    "category": "beer",
+    "allergens": []
+  },
+  {
+    "id": "8",
+    "name": {
+      "en": "Homemade Lemonade",
+      "el": "Σπιτική Λεμονάδα"
+    },
+    "description": {
+      "en": "Freshly squeezed lemons, lightly sweetened, served over ice.",
+      "el": "Φρεσκοστυμμένα λεμόνια, ελαφρώς γλυκαμένη, με πάγο."
+    },
+    "price": 3.5,
     "category": "drink",
     "allergens": []
   },
