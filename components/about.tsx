@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { brothers } from "@/data/about";
+import Link from "next/link";
+import { aboutTeaser, brothers } from "@/data/about";
 import { useState } from "react";
 import type { BrotherId } from "@/data/about";
 import type { Locale } from "@/lib/dictionaries";
@@ -11,6 +12,7 @@ type AboutProps = {
   dictionary: {
     about: string;
     chooseBrother: string;
+    meetTheFamily: string;
   };
 };
 
@@ -25,9 +27,12 @@ export default function About({ locale, dictionary }: AboutProps) {
   return (
     <section id="about" className="bg-sand py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <h2 className="mb-10 text-center font-heading text-3xl sm:text-4xl">
+        <h2 className="mb-4 text-center font-heading text-3xl sm:text-4xl">
           {dictionary.about}
         </h2>
+        <p className="mx-auto mb-10 max-w-2xl text-center">
+          {aboutTeaser[locale]}
+        </p>
 
         <div
           role="group"
@@ -73,6 +78,15 @@ export default function About({ locale, dictionary }: AboutProps) {
             </div>
           </div>
         </article>
+
+        <div className="mt-8 text-center">
+          <Link
+            href={`/${locale}/about`}
+            className="inline-flex rounded-sm bg-olive px-5 py-3 font-semibold text-sand hover:bg-olive/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
+          >
+            {dictionary.meetTheFamily}
+          </Link>
+        </div>
       </div>
     </section>
   );
