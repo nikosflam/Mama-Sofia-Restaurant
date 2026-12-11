@@ -6,6 +6,7 @@ import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import About from "@/components/about";
 import Events from "@/components/events";
 import MenuPreview from "@/components/menu-preview";
+import Reveal from "@/components/reveal";
 import Reviews from "@/components/reviews";
 import SocialLinks from "@/components/social-links";
 import VisitUs from "@/components/visit-us";
@@ -61,7 +62,7 @@ export default async function Page({
           </h1>
           <Link
             href={`/${locale}/menu`}
-            className="rounded-sm bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+            className="rounded-sm bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
           >
             {dict.heroCta}
           </Link>
@@ -70,28 +71,38 @@ export default async function Page({
       <div className="mx-auto flex max-w-6xl justify-end px-4 py-4 sm:px-6">
         <SocialLinks opensInNewTabLabel={dict.opensInNewTab} />
       </div>
-      <MenuPreview locale={locale} dictionary={dict} />
+      <Reveal>
+        <MenuPreview locale={locale} dictionary={dict} />
+      </Reveal>
       {/* About is a Client Component: its props are serialized into the page,
           so pass only the strings it uses. */}
-      <About
-        locale={locale}
-        dictionary={{ about: dict.about, chooseBrother: dict.chooseBrother }}
-      />
-      <Reviews
-        labels={{
-          title: dict.reviewsTitle,
-          previousReview: dict.previousReview,
-          nextReview: dict.nextReview,
-          slideLabel: dict.slideLabel,
-        }}
-      />
-      <VisitUs locale={locale} dictionary={dict} />
-      <Events
-        locale={locale}
-        title={dict.events}
-        pastEvents={dict.pastEvents}
-        finished={dict.finished}
-      />
+      <Reveal>
+        <About
+          locale={locale}
+          dictionary={{ about: dict.about, chooseBrother: dict.chooseBrother }}
+        />
+      </Reveal>
+      <Reveal>
+        <Reviews
+          labels={{
+            title: dict.reviewsTitle,
+            previousReview: dict.previousReview,
+            nextReview: dict.nextReview,
+            slideLabel: dict.slideLabel,
+          }}
+        />
+      </Reveal>
+      <Reveal>
+        <VisitUs locale={locale} dictionary={dict} />
+      </Reveal>
+      <Reveal>
+        <Events
+          locale={locale}
+          title={dict.events}
+          pastEvents={dict.pastEvents}
+          finished={dict.finished}
+        />
+      </Reveal>
     </main>
   );
 }

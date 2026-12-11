@@ -164,3 +164,14 @@
 2026-12-11 — ARIA carousel pattern (`aria-roledescription`, `aria-live="polite"`, `role="group"` slides labelled "2 of 5") — `components/reviews-carousel.tsx`
 2026-12-11 — `invisible` vs `hidden` (`invisible` keeps the element's space in layout, so stacked slides don't change the height) — `components/reviews-carousel.tsx`
 2026-12-11 — `user-event` vs `fireEvent` (user-event simulates the whole sequence of a real click or key press, including focus) — `components/reviews-carousel.test.tsx`
+2026-12-11 — IntersectionObserver (the browser tells you when an element enters the viewport, instead of listening to scroll events) — `useReveal` in `components/reveal.tsx`
+2026-12-11 — Custom hook (a function starting with `use` that bundles state + effect so a component stays small) — `useReveal` in `components/reveal.tsx`
+2026-12-11 — Effect cleanup (the function an effect returns runs on unmount, so the observer can't leak) — `components/reveal.tsx`
+2026-12-11 — `children` as a Server Component boundary (a Client Component receiving `children` doesn't make those children client code) — `Reveal` in `app/[locale]/page.tsx`
+2026-12-11 — `matchMedia("(prefers-reduced-motion: reduce)")` (reads the user's OS setting from JS) — `components/reveal.tsx`
+2026-12-11 — Tailwind `motion-safe:` variant (applies a style only when the user has not asked for less motion) — buttons in `components/*.tsx`
+2026-12-11 — Faking browser APIs in tests (`vi.stubGlobal`, a fake class that records calls, `vi.spyOn(...).mockReturnValue`) — `components/reveal.test.tsx`
+2026-12-11 — Tailwind v4 `translate-*` / `scale-*` set the CSS `translate` / `scale` properties, not `transform` (so `transform: none` and `transition-transform` don't affect them) — `components/reveal.tsx`
+2026-12-11 — Speech-bubble tail with CSS (a rotated square whose two outer borders continue the card's border) — `components/reviews-carousel.tsx`
+2026-12-11 — Decorative vs meaningful content for screen readers (`aria-hidden` on stars and dots, the rating kept as `sr-only` "5/5") — `components/reviews-carousel.tsx`
+2026-12-11 — Icon-only buttons need `aria-label` (the label comes from the dictionary, so Greek works) — Prev/Next in `components/reviews-carousel.tsx`
