@@ -132,3 +132,17 @@ explain the problem and its impact, then propose the fix.
 - Never commit or delete files unless he asks.
 - Don't touch `.env*` or secrets. 
 - Never push without my explicit approval in this conversation; ask before every push.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues (`nikosflam/Beerokouto`), used through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
