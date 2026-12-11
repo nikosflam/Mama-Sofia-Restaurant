@@ -186,3 +186,6 @@
 2026-12-11 — Mocking a module with `vi.mock` + a mutable variable to set `usePathname()` per test — `components/header.test.tsx`
 2026-12-11 — Rendering a list from one array (`pageLinks.map`) with `key={href}` so `aria-current` logic lives in one place — `components/header.tsx`
 2026-12-11 — `aria-current="page"` marks the current link for screen readers; underline is the non-colour visual cue (WCAG 1.4.1) — `components/header.tsx`
+2026-12-11 — Passing a Client Component only the strings it uses (`meetTheFamily` added to the `About` props) so its serialized props stay small — `components/about.tsx`, `app/[locale]/page.tsx`
+2026-12-11 — `satisfies LocalizedText` on content data (checked shape without widening the type) — `aboutTeaser` in `data/about.ts`
+2026-12-11 — Testing document order by collecting `getAllByRole("heading", { level: 2 })` into an array and comparing with `toEqual` — `app/[locale]/page.test.tsx`

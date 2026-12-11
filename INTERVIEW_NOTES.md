@@ -106,3 +106,5 @@ One line per entry, newest at the bottom:
 2026-12-11 — tradeoff — `/fr/about` first gets a 307 from the proxy (it adds the default locale) and then a 404 at `/en/fr/about`, not a direct 404; remove by making the proxy return 404 for unknown prefixes — proxy.ts
 2026-12-11 — decision — current page = exact `pathname === href`, not `startsWith`; `startsWith("/en")` would mark Home current on every page — components/header.tsx
 2026-12-11 — tradeoff — header tests find page links by excluding links with `hreflang` (the language links) instead of a test id; breaks if page links ever get `hreflang`; remove by adding a `data-testid` or a labelled group — components/header.test.tsx
+2026-12-11 — decision — teaser lives in `data/about.ts` (content), the link label in the dictionary (UI text); reusing `familyStory` would repeat the About page word for word — data/about.ts, dictionaries/*.json
+2026-12-11 — tradeoff — the Home order test breaks if `data/events.json` empties (Events renders `null`); fix with test-only data, not by deleting the assertion — app/[locale]/page.test.tsx

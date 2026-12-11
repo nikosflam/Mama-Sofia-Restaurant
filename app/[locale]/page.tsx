@@ -71,16 +71,20 @@ export default async function Page({
       <div className="mx-auto flex max-w-6xl justify-end px-4 py-4 sm:px-6">
         <SocialLinks opensInNewTabLabel={dict.opensInNewTab} />
       </div>
-      <Reveal>
-        <MenuPreview locale={locale} dictionary={dict} />
-      </Reveal>
       {/* About is a Client Component: its props are serialized into the page,
           so pass only the strings it uses. */}
       <Reveal>
         <About
           locale={locale}
-          dictionary={{ about: dict.about, chooseBrother: dict.chooseBrother }}
+          dictionary={{
+            about: dict.about,
+            chooseBrother: dict.chooseBrother,
+            meetTheFamily: dict.meetTheFamily,
+          }}
         />
+      </Reveal>
+      <Reveal>
+        <MenuPreview locale={locale} dictionary={dict} />
       </Reveal>
       <Reveal>
         <Reviews
@@ -93,15 +97,15 @@ export default async function Page({
         />
       </Reveal>
       <Reveal>
-        <VisitUs locale={locale} dictionary={dict} />
-      </Reveal>
-      <Reveal>
         <Events
           locale={locale}
           title={dict.events}
           pastEvents={dict.pastEvents}
           finished={dict.finished}
         />
+      </Reveal>
+      <Reveal>
+        <VisitUs locale={locale} dictionary={dict} />
       </Reveal>
     </main>
   );

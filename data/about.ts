@@ -79,6 +79,11 @@ export const familyStory: LocalizedParagraphs = {
   ],
 };
 
+export const aboutTeaser = {
+  en: "Two brothers, one family table. Meet the people behind Mama Sofia.",
+  el: "Δύο αδέλφια, ένα οικογενειακό τραπέζι. Γνωρίστε τους ανθρώπους πίσω από τη Μαμά Σοφία.",
+} satisfies LocalizedText;
+
 export const greekDishesIntro = {
   en: [
     "Alongside our beers and drinks, our kitchen serves Greek dishes made the way we grew up eating them.",
