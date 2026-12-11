@@ -74,6 +74,8 @@ export default async function RootLayout({
         <Header
           locale={locale}
           mainNavigationLabel={dictionary.mainNavigation}
+          homeLabel={dictionary.footerHome}
+          aboutLabel={dictionary.about}
           menuLabel={dictionary.menu}
           contactLabel={dictionary.contact}
           chooseLanguageLabel={dictionary.chooseLanguage}

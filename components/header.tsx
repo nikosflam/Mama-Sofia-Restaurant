@@ -9,6 +9,8 @@ import { site } from "@/lib/site";
 type HeaderProps = {
   locale: string;
   mainNavigationLabel: string;
+  homeLabel: string;
+  aboutLabel: string;
   menuLabel: string;
   contactLabel: string;
   chooseLanguageLabel: string;
@@ -42,6 +44,8 @@ function getNavLinkClassName(
 export default function Header({
   locale,
   mainNavigationLabel,
+  homeLabel,
+  aboutLabel,
   menuLabel,
   contactLabel,
   chooseLanguageLabel,
@@ -50,6 +54,12 @@ export default function Header({
 }: HeaderProps) {
   const pathname = usePathname() ?? `/${locale}`;
   const isHome = pathname === `/${locale}`;
+  const pageLinks = [
+    { href: `/${locale}`, label: homeLabel },
+    { href: `/${locale}/about`, label: aboutLabel },
+    { href: `/${locale}/menu`, label: menuLabel },
+    { href: `/${locale}/contact`, label: contactLabel },
+  ];
   const [open, setOpen] = useState(false);
   const previousPathname = useRef(pathname);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -216,42 +226,28 @@ export default function Header({
             open ? "visible translate-x-0" : "invisible translate-x-full"
           } md:static md:mt-0 md:w-auto md:max-w-none md:flex-row md:items-center md:gap-x-5 md:gap-y-2 md:overflow-visible md:bg-transparent md:px-0 md:py-0 md:pt-0 md:text-inherit md:shadow-none md:transition-none md:visible md:translate-x-0`}
         >
-          <Link
-            href={`/${locale}/menu`}
-            onClick={closeMenu}
-            className={getNavLinkClassName(
-              isHome,
-              `font-medium hover:underline ${mobileNavSeparatorClasses}`,
-              "focus-visible:ring-olive focus-visible:ring-offset-2",
-              homePanelLinkInteractionClasses,
-            )}
-          >
-            {menuLabel}
-          </Link>
-          <Link
-            href={`/${locale}/contact`}
-            onClick={closeMenu}
-            className={getNavLinkClassName(
-              isHome,
-              `font-medium hover:underline ${mobileNavSeparatorClasses}`,
-              "focus-visible:ring-olive focus-visible:ring-offset-2",
-              homePanelLinkInteractionClasses,
-            )}
-          >
-            {contactLabel}
-          </Link>
-          <a
-            href={`tel:${site.phone.e164}`}
-            onClick={closeMenu}
-            className={getNavLinkClassName(
-              isHome,
-              `font-medium hover:underline ${mobileNavSeparatorClasses}`,
-              "focus-visible:ring-olive focus-visible:ring-offset-2",
-              homePanelLinkInteractionClasses,
-            )}
-          >
-            {site.phone.display}
-          </a>
+          {pageLinks.map(({ href, label }) => {
+            const isCurrent = pathname === href;
+
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={closeMenu}
+                aria-current={isCurrent ? "page" : undefined}
+                className={getNavLinkClassName(
+                  isHome,
+                  `font-medium hover:underline ${mobileNavSeparatorClasses} ${
+                    isCurrent ? "underline decoration-2 underline-offset-8" : ""
+                  }`,
+                  "focus-visible:ring-olive focus-visible:ring-offset-2",
+                  homePanelLinkInteractionClasses,
+                )}
+              >
+                {label}
+              </Link>
+            );
+          })}
           <div
             role="group"
             aria-label={chooseLanguageLabel}
