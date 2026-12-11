@@ -202,3 +202,4 @@
 2026-12-11 — `it.each` to run the same test over a prop's values — components/reveal.test.tsx
 2026-12-11 — Static image import (`StaticImageData`: Next gives width, height and blur placeholder at build time) — `data/dish-photos.ts`
 2026-12-11 — `noUncheckedIndexedAccess` (indexing a Record may give `undefined`) and the `!` non-null assertion — `dishPhotos[item.id]!` in `components/menu-preview.tsx`
+2026-12-11 — Reusing a data-keyed photo map (`dishPhotos`) in a second page; `within()` to scope a Testing Library query to one section — app/[locale]/about/page.tsx, page.test.tsx
