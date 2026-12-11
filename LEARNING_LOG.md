@@ -189,3 +189,7 @@
 2026-12-11 — Passing a Client Component only the strings it uses (`meetTheFamily` added to the `About` props) so its serialized props stay small — `components/about.tsx`, `app/[locale]/page.tsx`
 2026-12-11 — `satisfies LocalizedText` on content data (checked shape without widening the type) — `aboutTeaser` in `data/about.ts`
 2026-12-11 — Testing document order by collecting `getAllByRole("heading", { level: 2 })` into an array and comparing with `toEqual` — `app/[locale]/page.test.tsx`
+2026-12-11 — CSS @keyframes in Tailwind v4 @theme + --animate-* tokens, motion-safe:, animation-fill-mode both — app/globals.css, app/[locale]/page.tsx
+2026-12-11 — Static image import + `placeholder="blur"` (Next generates width, height and blur at build time) — app/[locale]/page.tsx
+2026-12-11 — A Vite plugin with `load()` to stub image imports in Vitest — vitest.config.mts
+2026-12-11 — `svh` vs `vh` units, `overflow-hidden` to clip a scaled child, `scroll-smooth` + `data-scroll-behavior` in Next 16 — page.tsx, layout.tsx

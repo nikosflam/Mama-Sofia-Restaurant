@@ -11,6 +11,7 @@ import Reviews from "@/components/reviews";
 import SocialLinks from "@/components/social-links";
 import VisitUs from "@/components/visit-us";
 import { getLocalizedAlternates } from "@/lib/metadata";
+import heroImage from "@/public/anessis-hero-front.jpg";
 
 export async function generateMetadata({
   params,
@@ -41,12 +42,13 @@ export default async function Page({
 
   return (
     <main>
-      <section className="relative min-h-[320px] sm:min-h-[420px]">
+      <section className="relative min-h-[320px] overflow-hidden sm:min-h-[420px] lg:min-h-[100svh]">
         <Image
-          src="/anessis-hero-front.jpg"
+          src={heroImage}
           alt={dict.heroImageAlt}
+          placeholder="blur"
           fill
-          className="object-cover"
+          className="object-cover motion-safe:animate-hero-zoom"
           loading="eager"
           fetchPriority="high"
           quality={60}
@@ -56,16 +58,52 @@ export default async function Page({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-charcoal/70 via-charcoal/30 to-transparent"
         />
-        <div className="absolute inset-0 flex flex-col items-start justify-end gap-4 bg-linear-to-t from-charcoal/80 to-charcoal/10 px-6 py-8 sm:px-10">
-          <h1 className="font-heading text-[clamp(1.75rem,5vw,3.5rem)] text-sand">
-            {dict.heroTitle}
-          </h1>
-          <Link
-            href={`/${locale}/menu`}
-            className="rounded-sm bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+        <div className="absolute inset-0 flex flex-col items-start justify-end gap-4 bg-linear-to-t from-charcoal/80 to-charcoal/10 px-6 py-8 sm:px-10 lg:pb-24">
+          <div className="motion-safe:animate-fade-up motion-safe:[animation-delay:150ms]">
+            <h1 className="max-w-3xl text-balance font-heading text-[clamp(1.75rem,5vw,4.5rem)] text-sand">
+              {dict.heroTitle}
+            </h1>
+            <div
+              aria-hidden="true"
+              className="mt-4 h-1 w-16 rounded-full bg-terracotta"
+            />
+          </div>
+          <div className="flex flex-wrap gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:300ms]">
+            <Link
+              href={`/${locale}/menu`}
+              className="rounded-sm bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+            >
+              {dict.heroCta}
+            </Link>
+            <Link
+              href={`/${locale}/contact`}
+              className="rounded-sm border border-sand px-5 py-3 font-semibold text-sand hover:bg-sand/10 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+            >
+              {dict.contact}
+            </Link>
+          </div>
+        </div>
+        {/* The wrapper centers the cue; the link animates. Both can't use the
+            CSS `translate` property, which the fade-up keyframes also set. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex">
+          <a
+            href="#about"
+            aria-label={dict.scrollToAbout}
+            className="pointer-events-auto flex size-11 items-center justify-center rounded-full text-sand hover:bg-sand/10 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal motion-safe:animate-fade-up motion-safe:[animation-delay:450ms]"
           >
-            {dict.heroCta}
-          </Link>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-6"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </a>
         </div>
       </section>
       <div className="mx-auto flex max-w-6xl justify-end px-4 py-4 sm:px-6">
