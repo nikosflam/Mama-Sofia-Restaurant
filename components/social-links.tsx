@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { site, type SocialId } from "@/lib/site";
 
 const socialLinkLabels: Record<SocialId, string> = {
@@ -53,8 +53,14 @@ export default function SocialLinks({
 }: SocialLinksProps) {
   return (
     <ul className={`flex gap-3${className ? ` ${className}` : ""}`}>
-      {site.socialUrls.map(({ id, url }) => (
-        <li key={id}>
+      {site.socialUrls.map(({ id, url }, index) => (
+        <li
+          key={id}
+          // CSSProperties has no custom properties, so the cast is needed. It is
+          // safe: React passes `--i` to the DOM as it is, and nothing else reads it.
+          style={{ "--i": index } as CSSProperties}
+          className="transition-[opacity,translate] duration-500 ease-out [transition-delay:calc(var(--i)*60ms)] group-data-[reveal=hidden]/reveal:translate-y-2 group-data-[reveal=hidden]/reveal:opacity-0"
+        >
           <a
             href={url}
             target="_blank"

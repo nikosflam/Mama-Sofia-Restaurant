@@ -107,7 +107,9 @@ export default async function Page({
         </div>
       </section>
       <div className="mx-auto flex max-w-6xl justify-end px-4 py-4 sm:px-6">
-        <SocialLinks opensInNewTabLabel={dict.opensInNewTab} />
+        <Reveal stagger>
+          <SocialLinks opensInNewTabLabel={dict.opensInNewTab} />
+        </Reveal>
       </div>
       {/* About is a Client Component: its props are serialized into the page,
           so pass only the strings it uses. */}
