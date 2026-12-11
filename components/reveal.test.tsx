@@ -48,9 +48,9 @@ function setReducedMotion(reduced: boolean) {
   }));
 }
 
-function renderReveal() {
+function renderReveal(stagger = false) {
   const { container } = render(
-    <Reveal>
+    <Reveal stagger={stagger}>
       <p>hi</p>
     </Reveal>,
   );
@@ -80,24 +80,57 @@ describe("Reveal", () => {
     expect(html).not.toContain("data-reveal");
   });
 
-  it("hides a section below the viewport after mount and observes it", () => {
-    setTop(window.innerHeight + 100);
+  it.each([false, true])(
+    "hides a section below the viewport after mount and observes it (stagger: %s)",
+    (stagger) => {
+      setTop(window.innerHeight + 100);
 
-    const wrapper = renderReveal();
+      const wrapper = renderReveal(stagger);
 
-    expect(wrapper?.getAttribute("data-reveal")).toBe("hidden");
-    expect(FakeIntersectionObserver.instances[0]?.observed).toEqual([wrapper]);
+      expect(wrapper?.getAttribute("data-reveal")).toBe("hidden");
+      expect(FakeIntersectionObserver.instances[0]?.observed).toEqual([
+        wrapper,
+      ]);
+    },
+  );
+
+  it.each([false, true])(
+    "reveals once when the section intersects, then stops observing (stagger: %s)",
+    (stagger) => {
+      setTop(window.innerHeight + 100);
+      const wrapper = renderReveal(stagger);
+      const observer = FakeIntersectionObserver.instances[0];
+
+      act(() => observer?.trigger(true));
+
+      expect(wrapper?.hasAttribute("data-reveal")).toBe(false);
+      expect(observer?.disconnected).toBe(true);
+    },
+  );
+
+  it("with stagger, the wrapper joins the reveal group instead of hiding itself", () => {
+    const wrapper = renderReveal(true);
+
+    expect(wrapper?.className).toContain("group/reveal");
+    expect(wrapper?.className).not.toContain("data-[reveal=hidden]:opacity-0");
   });
 
-  it("reveals once when the section intersects, then stops observing", () => {
-    setTop(window.innerHeight + 100);
+  it("without stagger, the wrapper hides itself and is no group", () => {
     const wrapper = renderReveal();
-    const observer = FakeIntersectionObserver.instances[0];
 
-    act(() => observer?.trigger(true));
+    expect(wrapper?.className).toContain("data-[reveal=hidden]:opacity-0");
+    expect(wrapper?.className).not.toContain("group/reveal");
+  });
 
-    expect(wrapper?.hasAttribute("data-reveal")).toBe(false);
-    expect(observer?.disconnected).toBe(true);
+  it("renders children with nothing hidden in the server HTML when staggered", () => {
+    const html = renderToString(
+      <Reveal stagger>
+        <p>hi</p>
+      </Reveal>,
+    );
+
+    expect(html).toContain("hi");
+    expect(html).not.toContain("data-reveal");
   });
 
   it("never hides a section already in the viewport", () => {

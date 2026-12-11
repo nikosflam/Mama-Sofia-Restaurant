@@ -197,3 +197,6 @@
 2026-12-11 — Roving tabindex and a `ref` callback array to move focus between tabs — components/about.tsx
 2026-12-11 — `inert` + `opacity-0` panels stacked in one CSS grid cell for a crossfade with zero layout shift — components/about.tsx
 2026-12-11 — `user-event` keyboard tests (`user.keyboard("{ArrowRight}")`) and `renderToString` to check server HTML — components/about.test.tsx
+2026-12-11 — Tailwind named groups (`group/reveal`, `group-data-[reveal=hidden]/reveal:`) to style children from a parent's data attribute — components/reveal.tsx, components/social-links.tsx
+2026-12-11 — CSS custom property per item (`--i`) with `calc(var(--i)*60ms)` for a staggered `transition-delay`; `as CSSProperties` cast — components/social-links.tsx
+2026-12-11 — `it.each` to run the same test over a prop's values — components/reveal.test.tsx

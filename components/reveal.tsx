@@ -39,7 +39,20 @@ function useReveal() {
   return { ref, hidden };
 }
 
-export default function Reveal({ children }: { children: ReactNode }) {
+// Whole strings, not built pieces: Tailwind finds classes by scanning the source.
+const wrapperClass =
+  "transition-[opacity,translate] duration-500 ease-out data-[reveal=hidden]:translate-y-4 data-[reveal=hidden]:opacity-0";
+// With `stagger` the wrapper stays still: it only carries data-reveal, and the
+// children react to it through this named group.
+const staggerClass = "group/reveal";
+
+export default function Reveal({
+  children,
+  stagger = false,
+}: {
+  children: ReactNode;
+  stagger?: boolean;
+}) {
   const { ref, hidden } = useReveal();
 
   return (
@@ -48,7 +61,7 @@ export default function Reveal({ children }: { children: ReactNode }) {
     <div
       ref={ref}
       data-reveal={hidden ? "hidden" : undefined}
-      className="transition-[opacity,translate] duration-500 ease-out data-[reveal=hidden]:translate-y-4 data-[reveal=hidden]:opacity-0"
+      className={stagger ? staggerClass : wrapperClass}
     >
       {children}
     </div>

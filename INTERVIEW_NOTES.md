@@ -114,3 +114,6 @@ One line per entry, newest at the bottom:
 2026-12-11 — decision — both brother panels are always rendered in one grid cell, the inactive one `inert` + `opacity-0`, instead of conditional rendering; a removed element can't fade and the height would jump — components/about.tsx
 2026-12-11 — tradeoff — the cell is as tall as the taller story, so the shorter one leaves blank space; remove by animating height, at the cost of layout shift — components/about.tsx
 2026-12-11 — tradeoff — Testing Library role queries don't treat `inert` as hidden, so tests assert the `inert` attribute directly — components/about.test.tsx
+2026-12-11 — decision — `Reveal` got a `stagger` prop instead of a second observer component: one observer, one set of tests, the per-icon delay is pure CSS — components/reveal.tsx
+2026-12-11 — decision — stagger classes always sit on `SocialLinks` items, also in the footer; they only act inside a `group/reveal` with `data-reveal=hidden`, so the footer is unchanged — components/social-links.tsx
+2026-12-11 — tradeoff — no stagger below `lg`: the strip is on screen at load, so `Reveal` never hides it; remove by hiding it regardless of position, at the cost of a flash — components/reveal.tsx
