@@ -211,7 +211,7 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-sm bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+          className="rounded-sm bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
         >
           {dictionary.contactFormSubmit}
         </button>

@@ -41,7 +41,7 @@ export default function About({ locale, dictionary }: AboutProps) {
               aria-pressed={selectedId === brother.id}
               aria-controls="selected-brother"
               onClick={() => setSelectedId(brother.id)}
-              className={`rounded-sm border px-5 py-3 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand ${
+              className={`rounded-sm border px-5 py-3 font-semibold transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand ${
                 selectedId === brother.id
                   ? "border-olive bg-olive text-sand"
                   : "border-wood/20 bg-white text-charcoal hover:border-olive"

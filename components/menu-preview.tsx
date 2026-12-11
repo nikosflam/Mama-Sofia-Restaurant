@@ -63,7 +63,7 @@ export default function MenuPreview({ locale, dictionary }: MenuPreviewProps) {
         <div className="mt-8 text-center">
           <Link
             href={`/${locale}/menu`}
-            className="inline-flex rounded-sm bg-olive px-5 py-3 font-semibold text-sand hover:bg-olive/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
+            className="inline-flex rounded-sm bg-olive px-5 py-3 font-semibold text-sand hover:bg-olive/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
           >
             {dictionary.menuPreviewCta}
           </Link>
