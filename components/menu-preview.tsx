@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { dishPhotos } from "@/data/dish-photos";
 import menuData from "@/data/menu.json";
 import { createCurrencyFormatter } from "@/lib/currency";
 import type { Locale } from "@/lib/dictionaries";
@@ -39,16 +40,14 @@ export default function MenuPreview({ locale, dictionary }: MenuPreviewProps) {
               key={item.id}
               className="rounded-sm border border-wood/20 bg-sand p-6 text-center"
             >
-              {item.photo && (
-                <Image
-                  src={item.photo}
-                  alt={item.name[locale]}
-                  width={640}
-                  height={480}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="mb-4 aspect-[4/3] w-full rounded-sm object-cover"
-                />
-              )}
+              <Image
+                // dish-photos.test.ts guarantees every featured dish has a photo.
+                src={dishPhotos[item.id]!}
+                alt={item.name[locale]}
+                placeholder="blur"
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="mb-4 aspect-[4/3] w-full rounded-sm object-cover"
+              />
               <h3 className="font-heading text-xl sm:text-2xl">
                 {item.name[locale]}
               </h3>

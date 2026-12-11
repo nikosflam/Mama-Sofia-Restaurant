@@ -117,3 +117,5 @@ One line per entry, newest at the bottom:
 2026-12-11 — decision — `Reveal` got a `stagger` prop instead of a second observer component: one observer, one set of tests, the per-icon delay is pure CSS — components/reveal.tsx
 2026-12-11 — decision — stagger classes always sit on `SocialLinks` items, also in the footer; they only act inside a `group/reveal` with `data-reveal=hidden`, so the footer is unchanged — components/social-links.tsx
 2026-12-11 — tradeoff — no stagger below `lg`: the strip is on screen at load, so `Reveal` never hides it; remove by hiding it regardless of position, at the cost of a flash — components/reveal.tsx
+2026-12-11 — decision — dish photos are static imports in `data/dish-photos.ts`, keyed by dish id, not paths in `menu.json` — Next makes the blur and size at build time with no `sharp` dependency, and a missing file fails the build — data/dish-photos.ts
+2026-12-11 — tradeoff — `public/dish-*.jpg` are temporary placeholders (the hero photo cropped to 4:3) — replace by overwriting the three files with the same names; no code change — public/

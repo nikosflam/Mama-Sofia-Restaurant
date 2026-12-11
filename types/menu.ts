@@ -6,7 +6,6 @@ export type Dish = {
   category: "dish" | "drink" | "beer";
   featured?: boolean;
   allergens: string[]; //TODO: consider using a more structured type for allergens, e.g. an enum or a union of string literals
-  photo?: string;
 };
 
 export type LocalizedText = {
