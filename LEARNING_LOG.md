@@ -193,3 +193,7 @@
 2026-12-11 — Static image import + `placeholder="blur"` (Next generates width, height and blur at build time) — app/[locale]/page.tsx
 2026-12-11 — A Vite plugin with `load()` to stub image imports in Vitest — vitest.config.mts
 2026-12-11 — `svh` vs `vh` units, `overflow-hidden` to clip a scaled child, `scroll-smooth` + `data-scroll-behavior` in Next 16 — page.tsx, layout.tsx
+2026-12-11 — WAI-ARIA tabs pattern: `role=tablist/tab/tabpanel`, `aria-selected`, `aria-controls`/`aria-labelledby` — components/about.tsx
+2026-12-11 — Roving tabindex and a `ref` callback array to move focus between tabs — components/about.tsx
+2026-12-11 — `inert` + `opacity-0` panels stacked in one CSS grid cell for a crossfade with zero layout shift — components/about.tsx
+2026-12-11 — `user-event` keyboard tests (`user.keyboard("{ArrowRight}")`) and `renderToString` to check server HTML — components/about.test.tsx
