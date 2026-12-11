@@ -104,3 +104,5 @@ One line per entry, newest at the bottom:
 2026-12-11 — tradeoff — no `@testing-library/jest-dom` in the project, so tests use `.textContent` and `getAttribute` with `toBe`; failure messages are less clear; remove by adding jest-dom (needs approval for a new dependency) — app/[locale]/about/page.test.tsx
 2026-12-11 — tradeoff — the Menu button's classes are copied from `MenuPreview` instead of shared; remove by extracting a shared button component if a third copy appears — app/[locale]/about/page.tsx, components/menu-preview.tsx
 2026-12-11 — tradeoff — `/fr/about` first gets a 307 from the proxy (it adds the default locale) and then a 404 at `/en/fr/about`, not a direct 404; remove by making the proxy return 404 for unknown prefixes — proxy.ts
+2026-12-11 — decision — current page = exact `pathname === href`, not `startsWith`; `startsWith("/en")` would mark Home current on every page — components/header.tsx
+2026-12-11 — tradeoff — header tests find page links by excluding links with `hreflang` (the language links) instead of a test id; breaks if page links ever get `hreflang`; remove by adding a `data-testid` or a labelled group — components/header.test.tsx

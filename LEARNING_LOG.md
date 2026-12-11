@@ -183,3 +183,6 @@
 2026-12-11 — Heading outline: one `h1` per page, `h2` per section, no skipped levels — `app/[locale]/about/page.tsx`
 2026-12-11 — Link vs button: navigation is a real `<a href>` (Next `Link`), found in tests by `role="link"` — Greek dishes CTA in `app/[locale]/about/page.tsx`
 2026-12-11 — Red-green-refactor: write the failing test first and check it fails for the right reason (missing module, missing key, wrong `href`) — all of spec 4
+2026-12-11 — Mocking a module with `vi.mock` + a mutable variable to set `usePathname()` per test — `components/header.test.tsx`
+2026-12-11 — Rendering a list from one array (`pageLinks.map`) with `key={href}` so `aria-current` logic lives in one place — `components/header.tsx`
+2026-12-11 — `aria-current="page"` marks the current link for screen readers; underline is the non-colour visual cue (WCAG 1.4.1) — `components/header.tsx`
