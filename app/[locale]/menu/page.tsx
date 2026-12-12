@@ -154,6 +154,23 @@ export default async function Page({
           <h1 className="text-3xl sm:text-4xl md:text-5xl">{dict.menu}</h1>
         </PhotoHeader>
       </div>
+      <div className="mb-8 text-sm">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {Object.entries(dietaryIcons).map(([flag, icon]) => (
+            <li key={flag} className="flex items-center gap-2">
+              <Image
+                src={icon}
+                alt=""
+                width={20}
+                height={20}
+                className="size-5"
+              />
+              {dict.dietary[flag as Dietary]}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2">{dict.askAboutAllergens}</p>
+      </div>
       {sections.map(({ category, title, id, photo }) => (
         <MenuSection
           key={category}

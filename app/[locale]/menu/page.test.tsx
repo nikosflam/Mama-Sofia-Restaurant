@@ -93,3 +93,39 @@ describe("Menu page, dietary icons", () => {
     },
   );
 });
+
+describe("Menu page, dietary legend", () => {
+  it.each<Locale>(["en", "el"])(
+    "explains both icons between the header and Beers (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      const { container } = render(
+        await Page({ params: Promise.resolve({ locale }) }),
+      );
+
+      const note = screen.getByText(dict.askAboutAllergens);
+      const legend = note.previousElementSibling!;
+      expect(legend.tagName).toBe("UL");
+      const items = Array.from(legend.querySelectorAll("li"));
+      expect(items.map((item) => item.textContent)).toEqual([
+        dict.dietary.vegetarian,
+        dict.dietary.vegan,
+      ]);
+      // The visible label says it all, so the icon adds nothing to read.
+      expect(
+        items.map((item) => item.querySelector("img")?.getAttribute("alt")),
+      ).toEqual(["", ""]);
+
+      const header = screen.getByRole("heading", { level: 1 });
+      const beers = container.querySelector("section#beers")!;
+      expect(
+        header.compareDocumentPosition(legend) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        note.compareDocumentPosition(beers) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    },
+  );
+});
