@@ -235,3 +235,5 @@
 2026-12-12 — Union of string literals (a type that allows only the listed strings) — `Dish["category"]` in `types/menu.ts`
 2026-12-12 — Rendering a list from a config array with `map` and `key` instead of repeating JSX — menu sections in `app/[locale]/menu/page.tsx`
 2026-12-12 — `git reflog` (a local record of where HEAD has been) and `git cherry-pick -n` (apply a commit's changes without committing) — recovering the menu commit dropped by `git reset`
+2026-12-12 — Vitest `setupFiles`: its `beforeEach` runs before each test file's own hooks, so a file can override a default stub — `vitest.setup.ts`, `components/reveal.test.tsx`
+2026-12-12 — `vi.stubGlobal` sets a property on `globalThis`; `vi.unstubAllGlobals` removes every stub, including the setup file's — `vitest.setup.ts`

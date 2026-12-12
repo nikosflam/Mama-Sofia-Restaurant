@@ -1,28 +1,9 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { familyStory, familyStoryMore, greekDishesIntro } from "@/data/about";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import Page, { generateMetadata } from "./page";
-
-// jsdom has neither matchMedia nor IntersectionObserver, and Reveal needs both.
-// matches: false means "the visitor has not asked for reduced motion".
-class NoopIntersectionObserver {
-  observe() {}
-  disconnect() {}
-}
-
-beforeEach(() => {
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn().mockReturnValue({
-      matches: false,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }),
-  );
-  vi.stubGlobal("IntersectionObserver", NoopIntersectionObserver);
-});
 
 describe("About page", () => {
   it.each(["en", "el"] satisfies Locale[])(
