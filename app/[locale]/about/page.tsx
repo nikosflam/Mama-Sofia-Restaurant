@@ -3,15 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/reveal";
 import { familyStory, familyStoryMore, greekDishesIntro } from "@/data/about";
-import { dishPhotos } from "@/data/dish-photos";
-import menuData from "@/data/menu.json";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { getLocalizedAlternates } from "@/lib/metadata";
 import brothersCheers from "@/src/assets/images/staff-tasting-beer.jpg";
 import { notFound } from "next/navigation";
-import type { Dish } from "@/types/menu";
-
-const featuredDishes = (menuData as Dish[]).filter((dish) => dish.featured);
 
 export async function generateMetadata({
   params,
@@ -84,21 +79,6 @@ export default async function Page({
               <p key={`greek-dishes-intro-${index}`}>{paragraph}</p>
             ))}
           </div>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-3">
-            {featuredDishes.map((dish) => (
-              <li key={dish.id} className="text-center">
-                <Image
-                  // dish-photos.test.ts guarantees every featured dish has a photo.
-                  src={dishPhotos[dish.id]!}
-                  alt={dish.name[locale]}
-                  placeholder="blur"
-                  sizes="(min-width: 768px) 224px, 100vw"
-                  className="mb-3 aspect-[4/3] w-full rounded-sm object-cover"
-                />
-                <h3 className="font-heading text-xl">{dish.name[locale]}</h3>
-              </li>
-            ))}
-          </ul>
           <div className="mt-8 text-center">
             <Link
               href={`/${locale}/menu`}

@@ -216,3 +216,4 @@
 2026-12-12 — `aspect-[3/1]` with `object-cover` crops a 16:9 photo to a strip; arbitrary values in Tailwind — beer banner, contact header
 2026-12-12 — CSS Grid two columns from a breakpoint (`md:grid-cols-2`); DOM order gives "photo first" when stacked — Our story in `app/[locale]/about/page.tsx`
 2026-12-12 — A replaced element (`img`) with its own aspect ratio is not stretched by grid's default alignment, so it keeps 3:4 beside taller text — same
+2026-12-12 — Testing absence with `querySelector(...)` + `toBeNull()`; comparing all `p` texts in an array to check order — about/page.test.tsx
