@@ -4,9 +4,11 @@ import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { getLocalizedAlternates } from "@/lib/metadata";
 import ContactForm from "@/components/contact-form";
 import OpeningHoursContent from "@/components/opening-hours-content";
+import PhotoHeader from "@/components/photo-header";
 import SocialLinks from "@/components/social-links";
 import { groupOpeningHours } from "@/lib/hours";
 import { site } from "@/lib/site";
+import terracePhoto from "@/src/assets/images/taverna-terrace.jpg";
 
 const contactDetailLinkClasses =
   "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand";
@@ -59,12 +61,19 @@ export default async function Page({
 
   return (
     <main>
-      <section className="bg-sand py-16 md:py-24">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <h1 className="mb-4 text-center text-3xl sm:text-4xl md:text-5xl">
-            {dict.contactTitle}
-          </h1>
-          <p className="text-center">{dict.contactIntro}</p>
+      <section className="bg-sand py-8 md:py-12">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+          <PhotoHeader
+            image={terracePhoto}
+            alt={dict.photoAlt.contactHeader}
+            aspectClassName="aspect-[3/2]"
+            eager
+          >
+            <h1 className="mb-2 text-3xl sm:text-4xl md:text-5xl">
+              {dict.contactTitle}
+            </h1>
+            <p>{dict.contactIntro}</p>
+          </PhotoHeader>
         </div>
       </section>
       <section
