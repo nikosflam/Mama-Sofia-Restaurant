@@ -221,7 +221,8 @@
 2026-12-12 — A Server Component's props are not serialized for the browser and it ships no component JavaScript — `components/our-story-teaser.tsx`
 2026-12-12 — `sizes` states the drawn width per breakpoint (`calc()`, container width) so the browser picks the right file — teaser and brother panels
 2026-12-12 — `compareDocumentPosition` checks that one element comes after another in the DOM — about/page.test.tsx
-2026-12-12 — `nextElementSibling` / `firstElementChild` to assert which text comes first inside the `dd` — components/visit-us.test.tsx
 2026-12-12 — `max-w-sm` + `mx-auto` caps and centres a stacked image, so a tall 4:5 photo doesn't fill a wide phone — `components/visit-us.tsx`
 2026-12-12 — A responsive override: `sm:grid-cols-2 md:grid-cols-1` changes the column count twice as the screen grows — details list in `components/visit-us.tsx`
 2026-12-12 — `display: block` on a `span` puts it on its own line; inline text shares a line when there is room — address in `components/visit-us.tsx`
+2026-12-12 — `nextElementSibling` / `firstElementChild` to assert which text comes first inside the `dd` — components/visit-us.test.tsx
+2026-12-12 — Changing a background means changing text and focus-ring colours with it (`ring-offset-*` must match the surface) — `components/visit-us.tsx`
