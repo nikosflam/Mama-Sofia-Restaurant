@@ -8,6 +8,7 @@ type EventsProps = {
   locale: Locale;
   pastEvents: string;
   title: string;
+  upcomingEvents: string;
 };
 
 const events = eventsData as Event[];
@@ -38,6 +39,7 @@ type EventCardProps = {
   finished: string;
   locale: Locale;
   past?: boolean;
+  underSubheading?: boolean;
 };
 
 function EventCard({
@@ -47,8 +49,9 @@ function EventCard({
   locale,
   past = false,
   centered = false,
+  underSubheading = false,
 }: EventCardProps) {
-  const Heading = past ? "h4" : "h3";
+  const Heading = underSubheading ? "h4" : "h3";
 
   return (
     <li
@@ -64,8 +67,8 @@ function EventCard({
               alt={event.photoAlt[locale]}
               width={event.photoWidth}
               height={event.photoHeight}
-              sizes="(min-width: 768px) 160px, (min-width: 384px) 308px, calc(100vw - 5rem)"
-              className="mx-auto h-auto max-h-96 w-auto max-w-full rounded-sm"
+              sizes="160px"
+              className="mx-auto h-auto max-h-48 w-auto md:max-h-96 max-w-full rounded-sm"
             />
           </div>
         )}
@@ -95,6 +98,7 @@ export default function Events({
   locale,
   pastEvents: pastEventsTitle,
   title,
+  upcomingEvents: upcomingEventsTitle,
 }: EventsProps) {
   const todayInAthens = getTodayInAthens();
   const upcomingEvents = events
@@ -109,51 +113,74 @@ export default function Events({
     return null;
   }
 
+  const hasBothLists = upcomingEvents.length > 0 && pastEvents.length > 0;
+  // Side by side each list gets one column; a list on its own gets two.
+  const listClasses = hasBothLists ? "grid gap-6" : "grid gap-6 md:grid-cols-2";
+  const subheadingClasses =
+    "mb-6 text-center font-heading text-2xl sm:text-3xl";
+
   const dateFormatter = new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
     timeZone: "UTC",
   });
 
   return (
-    <section id="events" className="bg-white py-16 md:py-24">
+    <section id="events" className="bg-white py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <h2 className="mb-8 text-center font-heading text-3xl sm:text-4xl">
           {title}
         </h2>
-        {upcomingEvents.length > 0 && (
-          <ul className="grid gap-6 md:grid-cols-2">
-            {upcomingEvents.map((event) => (
-              <EventCard
-                key={event.id}
-                dateFormatter={dateFormatter}
-                event={event}
-                finished={finished}
-                locale={locale}
-                centered={upcomingEvents.length === 1}
-              />
-            ))}
-          </ul>
-        )}
-        {pastEvents.length > 0 && (
-          <>
-            <h3 className="mb-6 mt-10 text-center font-heading text-2xl sm:text-3xl">
-              {pastEventsTitle}
-            </h3>
-            <ul className="grid gap-6 md:grid-cols-2">
-              {pastEvents.map((event) => (
-                <EventCard
-                  key={event.id}
-                  dateFormatter={dateFormatter}
-                  event={event}
-                  finished={finished}
-                  locale={locale}
-                  centered={pastEvents.length === 1}
-                  past
-                />
-              ))}
-            </ul>
-          </>
-        )}
+        <div
+          className={
+            hasBothLists
+              ? "grid gap-x-6 gap-y-10 md:grid-cols-2 md:items-start"
+              : undefined
+          }
+        >
+          {upcomingEvents.length > 0 && (
+            <div>
+              {hasBothLists && (
+                <h3 className={subheadingClasses}>{upcomingEventsTitle}</h3>
+              )}
+              <ul className={listClasses}>
+                {upcomingEvents.map((event) => (
+                  <EventCard
+                    key={event.id}
+                    dateFormatter={dateFormatter}
+                    event={event}
+                    finished={finished}
+                    locale={locale}
+                    centered={!hasBothLists && upcomingEvents.length === 1}
+                    underSubheading={hasBothLists}
+                  />
+                ))}
+              </ul>
+            </div>
+          )}
+          {pastEvents.length > 0 && (
+            <div>
+              <h3
+                className={`${subheadingClasses} ${hasBothLists ? "" : "mt-10"}`}
+              >
+                {pastEventsTitle}
+              </h3>
+              <ul className={listClasses}>
+                {pastEvents.map((event) => (
+                  <EventCard
+                    key={event.id}
+                    dateFormatter={dateFormatter}
+                    event={event}
+                    finished={finished}
+                    locale={locale}
+                    centered={!hasBothLists && pastEvents.length === 1}
+                    past
+                    underSubheading
+                  />
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

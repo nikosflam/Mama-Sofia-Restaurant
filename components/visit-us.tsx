@@ -32,7 +32,7 @@ export default function VisitUs({ locale, dictionary }: VisitUsProps) {
     <section
       id="visit-us"
       aria-labelledby="visit-us-heading"
-      className="bg-sand py-16 text-charcoal md:py-24"
+      className="bg-sand py-12 text-charcoal md:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2

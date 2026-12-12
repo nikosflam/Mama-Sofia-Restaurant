@@ -138,6 +138,7 @@ export default async function Page({
         <Events
           locale={locale}
           title={dict.events}
+          upcomingEvents={dict.upcomingEvents}
           pastEvents={dict.pastEvents}
           finished={dict.finished}
         />

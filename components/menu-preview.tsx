@@ -25,7 +25,7 @@ export default function MenuPreview({ locale, dictionary }: MenuPreviewProps) {
   const currencyFormatter = createCurrencyFormatter(locale);
 
   return (
-    <section id="menu-preview" className="bg-white py-16 md:py-24">
+    <section id="menu-preview" className="bg-white py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <header className="mb-8 text-center sm:mb-10">
           <h2 className="font-heading text-3xl sm:text-4xl">
