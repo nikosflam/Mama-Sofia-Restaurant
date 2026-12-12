@@ -214,3 +214,5 @@
 2026-12-12 — Optional props to vary one component (`id?`, `photo?`) instead of a second component; a ternary picks the `h2` layout — `MenuSection` in `app/[locale]/menu/page.tsx`
 2026-12-12 — URL fragment (`/menu#beers`): the browser scrolls to the element with that `id`, no JavaScript — Beers section
 2026-12-12 — `aspect-[3/1]` with `object-cover` crops a 16:9 photo to a strip; arbitrary values in Tailwind — beer banner, contact header
+2026-12-12 — CSS Grid two columns from a breakpoint (`md:grid-cols-2`); DOM order gives "photo first" when stacked — Our story in `app/[locale]/about/page.tsx`
+2026-12-12 — A replaced element (`img`) with its own aspect ratio is not stretched by grid's default alignment, so it keeps 3:4 beside taller text — same

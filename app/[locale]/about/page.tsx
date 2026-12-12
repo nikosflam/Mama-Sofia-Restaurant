@@ -7,6 +7,7 @@ import { dishPhotos } from "@/data/dish-photos";
 import menuData from "@/data/menu.json";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { getLocalizedAlternates } from "@/lib/metadata";
+import brothersCheers from "@/src/assets/images/staff-tasting-beer.jpg";
 import { notFound } from "next/navigation";
 import type { Dish } from "@/types/menu";
 
@@ -47,14 +48,26 @@ export default async function Page({
         {dict.about}
       </h1>
       <Reveal>
-        <section>
-          <h2 className="mb-6 text-center font-heading text-2xl sm:text-3xl">
-            {dict.ourStory}
-          </h2>
-          <div className="space-y-4 text-lg leading-relaxed">
-            {familyStory[locale].map((paragraph, index) => (
-              <p key={`family-story-${index}`}>{paragraph}</p>
-            ))}
+        <section className="grid gap-8 md:grid-cols-2">
+          <Image
+            src={brothersCheers}
+            alt={dict.photoAlt.brothersCheers}
+            placeholder="blur"
+            loading="eager"
+            fetchPriority="high"
+            // From md: half of the 720px column, minus half of the 32px gap.
+            sizes="(min-width: 768px) 344px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+            className="aspect-[3/4] w-full rounded-sm object-cover"
+          />
+          <div>
+            <h2 className="mb-6 text-center font-heading text-2xl sm:text-3xl">
+              {dict.ourStory}
+            </h2>
+            <div className="space-y-4 text-lg leading-relaxed">
+              {familyStory[locale].map((paragraph, index) => (
+                <p key={`family-story-${index}`}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </section>
       </Reveal>

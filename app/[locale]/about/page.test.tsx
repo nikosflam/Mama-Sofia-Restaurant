@@ -59,6 +59,27 @@ describe("About page, Our story", () => {
   );
 });
 
+describe("About page, brothers photo", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "shows it in Our story as an eager, high-priority blur photo (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const section = screen
+        .getByRole("heading", { level: 2, name: dict.ourStory })
+        .closest("section")!;
+      const photo = within(section).getByRole("img", {
+        name: dict.photoAlt.brothersCheers,
+      });
+      expect(photo.getAttribute("fetchpriority")).toBe("high");
+      expect(photo.getAttribute("loading")).toBe("eager");
+      expect(photo.style.backgroundImage).toContain("data:image");
+    },
+  );
+});
+
 describe("About page, Greek dishes", () => {
   it.each(["en", "el"] satisfies Locale[])(
     "renders the heading, intro and menu link in %s",
