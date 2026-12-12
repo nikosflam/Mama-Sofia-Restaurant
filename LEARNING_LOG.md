@@ -245,3 +245,9 @@
 2026-12-13 — An optional prop (`band?`) lets one component render a photo for some items only — `app/[locale]/menu/page.tsx`
 2026-12-13 — `git cherry-pick -n` to carry one change (the wide header) onto a branch without the rest — `feat/menu-photo-bands`
 2026-12-13 — Testing data files: a test pins order, unique ids and non-empty fields that a type cast can't check — `data/menu.test.ts`
+2026-12-13 — `useSyncExternalStore` (reads a value from outside React, with a separate answer for the server) for a browser-only media query without `setState` in an effect — `components/beer-cursor.tsx`
+2026-12-13 — `requestAnimationFrame` (run a function before the next paint) with lerp (move a fixed share of the remaining distance) and a stop condition — `components/beer-cursor.tsx`
+2026-12-13 — `pointerType` says which device sent a pointer event; `(pointer: fine)` only describes the primary one — `components/beer-cursor.tsx`
+2026-12-13 — `position: fixed` is relative to the viewport, unless an ancestor has a `transform`/`translate` — `app/[locale]/layout.tsx`
+2026-12-13 — `pointer-events-none` + `aria-hidden` make a decoration invisible to clicks and screen readers — `components/beer-cursor.tsx`
+2026-12-13 — Fake `requestAnimationFrame` timers: step one frame, or check none are left — `components/beer-cursor.test.tsx`
