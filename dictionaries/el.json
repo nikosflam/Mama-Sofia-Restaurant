@@ -122,6 +122,10 @@
   "salads": "Σαλάτες",
   "kidsMenu": "Παιδικό μενού",
   "sweets": "Γλυκά",
+  "dietary": {
+    "vegetarian": "Χορτοφαγικό",
+    "vegan": "Vegan (κατάλληλο και για χορτοφάγους)"
+  },
   "weekdays": {
     "monday": "Δευτέρα",
     "tuesday": "Τρίτη",

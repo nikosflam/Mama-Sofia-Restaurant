@@ -122,6 +122,10 @@
   "salads": "Salads",
   "kidsMenu": "Kids menu",
   "sweets": "Sweet tooth",
+  "dietary": {
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan (also vegetarian)"
+  },
   "weekdays": {
     "monday": "Monday",
     "tuesday": "Tuesday",

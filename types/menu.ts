@@ -1,3 +1,5 @@
+export type Dietary = "vegetarian" | "vegan";
+
 export type Dish = {
   name: LocalizedText;
   description: LocalizedText;
@@ -14,6 +16,7 @@ export type Dish = {
     | "kids"
     | "sweet";
   featured?: boolean;
+  dietary?: Dietary[];
   allergens: string[]; //TODO: consider using a more structured type for allergens, e.g. an enum or a union of string literals
 };
 
