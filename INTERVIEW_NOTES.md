@@ -151,3 +151,4 @@ One line per entry, newest at the bottom:
 2026-12-13 — tradeoff — no gluten-free or per-dish allergen information, only "ask our staff" — remove by collecting allergens from the owner and using the `allergens` field — data/menu.json
 2026-12-13 — decision — the two-column scrolling menu was dropped for a photo band above Beers and above Dishes — the owner of the project preferred a single column; it also needs no client JavaScript — app/[locale]/menu/page.tsx
 2026-12-13 — tradeoff — the menu has no category nav, so reaching Sweets means scrolling past everything — remove with a sticky list of section links — app/[locale]/menu/page.tsx
+2026-12-13 — tradeoff — the six cocktails have a draft price of €9 and an unconfirmed list; don't merge until the owner confirms, since a made-up price misleads a customer — data/menu.json, README.md

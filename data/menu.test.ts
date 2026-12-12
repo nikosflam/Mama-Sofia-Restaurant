@@ -36,3 +36,38 @@ describe("menu dietary flags", () => {
     }
   });
 });
+
+describe("menu drinks", () => {
+  // File order is page order.
+  it("lists the lemonade, then the six cocktails", () => {
+    expect(
+      menu.filter((dish) => dish.category === "drink").map((d) => d.name.en),
+    ).toEqual([
+      "Homemade Lemonade",
+      "Negroni",
+      "Margarita",
+      "Aperol Spritz",
+      "Mojito",
+      "Old Fashioned",
+      "Espresso Martini",
+    ]);
+  });
+});
+
+describe("menu records", () => {
+  it("have unique ids", () => {
+    const ids = menu.map((dish) => dish.id);
+
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("have a name and description in both languages and a price", () => {
+    for (const dish of menu) {
+      for (const text of [dish.name, dish.description]) {
+        expect(text.en.trim(), dish.id).not.toBe("");
+        expect(text.el.trim(), dish.id).not.toBe("");
+      }
+      expect(dish.price, dish.id).toBeGreaterThan(0);
+    }
+  });
+});
