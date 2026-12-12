@@ -10,6 +10,7 @@ type VisitUsProps = {
   locale: Locale;
   dictionary: {
     visitUs: string;
+    visitUsLandmark: string;
     phone: string;
     address: string;
     mapLink: string;
@@ -50,6 +51,7 @@ export default function VisitUs({ locale, dictionary }: VisitUsProps) {
           <div>
             <dt className="font-semibold">{dictionary.address}</dt>
             <dd className="mt-2">
+              <span className="block">{dictionary.visitUsLandmark}</span>
               <span>{address}</span>
               <a
                 href={site.mapUrl}

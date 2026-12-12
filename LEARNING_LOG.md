@@ -221,3 +221,4 @@
 2026-12-12 — A Server Component's props are not serialized for the browser and it ships no component JavaScript — `components/our-story-teaser.tsx`
 2026-12-12 — `sizes` states the drawn width per breakpoint (`calc()`, container width) so the browser picks the right file — teaser and brother panels
 2026-12-12 — `compareDocumentPosition` checks that one element comes after another in the DOM — about/page.test.tsx
+2026-12-12 — `nextElementSibling` / `firstElementChild` to assert which text comes first inside the `dd` — components/visit-us.test.tsx
