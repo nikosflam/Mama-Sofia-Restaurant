@@ -8,7 +8,7 @@ const imageImportStub = {
   enforce: "pre" as const,
   load(id: string) {
     if (!/\.(jpe?g|png|webp|avif|gif)$/i.test(id)) return null;
-    const src = id.slice(id.indexOf("/public/") + "/public".length);
+    const src = `/${id.split("/").pop()}`;
     return `export default ${JSON.stringify({
       src,
       width: 1536,

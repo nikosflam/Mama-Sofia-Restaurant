@@ -205,3 +205,5 @@
 2026-12-11 — Reusing a data-keyed photo map (`dishPhotos`) in a second page; `within()` to scope a Testing Library query to one section — app/[locale]/about/page.tsx, page.test.tsx
 2026-12-12 — `public/` (file is served at a URL) vs a static import from elsewhere (bundled, no stable URL) — `data/dish-photos.ts`
 2026-12-12 — `object-cover` centre crop: a square photo in a 4:3 box loses top and bottom, so the subject's position matters — dish cards
+2026-12-12 — `indexOf` returns `-1` when nothing is found, and `slice` accepts the result silently — image stub in `vitest.config.mts`
+2026-12-12 — Test stub (a simple fake standing in for something real); "works on my machine" from machine-dependent absolute paths — `vitest.config.mts`
