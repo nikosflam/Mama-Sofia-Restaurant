@@ -7,7 +7,7 @@ const imageImportStub = {
   name: "image-import-stub",
   enforce: "pre" as const,
   load(id: string) {
-    if (!/\.(jpe?g|png|webp|avif|gif)$/i.test(id)) return null;
+    if (!/\.(jpe?g|png|webp|avif|gif|svg)$/i.test(id)) return null;
     const src = `/${id.split("/").pop()}`;
     return `export default ${JSON.stringify({
       src,

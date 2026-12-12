@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import menuData from "@/data/menu.json";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import Page from "./page";
 
@@ -54,8 +55,41 @@ describe("Menu page", () => {
         const section = screen
           .getByRole("heading", { level: 2, name })
           .closest("section")!;
-        expect(within(section).queryByRole("img")).toBeNull();
+        // No photo banner: photos use `fill`, the dietary icons don't.
+        expect(section.querySelector('img[data-nimg="fill"]')).toBeNull();
       }
+    },
+  );
+});
+
+describe("Menu page, dietary icons", () => {
+  it.each<Locale>(["en", "el"])(
+    "puts the right icon inside each flagged dish heading (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+      // A dish heading, found by the dish's name in menu.json.
+      const iconsOf = (id: string) => {
+        const dish = menuData.find((item) => item.id === id)!;
+        const heading = screen.getByText(dish.name[locale], { selector: "h3" });
+        return within(heading)
+          .queryAllByRole("img")
+          .map((icon) => [
+            icon.getAttribute("alt"),
+            // Only the file name: data/images.test.ts treats a quoted path
+            // starting with a slash as a file that must be in public/.
+            icon.getAttribute("src")?.split("/").pop(),
+          ]);
+      };
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      for (const id of ["2", "19", "20", "26"]) {
+        expect(iconsOf(id)).toEqual([
+          [dict.dietary.vegetarian, "vegetarian.svg"],
+        ]);
+      }
+      expect(iconsOf("16")).toEqual([[dict.dietary.vegan, "vegan.svg"]]);
+      expect(iconsOf("1")).toEqual([]);
     },
   );
 });

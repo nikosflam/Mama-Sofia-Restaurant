@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import PhotoHeader from "@/components/photo-header";
 import menuData from "@/data/menu.json";
 import { createCurrencyFormatter } from "@/lib/currency";
 import { getDictionary, hasLocale, type Locale } from "@/lib/dictionaries";
 import { getLocalizedAlternates } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-import type { StaticImageData } from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import veganIcon from "@/src/assets/icons/vegan.svg";
+import vegetarianIcon from "@/src/assets/icons/vegetarian.svg";
 import beerPhoto from "@/src/assets/images/craft-beer-lineup.jpg";
 import tablePhoto from "@/src/assets/images/food-spread-pizza.jpg";
-import type { Dish } from "@/types/menu";
+import type { Dietary, Dish } from "@/types/menu";
+
+const dietaryIcons: Record<Dietary, StaticImageData> = {
+  vegetarian: vegetarianIcon,
+  vegan: veganIcon,
+};
 
 type MenuSectionProps = {
   title: string;
   items: Dish[];
   locale: Locale;
   currencyFormatter: Intl.NumberFormat;
+  dietaryLabels: Record<Dietary, string>;
   id?: string;
   photo?: { image: StaticImageData; alt: string };
 };
@@ -24,6 +33,7 @@ function MenuSection({
   items,
   locale,
   currencyFormatter,
+  dietaryLabels,
   id,
   photo,
 }: MenuSectionProps) {
@@ -54,6 +64,20 @@ function MenuSection({
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="text-lg sm:text-xl md:text-2xl">
                 {item.name[locale]}
+                {item.dietary?.map((flag) => (
+                  <Fragment key={flag}>
+                    {/* A real space, so the name and label aren't read as one
+                        word. */}{" "}
+                    <Image
+                      src={dietaryIcons[flag]}
+                      alt={dietaryLabels[flag]}
+                      width={20}
+                      height={20}
+                      // Tailwind makes images block; this keeps it on the line.
+                      className="ms-1 inline-block size-5"
+                    />
+                  </Fragment>
+                ))}
               </h3>
               <p className="shrink-0 text-sm sm:text-base md:text-lg">
                 {currencyFormatter.format(item.price)}
@@ -139,6 +163,7 @@ export default async function Page({
           items={menu.filter((item) => item.category === category)}
           locale={locale}
           currencyFormatter={currencyFormatter}
+          dietaryLabels={dict.dietary}
         />
       ))}
     </main>
