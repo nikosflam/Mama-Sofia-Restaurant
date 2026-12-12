@@ -207,3 +207,7 @@
 2026-12-12 — `object-cover` centre crop: a square photo in a 4:3 box loses top and bottom, so the subject's position matters — dish cards
 2026-12-12 — `indexOf` returns `-1` when nothing is found, and `slice` accepts the result silently — image stub in `vitest.config.mts`
 2026-12-12 — Test stub (a simple fake standing in for something real); "works on my machine" from machine-dependent absolute paths — `vitest.config.mts`
+2026-12-12 — `next/image` `fill` + `object-cover` in an `aspect-video` box: CSS reserves the space, so no layout shift; `sizes` then tells the browser which file to pick — `components/photo-header.tsx`
+2026-12-12 — WCAG contrast over a photo: worst case is white under the overlay; blend the colors, then compare relative luminance — `components/photo-header.test.tsx`
+2026-12-12 — Tailwind generates only class names written out in full, never ones built at runtime — overlay stops in `components/photo-header.tsx`
+2026-12-12 — Spread of a conditional object (`{...(eager && {...})}`) adds several props only when true — `components/photo-header.tsx`
