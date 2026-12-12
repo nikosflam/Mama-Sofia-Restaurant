@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import PhotoHeader from "@/components/photo-header";
 import menuData from "@/data/menu.json";
 import { createCurrencyFormatter } from "@/lib/currency";
 import { getDictionary, hasLocale, type Locale } from "@/lib/dictionaries";
 import { getLocalizedAlternates } from "@/lib/metadata";
 import { notFound } from "next/navigation";
+import tablePhoto from "@/src/assets/images/food-spread-pizza.jpg";
 import type { Dish } from "@/types/menu";
 
 type MenuSectionProps = {
@@ -84,9 +86,16 @@ export default async function Page({
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-      <h1 className="mb-8 text-center text-3xl sm:text-4xl md:text-5xl">
-        {dict.menu}
-      </h1>
+      <div className="mb-8">
+        <PhotoHeader
+          image={tablePhoto}
+          alt={dict.photoAlt.menuHeader}
+          aspectClassName="aspect-video"
+          eager
+        >
+          <h1 className="text-3xl sm:text-4xl md:text-5xl">{dict.menu}</h1>
+        </PhotoHeader>
+      </div>
       <MenuSection
         title={dict.beers}
         items={beers}

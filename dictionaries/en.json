@@ -12,6 +12,9 @@
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
   "menu": "Menu",
+  "photoAlt": {
+    "menuHeader": "A cheese pizza, a skewer of grilled meat with potatoes and herbs, and a plate of fries on a white table"
+  },
   "contact": "Contact",
   "contactTitle": "Contact",
   "contactIntro": "Get in touch with us.",
