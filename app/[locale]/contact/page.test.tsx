@@ -26,6 +26,9 @@ describe("Contact page", () => {
       expect(photo.getAttribute("fetchpriority")).toBe("high");
       expect(photo.getAttribute("loading")).toBe("eager");
       expect(photo.style.backgroundImage).toContain("data:image");
+      expect(photo.getAttribute("sizes")).toBe(
+        "(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)",
+      );
     },
   );
 });

@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import Image, { type StaticImageData } from "next/image";
 import veganIcon from "@/src/assets/icons/vegan.svg";
 import vegetarianIcon from "@/src/assets/icons/vegetarian.svg";
+import foodPhoto from "@/src/assets/images/clay-pot-dish.jpg";
 import beerPhoto from "@/src/assets/images/craft-beer-lineup.jpg";
 import tablePhoto from "@/src/assets/images/food-spread-pizza.jpg";
 import type { Dietary, Dish } from "@/types/menu";
@@ -25,7 +26,7 @@ type MenuSectionProps = {
   currencyFormatter: Intl.NumberFormat;
   dietaryLabels: Record<Dietary, string>;
   id?: string;
-  photo?: { image: StaticImageData; alt: string };
+  band?: { image: StaticImageData; alt: string };
 };
 
 function MenuSection({
@@ -35,7 +36,7 @@ function MenuSection({
   currencyFormatter,
   dietaryLabels,
   id,
-  photo,
+  band,
 }: MenuSectionProps) {
   if (items.length === 0) {
     return null;
@@ -43,21 +44,21 @@ function MenuSection({
 
   return (
     <section id={id} className="mb-10">
-      {photo ? (
-        <div className="mb-8">
-          <PhotoHeader
-            image={photo.image}
-            alt={photo.alt}
-            aspectClassName="aspect-[3/1]"
-          >
-            <h2 className="text-2xl sm:text-3xl md:text-4xl">{title}</h2>
-          </PhotoHeader>
+      {band && (
+        <div className="relative mb-6 aspect-[3/1] overflow-hidden rounded-sm">
+          <Image
+            src={band.image}
+            alt={band.alt}
+            fill
+            sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+            placeholder="blur"
+            className="object-cover"
+          />
         </div>
-      ) : (
-        <h2 className="mb-8 border-b border-wood/30 pb-2 text-center text-2xl sm:text-3xl md:text-4xl">
-          {title}
-        </h2>
       )}
+      <h2 className="mb-8 border-b border-wood/30 pb-2 text-center text-2xl sm:text-3xl md:text-4xl">
+        {title}
+      </h2>
       <ul className="space-y-6">
         {items.map((item) => (
           <li key={item.id}>
@@ -122,18 +123,22 @@ export default async function Page({
   const dict = await getDictionary(locale);
   const menu = menuData as Dish[];
   // Array order is the order of the sections on the page.
-  const sections: (Pick<MenuSectionProps, "title" | "id" | "photo"> & {
+  const sections: (Pick<MenuSectionProps, "title" | "id" | "band"> & {
     category: Dish["category"];
   })[] = [
     {
       category: "beer",
       title: dict.beers,
       id: "beers",
-      photo: { image: beerPhoto, alt: dict.photoAlt.beerBanner },
+      band: { image: beerPhoto, alt: dict.photoAlt.beerBanner },
     },
     { category: "drink", title: dict.drinks },
     { category: "appetizer", title: dict.appetizers },
-    { category: "dish", title: dict.dishes },
+    {
+      category: "dish",
+      title: dict.dishes,
+      band: { image: foodPhoto, alt: dict.photoAlt.foodBanner },
+    },
     { category: "burger", title: dict.burgers },
     { category: "pizza", title: dict.pizza },
     { category: "salad", title: dict.salads },
@@ -143,46 +148,51 @@ export default async function Page({
   const currencyFormatter = createCurrencyFormatter(locale);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:max-w-6xl">
       <div className="mb-8">
         <PhotoHeader
           image={tablePhoto}
           alt={dict.photoAlt.menuHeader}
-          aspectClassName="aspect-video"
+          aspectClassName="aspect-video lg:aspect-[3/1]"
           eager
+          // From lg the column is max-w-6xl (1152px) minus its padding.
+          sizes="(min-width: 1152px) 1104px, (min-width: 1024px) calc(100vw - 3rem), (min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
         >
           <h1 className="text-3xl sm:text-4xl md:text-5xl">{dict.menu}</h1>
         </PhotoHeader>
       </div>
-      <div className="mb-8 text-sm">
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
-          {Object.entries(dietaryIcons).map(([flag, icon]) => (
-            <li key={flag} className="flex items-center gap-2">
-              <Image
-                src={icon}
-                alt=""
-                width={20}
-                height={20}
-                className="size-5"
-              />
-              {dict.dietary[flag as Dietary]}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2">{dict.askAboutAllergens}</p>
+      {/* Only the header photo is wide; the text keeps a readable column. */}
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-8 text-sm">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {Object.entries(dietaryIcons).map(([flag, icon]) => (
+              <li key={flag} className="flex items-center gap-2">
+                <Image
+                  src={icon}
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="size-5"
+                />
+                {dict.dietary[flag as Dietary]}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2">{dict.askAboutAllergens}</p>
+        </div>
+        {sections.map(({ category, title, id, band }) => (
+          <MenuSection
+            key={category}
+            id={id}
+            band={band}
+            title={title}
+            items={menu.filter((item) => item.category === category)}
+            locale={locale}
+            currencyFormatter={currencyFormatter}
+            dietaryLabels={dict.dietary}
+          />
+        ))}
       </div>
-      {sections.map(({ category, title, id, photo }) => (
-        <MenuSection
-          key={category}
-          id={id}
-          photo={photo}
-          title={title}
-          items={menu.filter((item) => item.category === category)}
-          locale={locale}
-          currencyFormatter={currencyFormatter}
-          dietaryLabels={dict.dietary}
-        />
-      ))}
     </main>
   );
 }

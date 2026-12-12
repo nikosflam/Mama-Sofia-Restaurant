@@ -6,6 +6,7 @@ type PhotoHeaderProps = {
   alt: string;
   aspectClassName: string;
   eager?: boolean;
+  sizes?: string;
   children: ReactNode;
 };
 
@@ -14,6 +15,8 @@ export default function PhotoHeader({
   alt,
   aspectClassName,
   eager = false,
+  // The page column: max-w-3xl (768px) minus its horizontal padding.
+  sizes = "(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)",
   children,
 }: PhotoHeaderProps) {
   return (
@@ -22,8 +25,7 @@ export default function PhotoHeader({
         src={image}
         alt={alt}
         fill
-        // The page column: max-w-3xl (768px) minus its horizontal padding.
-        sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+        sizes={sizes}
         placeholder="blur"
         {...(eager && {
           loading: "eager",
