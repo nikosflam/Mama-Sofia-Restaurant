@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EB_Garamond, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
+import BeerCursor from "@/components/beer-cursor";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
@@ -85,6 +86,8 @@ export default async function RootLayout({
         />
         {children}
         <Footer locale={locale} dictionary={dictionary} />
+        {/* Never move inside a transformed element: it is `position: fixed`. */}
+        <BeerCursor />
       </body>
     </html>
   );
