@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 
 describe("Home page", () => {
-  it("orders the sections Our story, menu preview, reviews, Events, Visit Us", async () => {
+  it("orders the sections Our story, menu preview, beer band, reviews, Events, Visit Us", async () => {
     const dict = await getDictionary("en");
 
     render(await Page({ params: Promise.resolve({ locale: "en" }) }));
@@ -36,6 +36,7 @@ describe("Home page", () => {
     expect(headings).toEqual([
       dict.ourStory,
       dict.menuPreview,
+      dict.beerBandTitle,
       dict.reviewsTitle,
       dict.events,
       dict.visitUs,

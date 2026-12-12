@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import BeerBand from "@/components/beer-band";
 import Events from "@/components/events";
 import MenuPreview from "@/components/menu-preview";
 import OurStoryTeaser from "@/components/our-story-teaser";
@@ -123,6 +124,9 @@ export default async function Page({
       </Reveal>
       <Reveal>
         <MenuPreview locale={locale} dictionary={dict} />
+      </Reveal>
+      <Reveal>
+        <BeerBand locale={locale} dictionary={dict} />
       </Reveal>
       <Reveal>
         <Reviews

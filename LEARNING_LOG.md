@@ -226,3 +226,9 @@
 2026-12-12 — `display: block` on a `span` puts it on its own line; inline text shares a line when there is room — address in `components/visit-us.tsx`
 2026-12-12 — `nextElementSibling` / `firstElementChild` to assert which text comes first inside the `dd` — components/visit-us.test.tsx
 2026-12-12 — Changing a background means changing text and focus-ring colours with it (`ring-offset-*` must match the surface) — `components/visit-us.tsx`
+2026-12-12 — A max-width meant for the stacked layout also applies in the grid unless a breakpoint resets it (`max-w-xs sm:max-w-none`) — `components/beer-band.tsx`
+2026-12-12 — A URL fragment in a `next/link` `href` (`/menu#beers`) lands on an element `id` on another page — `components/beer-band.tsx`
+2026-12-12 — A height budget checked with `document.documentElement.scrollHeight` at fixed viewport widths, against a fixed commit — spec 18 gate
+2026-12-12 — Heading levels follow the outline: event titles drop from `h3` to `h4` when an `h3` sits above them — `components/events.tsx`
+2026-12-12 — Faking only `Date` (`vi.useFakeTimers({ toFake: ["Date"] })` + `vi.setSystemTime`) to test date-dependent rendering — `components/events.test.tsx`
+2026-12-12 — `noUncheckedIndexedAccess`: an array element's type includes `undefined`; Vitest doesn't type-check, so tests can pass while `tsc` fails — `components/events.test.tsx`
