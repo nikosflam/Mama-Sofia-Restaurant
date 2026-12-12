@@ -211,3 +211,6 @@
 2026-12-12 — WCAG contrast over a photo: worst case is white under the overlay; blend the colors, then compare relative luminance — `components/photo-header.test.tsx`
 2026-12-12 — Tailwind generates only class names written out in full, never ones built at runtime — overlay stops in `components/photo-header.tsx`
 2026-12-12 — Spread of a conditional object (`{...(eager && {...})}`) adds several props only when true — `components/photo-header.tsx`
+2026-12-12 — Optional props to vary one component (`id?`, `photo?`) instead of a second component; a ternary picks the `h2` layout — `MenuSection` in `app/[locale]/menu/page.tsx`
+2026-12-12 — URL fragment (`/menu#beers`): the browser scrolls to the element with that `id`, no JavaScript — Beers section
+2026-12-12 — `aspect-[3/1]` with `object-cover` crops a 16:9 photo to a strip; arbitrary values in Tailwind — beer banner, contact header

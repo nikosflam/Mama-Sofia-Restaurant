@@ -127,3 +127,5 @@ One line per entry, newest at the bottom:
 2026-12-12 — decision — a unit test computes sand-on-overlay-over-white from the real tokens and class names, not axe/Lighthouse — they mark text over images "needs review" and never fail it — components/photo-header.test.tsx
 2026-12-12 — tradeoff — the contrast test covers the gradient stops only, not where the text sits (above 50% the overlay fades to transparent) — remove with a browser test that samples the pixels behind the text — components/photo-header.tsx
 2026-12-12 — tradeoff — `quality: 60` is passed through a spread, so `image-quality.test.ts` (matches `quality={…}`) doesn't check it — remove by teaching the test the object form — components/photo-header.tsx
+2026-12-12 — decision — the beer banner is a 3:1 strip, not a second 16:9 header — two 16:9 photos in a row read as two heroes; a strip reads as a section label — app/[locale]/menu/page.tsx
+2026-12-12 — tradeoff — the banner asks for the same `sizes` as a header, and a 3:1 crop throws away 44% of the downloaded pixels — remove with a 3:1 file cut from the original — components/photo-header.tsx
