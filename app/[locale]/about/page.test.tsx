@@ -161,3 +161,32 @@ describe("About page metadata", () => {
     },
   );
 });
+
+describe("About page, the brothers", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "puts the brother tabs between Our story and Greek dishes (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      expect(
+        screen
+          .getAllByRole("heading", { level: 2 })
+          .map((heading) => heading.textContent),
+      ).toEqual([dict.ourStory, dict.meetTheFamily, dict.greekDishes]);
+
+      const heading = screen.getByRole("heading", {
+        level: 2,
+        name: dict.meetTheFamily,
+      });
+      const tablist = within(heading.closest("section")!).getByRole("tablist", {
+        name: dict.chooseBrother,
+      });
+      expect(
+        heading.compareDocumentPosition(tablist) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    },
+  );
+});

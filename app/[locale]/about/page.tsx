@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import BrotherTabs from "@/components/brother-tabs";
 import Reveal from "@/components/reveal";
 import { familyStory, familyStoryMore, greekDishesIntro } from "@/data/about";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
@@ -67,6 +68,14 @@ export default async function Page({
               ))}
             </div>
           </div>
+        </section>
+      </Reveal>
+      <Reveal>
+        <section className="mt-12">
+          <h2 className="mb-6 text-center font-heading text-2xl sm:text-3xl">
+            {dict.meetTheFamily}
+          </h2>
+          <BrotherTabs locale={locale} label={dict.chooseBrother} />
         </section>
       </Reveal>
       <Reveal>
