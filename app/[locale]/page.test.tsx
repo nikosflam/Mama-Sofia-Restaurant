@@ -1,27 +1,9 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { ourStoryTeaser } from "@/data/about";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import Page from "./page";
-
-// jsdom has neither matchMedia nor IntersectionObserver, and Reveal needs both.
-class NoopIntersectionObserver {
-  observe() {}
-  disconnect() {}
-}
-
-beforeEach(() => {
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn().mockReturnValue({
-      matches: false,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }),
-  );
-  vi.stubGlobal("IntersectionObserver", NoopIntersectionObserver);
-});
 
 describe("Home page", () => {
   it("orders the sections Our story, menu preview, beer band, reviews, Events, Visit Us", async () => {
