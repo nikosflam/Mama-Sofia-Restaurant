@@ -89,9 +89,9 @@ export const familyStoryMore = {
   ],
 } satisfies LocalizedParagraphs;
 
-export const aboutTeaser = {
-  en: "Two brothers, one family table. Meet the people behind Mama Sofia.",
-  el: "Δύο αδέλφια, ένα οικογενειακό τραπέζι. Γνωρίστε τους ανθρώπους πίσω από τη Μαμά Σοφία.",
+export const ourStoryTeaser = {
+  en: "Mama Sofia has been part of Rhodes Old Town since 1967. Today brothers Dimitris and Sotiris carry the family table forward: drinks and craft beer from one, Greek plates from the other.",
+  el: "Η Μαμά Σοφία είναι κομμάτι της Παλιάς Πόλης της Ρόδου από το 1967. Σήμερα τα αδέλφια Δημήτρης και Σωτήρης συνεχίζουν το οικογενειακό τραπέζι: ο ένας με ποτά και craft μπύρες, ο άλλος με ελληνικά πιάτα.",
 } satisfies LocalizedText;
 
 export const greekDishesIntro = {

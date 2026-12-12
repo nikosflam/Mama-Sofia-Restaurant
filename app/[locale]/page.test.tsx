@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getDictionary } from "@/lib/dictionaries";
+import { ourStoryTeaser } from "@/data/about";
+import { getDictionary, type Locale } from "@/lib/dictionaries";
 import Page from "./page";
 
 // jsdom has neither matchMedia nor IntersectionObserver, and Reveal needs both.
@@ -23,7 +24,7 @@ beforeEach(() => {
 });
 
 describe("Home page", () => {
-  it("orders the sections About, menu preview, reviews, Events, Visit Us", async () => {
+  it("orders the sections Our story, menu preview, reviews, Events, Visit Us", async () => {
     const dict = await getDictionary("en");
 
     render(await Page({ params: Promise.resolve({ locale: "en" }) }));
@@ -33,7 +34,7 @@ describe("Home page", () => {
       .map((heading) => heading.textContent);
 
     expect(headings).toEqual([
-      dict.about,
+      dict.ourStory,
       dict.menuPreview,
       dict.reviewsTitle,
       dict.events,
@@ -79,4 +80,30 @@ describe("Home page", () => {
       hero.getByRole("link", { name: dict.scrollToAbout }).getAttribute("href"),
     ).toBe("#about");
   });
+
+  it.each(["en", "el"] satisfies Locale[])(
+    "teases Our story with the brothers photo and a link to About (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const section = document.querySelector<HTMLElement>("section#about")!;
+      const teaser = within(section);
+      expect(teaser.getByRole("heading", { level: 2 }).textContent).toBe(
+        dict.ourStory,
+      );
+      expect(teaser.getByText(ourStoryTeaser[locale])).toBeTruthy();
+      const photo = teaser.getByRole("img", {
+        name: dict.photoAlt.brothersCheers,
+      });
+      expect(photo.getAttribute("loading")).toBe("lazy");
+      expect(photo.getAttribute("fetchpriority")).toBeNull();
+      expect(photo.style.backgroundImage).toContain("data:image");
+      expect(
+        teaser.getByRole("link", { name: dict.about }).getAttribute("href"),
+      ).toBe(`/${locale}/about`);
+      expect(screen.queryByRole("tablist")).toBeNull();
+    },
+  );
 });

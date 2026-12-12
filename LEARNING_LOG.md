@@ -217,3 +217,7 @@
 2026-12-12 — CSS Grid two columns from a breakpoint (`md:grid-cols-2`); DOM order gives "photo first" when stacked — Our story in `app/[locale]/about/page.tsx`
 2026-12-12 — A replaced element (`img`) with its own aspect ratio is not stretched by grid's default alignment, so it keeps 3:4 beside taller text — same
 2026-12-12 — Testing absence with `querySelector(...)` + `toBeNull()`; comparing all `p` texts in an array to check order — about/page.test.tsx
+2026-12-12 — Extracting a Client Component: the state and its event handlers move together, and only the props it reads are passed in — `components/brother-tabs.tsx`
+2026-12-12 — A Server Component's props are not serialized for the browser and it ships no component JavaScript — `components/our-story-teaser.tsx`
+2026-12-12 — `sizes` states the drawn width per breakpoint (`calc()`, container width) so the browser picks the right file — teaser and brother panels
+2026-12-12 — `compareDocumentPosition` checks that one element comes after another in the DOM — about/page.test.tsx
