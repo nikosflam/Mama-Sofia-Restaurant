@@ -26,6 +26,21 @@ describe("Visit Us", () => {
     },
   );
 
+  it.each(["en", "el"] satisfies Locale[])(
+    "shows the Clock Tower photo, lazy with a blur placeholder (%s)",
+    async (locale) => {
+      const dict = await renderVisitUs(locale);
+
+      const photo = screen.getByRole("img", {
+        name: dict.photoAlt.clockTower,
+      });
+
+      expect(photo.getAttribute("loading")).toBe("lazy");
+      // next/image paints the blur as a background image on the <img> itself.
+      expect(photo.style.backgroundImage).toContain("data:image");
+    },
+  );
+
   // The parity test only proves the key exists; this proves it names the landmark.
   it("names the Clock Tower in both languages", async () => {
     const en = await getDictionary("en");
