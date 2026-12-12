@@ -10,7 +10,7 @@ Photo: `src/assets/images/craft-beers-closeup.jpg` (1200×1500, 4:5; called `cra
 
 | Decision | Rejected alternative | Why |
 |---|---|---|
-| **Gate:** after this PR, Home `scrollHeight` at 375px and 1280px must be ≤ the spec 16 baseline. If not, the PR is closed (not merged) and the decision goes in `INTERVIEW_NOTES.md` | Shipping it anyway; shrinking other sections to make room | The brief: Home must not get longer. The band is the one addition the brief allowed us to cut |
+| **Gate:** after this PR, Home `scrollHeight` at 375px and 1280px must be ≤ the baseline (commit `1cd9462`, method in spec 16). If not, the PR is closed (not merged) and the decision goes in `INTERVIEW_NOTES.md` | Shipping it anyway; shrinking other sections to make room | The brief: Home must not get longer. The band is the one addition the brief allowed us to cut |
 | New Server Component `components/beer-band.tsx`, placed right after `MenuPreview` inside a `Reveal` | Folding it into `MenuPreview` | It's a different message (drinks vs food) and is easy to remove if the gate fails. No state, so no client JS |
 | `bg-charcoal text-sand`, `py-12 md:py-16` (shorter than the `py-16 md:py-24` of other sections) | `bg-sand`; the standard padding | A dark "bar" band stands apart from the white menu preview above it. Sand on charcoal is about 14:1, and the text isn't on the photo, so no overlay. Less padding because the brief asks for a *short* band |
 | From `sm`, a `[2fr_3fr]` grid (`max-w-4xl`, `gap-8`, `items-center`): photo first, text right, left-aligned. Below `sm`, stacked, photo capped at `max-w-xs` (320px), centered | Side by side only from `md` | From `sm` it's already wide enough. Side by side keeps the 4:5 photo about 224–346px wide instead of a tall stacked block |
@@ -33,14 +33,14 @@ Photo: `src/assets/images/craft-beers-closeup.jpg` (1200×1500, 4:5; called `cra
 - [ ] The band has the `h2` `beerBandTitle`, the `beerBandText`, an `img` with `alt` = `photoAlt.beerBand[locale]` (lazy, blur), and a link named `beerBandCta` with `href="/{locale}/menu#beers"`.
 - [ ] From `sm`, the photo is left of the text; below `sm`, it's above and ≤320px wide. It's 4:5 at 375, 640 and 1280px.
 - [ ] The button's focus ring is visible on the charcoal background (keyboard check).
-- [ ] **Gate:** Home `scrollHeight` at 375px and 1280px is ≤ the spec 16 baseline. All three sets of numbers (baseline, after 17, after 18) go in the PR's Evidence section.
+- [ ] **Gate:** Home `scrollHeight` at 375px and 1280px is ≤ the baseline (commit `1cd9462`). All the numbers (baseline, after 16, after 17, after 18) go in the PR's Evidence section.
 - [ ] Manual: Lighthouse mobile and desktop on `/en` and `/el` is 99–100 with CLS 0.
 - [ ] `pnpm lint`, `format:check`, `tsc --noEmit`, `test` and `build` pass.
 
 ## Dependencies
 
 - **Spec 13:** the `#beers` anchor.
-- **Spec 16:** the height baseline. **Spec 17:** its height numbers (the budget is checked after all Home changes).
+- **Specs 16 and 17** must both be merged first: the budget is checked after all Home changes. The baseline is the one measured on commit `1cd9462`.
 
 ## Tasks
 

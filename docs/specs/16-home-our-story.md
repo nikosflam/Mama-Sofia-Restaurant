@@ -21,7 +21,7 @@ Photo: `src/assets/images/staff-tasting-beer.jpg` (the same file and alt as spec
 | Lazy loading, `placeholder="blur"`, default quality | Eager | It's below the hero, so not LCP |
 | Button text is the existing `about` key ("About" / its EL value), using the current olive button style | `meetTheFamily` | Nikos's decision (grilling, Q27). Next to the "Our story" heading and the text, an "About" button's purpose is clear (WCAG 2.4.4 allows link purpose from context) |
 | Teaser text: `ourStoryTeaser: LocalizedText` in `data/about.ts` (with `satisfies`), which **replaces** `aboutTeaser` (deleted: unused after this change). Draft — EN: "Mama Sofia has been part of Rhodes Old Town since 1967. Today brothers Dimitris and Sotiris carry the family table forward: drinks and craft beer from one, Greek plates from the other." EL: "Η Μαμά Σοφία είναι κομμάτι της Παλιάς Πόλης της Ρόδου από το 1967. Σήμερα τα αδέλφια Δημήτρης και Σωτήρης συνεχίζουν το οικογενειακό τραπέζι: ο ένας με ποτά και craft μπύρες, ο άλλος με ελληνικά πιάτα." Nikos edits the Greek | Dictionaries | It's content, and `data/about.ts` is where the About content already lives. 1967 is owner-confirmed (Q30) |
-| **Height budget.** Before task 1, on `main`: `pnpm build && pnpm start`, open `/en` at 375×812 and 1280×800 in the DevTools device toolbar, scroll to the bottom (so fonts and lazy images settle), then run `document.documentElement.scrollHeight` in the console. These are the baseline numbers for specs 16–18 | Eyeballing it | "Home must not get longer" needs a number to check against. Specs 17 and 18 add height, so this PR banks the saving first |
+| **Height budget.** The baseline is measured **once**, on commit `1cd9462` (the last `main` before any photo PR), by whichever Home PR (16, 17 or 18) starts first: `git switch --detach 1cd9462`, `pnpm build && pnpm start`, open `/en` at 375×812 and 1280×800 in the DevTools device toolbar, scroll to the bottom (so fonts and lazy images settle), then run `document.documentElement.scrollHeight` in the console. Later Home PRs copy those numbers instead of measuring again | Eyeballing it; measuring "on `main` before this PR" | "Home must not get longer" needs a number to check against. A fixed commit keeps the baseline the same whatever order 16 and 17 merge in. Measured on `main`, it would already include the clock tower photo if 17 landed first, and the budget would quietly get looser |
 
 ## Out of scope
 
@@ -47,7 +47,7 @@ Photo: `src/assets/images/staff-tasting-beer.jpg` (the same file and alt as spec
 
 One commit per task.
 
-0. **Baseline** (no commit): measure Home's `scrollHeight` on `main` as described above, and note it for the PR.
+0. **Baseline** (no commit): if spec 17 already recorded the baseline, copy its numbers. Otherwise measure Home's `scrollHeight` on commit `1cd9462` as described above, and note it for the PR.
 1. **Extract `BrotherTabs`.**
    *Failing test first:* `git mv components/about.test.tsx components/brother-tabs.test.tsx`, then point the "brother tabs" block at `BrotherTabs` from `./brother-tabs`. **Red:** the module doesn't exist. Then move the tablist and panels into `brother-tabs.tsx`, with `About` rendering `<BrotherTabs>` for now (Home looks the same after this commit). Leave the Home-only tests in the file for now: they still render `About`.
 2. **Tabs on the About page.**

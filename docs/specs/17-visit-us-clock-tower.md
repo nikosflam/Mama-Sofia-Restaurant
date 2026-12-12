@@ -18,7 +18,7 @@ Photo: `src/assets/images/taverna-clock-tower.jpg` (1200×1500, 4:5; called `clo
 | New key `visitUsLandmark`, shown as the first line of the address `dd`, above the street address. EN: "Find us in the Old Town, right below the Clock Tower (Roloi)." EL draft: "Θα μας βρείτε στην Παλιά Πόλη, ακριβώς κάτω από τον Πύργο του Ρολογιού (Ρολόι)." Nikos edits the Greek | A separate paragraph under the `h2` | It belongs to "where are we", next to the address and the map link |
 | A test checks the EN text contains "Clock Tower" and "Roloi", and the EL text contains "Ρολόι" | Only checking that the key exists | The brief requires the copy to **name** the landmark in both languages. The parity test only proves the key exists and isn't empty |
 | Alt in `photoAlt.clockTower` (Claude drafts, Nikos edits the Greek) | Empty alt | Same rule as the other new photos. The photo shows the landmark the new sentence names |
-| Height: record Home `scrollHeight` at 375px and 1280px. If it's already **above** the spec 16 baseline, raise it before merging | Waiting for spec 18 | The budget is checked after the last Home PR, but spec 18 only adds height. Finding the overrun here leaves room to choose |
+| Height: record Home `scrollHeight` at 375px and 1280px against the baseline (commit `1cd9462`, method in spec 16). If spec 16 has merged and Home is now **above** the baseline, raise it before merging. If 16 hasn't merged, just record the numbers: Home is expected to be over until 16's saving lands | Waiting for spec 18 | The budget is checked after the last Home PR, but spec 18 only adds height. Finding the overrun here leaves room to choose |
 
 ## Out of scope
 
@@ -30,13 +30,13 @@ Photo: `src/assets/images/taverna-clock-tower.jpg` (1200×1500, 4:5; called `clo
 - [ ] On `/en` and `/el`, Visit Us shows an `img` with `alt` = `photoAlt.clockTower[locale]`, lazy, with a blur placeholder.
 - [ ] The address `dd` starts with `visitUsLandmark`: EN contains "Clock Tower" and "Roloi", EL contains "Ρολόι".
 - [ ] From `md`, the photo is left of a one-column, left-aligned details list. Below `md`, the photo (≤384px wide) is above the centered list. It's 4:5 at 375, 768 and 1280px.
-- [ ] Home heights at 375px and 1280px recorded against the spec 16 baseline in the PR's Evidence section.
+- [ ] Home heights at 375px and 1280px recorded against the baseline (commit `1cd9462`) in the PR's Evidence section.
 - [ ] Manual: Lighthouse mobile and desktop on `/en` and `/el` is 99–100 with CLS 0.
 - [ ] `pnpm lint`, `format:check`, `tsc --noEmit`, `test` and `build` pass.
 
 ## Dependencies
 
-- **Spec 16:** the Home height baseline.
+- None in code: 17 can be built and merged before or after spec 16. The height baseline is measured on commit `1cd9462` (method in spec 16). If 17 starts before 16, it measures the baseline and records it for 16 and 18.
 
 ## Tasks
 
