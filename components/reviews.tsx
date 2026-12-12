@@ -1,4 +1,5 @@
 import reviewsData from "@/data/reviews.json";
+import { site } from "@/lib/site";
 import type { Review } from "@/types/review";
 import ReviewsCarousel from "./reviews-carousel";
 
@@ -8,6 +9,8 @@ type ReviewsProps = {
     previousReview: string;
     nextReview: string;
     slideLabel: string;
+    reviewOnGoogle: string;
+    opensInNewTab: string;
   };
 };
 
@@ -20,5 +23,21 @@ export default function Reviews({ labels }: ReviewsProps) {
     return null;
   }
 
-  return <ReviewsCarousel reviews={reviews} labels={labels} />;
+  // The link is passed as children so it sits inside the carousel's <section>
+  // but stays server HTML.
+  return (
+    <ReviewsCarousel reviews={reviews} labels={labels}>
+      <p className="mt-8 text-center">
+        <a
+          href={site.googleReviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4 hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand"
+        >
+          {labels.reviewOnGoogle}
+          <span className="sr-only"> {labels.opensInNewTab}</span>
+        </a>
+      </p>
+    </ReviewsCarousel>
+  );
 }

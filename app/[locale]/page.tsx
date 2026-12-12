@@ -135,6 +135,8 @@ export default async function Page({
             previousReview: dict.previousReview,
             nextReview: dict.nextReview,
             slideLabel: dict.slideLabel,
+            reviewOnGoogle: dict.reviewOnGoogle,
+            opensInNewTab: dict.opensInNewTab,
           }}
         />
       </Reveal>

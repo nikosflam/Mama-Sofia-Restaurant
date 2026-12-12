@@ -3,6 +3,7 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ourStoryTeaser } from "@/data/about";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
+import { site } from "@/lib/site";
 import Page from "./page";
 
 describe("Home page", () => {
@@ -87,6 +88,32 @@ describe("Home page", () => {
         teaser.getByRole("link", { name: dict.about }).getAttribute("href"),
       ).toBe(`/${locale}/about`);
       expect(screen.queryByRole("tablist")).toBeNull();
+    },
+  );
+});
+
+describe("Home page, Google review link", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "is inside the Reviews section and opens in a new tab (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const section = screen
+        .getByRole("heading", { level: 2, name: dict.reviewsTitle })
+        .closest("section")!;
+      // \s*: Testing Library drops the space before the sr-only span when it
+      // computes the name. textContent below checks that the space is there.
+      const link = within(section).getByRole("link", {
+        name: new RegExp(`^${dict.reviewOnGoogle}\\s*${dict.opensInNewTab}$`),
+      });
+      expect(link.textContent).toBe(
+        `${dict.reviewOnGoogle} ${dict.opensInNewTab}`,
+      );
+      expect(link.getAttribute("href")).toBe(site.googleReviewUrl);
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toBe("noopener noreferrer");
     },
   );
 });

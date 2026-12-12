@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import { formatSlideLabel } from "@/lib/format-slide-label";
 import type { Review } from "@/types/review";
 
@@ -13,6 +13,7 @@ type ReviewsCarouselProps = {
     nextReview: string;
     slideLabel: string;
   };
+  children?: ReactNode;
 };
 
 const reviewSourceLabels: Record<Review["source"], string> = {
@@ -96,6 +97,7 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
 export default function ReviewsCarousel({
   reviews,
   labels,
+  children,
 }: ReviewsCarouselProps) {
   const headingId = useId();
   const slidesId = useId();
@@ -228,6 +230,7 @@ export default function ReviewsCarousel({
             />
           ))}
         </div>
+        {children}
       </div>
     </section>
   );
