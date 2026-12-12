@@ -100,16 +100,16 @@
     "allergens": []
   },
   {
-    "id": "3",
+    "id": "9",
     "name": {
-      "en": "Pork Souvlaki (A Big One)",
-      "el": "Σουβλάκι Χοιρινάτη"
+      "en": "Fried Calamari",
+      "el": "Καλαμαράκι Τηγανητό"
     },
     "description": {
-      "en": "Slow Cooked Pork Belly & Neck Pieces, Baby Potatoes Confit, Fresh Herbs, Red Pepper and Walnut Spread.",
-      "el": "250γρ Αργοψημένη Πανσέτα & Κομμάτια Λαιμού Χοιρινού Μπρεζέ,Κονφί Μπέιμπι Πατάτες,Φρέσκα Βότανα,Άλλειμα από Κόκκινη Πιπεριά και Καρύδια."
+      "en": "Crispy fried calamari with fresh herbs and a black sauce.",
+      "el": "Τραγανό τηγανητό καλαμάρι με φρέσκα βότανα και μαύρη σάλτσα."
     },
-    "price": 17.9,
+    "price": 14.9,
     "category": "dish",
     "featured": true,
     "allergens": []

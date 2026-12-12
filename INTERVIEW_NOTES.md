@@ -119,3 +119,6 @@ One line per entry, newest at the bottom:
 2026-12-11 — tradeoff — no stagger below `lg`: the strip is on screen at load, so `Reveal` never hides it; remove by hiding it regardless of position, at the cost of a flash — components/reveal.tsx
 2026-12-11 — decision — dish photos are static imports in `data/dish-photos.ts`, keyed by dish id, not paths in `menu.json` — Next makes the blur and size at build time with no `sharp` dependency, and a missing file fails the build — data/dish-photos.ts
 2026-12-11 — tradeoff — `public/dish-*.jpg` are temporary placeholders (the hero photo cropped to 4:3) — replace by overwriting the three files with the same names; no code change — public/
+2026-12-12 — decision — real dish photos live in `src/assets/images/` as static imports, replacing the `public/dish-*.jpg` placeholders — they are only used through imports, so they need no public URL — data/dish-photos.ts
+2026-12-12 — tradeoff — the three dish photos are 1200×1200 cut to 4:3 by `object-cover`, below the 1400px spec 10 asks for — may look soft on wide 2× screens; remove with 4:3 originals of at least 1600×1200 — src/assets/images/
+2026-12-12 — tradeoff — the calamari price (14.90) is a made-up placeholder — replace `price` for dish `9` with the real one before the site is shown as real — data/menu.json
