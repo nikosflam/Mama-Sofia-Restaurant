@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/reveal";
-import { familyStory, greekDishesIntro } from "@/data/about";
+import { familyStory, familyStoryMore, greekDishesIntro } from "@/data/about";
 import { dishPhotos } from "@/data/dish-photos";
 import menuData from "@/data/menu.json";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
@@ -66,6 +66,9 @@ export default async function Page({
             <div className="space-y-4 text-lg leading-relaxed">
               {familyStory[locale].map((paragraph, index) => (
                 <p key={`family-story-${index}`}>{paragraph}</p>
+              ))}
+              {familyStoryMore[locale].map((paragraph, index) => (
+                <p key={`family-story-more-${index}`}>{paragraph}</p>
               ))}
             </div>
           </div>

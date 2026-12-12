@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { familyStory, greekDishesIntro } from "@/data/about";
+import { familyStory, familyStoryMore, greekDishesIntro } from "@/data/about";
 import menu from "@/data/menu.json";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import type { Dish } from "@/types/menu";
@@ -55,6 +55,29 @@ describe("About page, Our story", () => {
       for (const paragraph of familyStory[locale]) {
         expect(screen.getByText(paragraph)).toBeDefined();
       }
+    },
+  );
+});
+
+describe("About page, longer story placeholder", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "follows the family story in Our story (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const section = screen
+        .getByRole("heading", { level: 2, name: dict.ourStory })
+        .closest("section")!;
+      const paragraphs = Array.from(
+        section.querySelectorAll("p"),
+        (p) => p.textContent,
+      );
+      expect(paragraphs).toEqual([
+        ...familyStory[locale],
+        ...familyStoryMore[locale],
+      ]);
     },
   );
 });

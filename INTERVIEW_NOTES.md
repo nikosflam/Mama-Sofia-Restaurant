@@ -130,3 +130,4 @@ One line per entry, newest at the bottom:
 2026-12-12 — decision — the beer banner is a 3:1 strip, not a second 16:9 header — two 16:9 photos in a row read as two heroes; a strip reads as a section label — app/[locale]/menu/page.tsx
 2026-12-12 — tradeoff — the banner asks for the same `sizes` as a header, and a 3:1 crop throws away 44% of the downloaded pixels — remove with a 3:1 file cut from the original — components/photo-header.tsx
 2026-12-12 — decision — the About photo sits beside Our story from `md`, not full width above it — a 3:4 photo in a 720px column is 960px tall and pushes the text below the fold — app/[locale]/about/page.tsx
+2026-12-12 — tradeoff — the longer family story is a visibly marked placeholder, live on the site — remove by replacing `familyStoryMore` with the owner's text — data/about.ts
