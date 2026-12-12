@@ -97,7 +97,8 @@
     "price": 9.9,
     "category": "salad",
     "featured": true,
-    "allergens": []
+    "allergens": [],
+    "dietary": ["vegetarian"]
   },
   {
     "id": "9",
@@ -210,7 +211,8 @@
     },
     "price": 6.5,
     "category": "appetizer",
-    "allergens": []
+    "allergens": [],
+    "dietary": ["vegan"]
   },
   {
     "id": "17",
@@ -252,7 +254,8 @@
     },
     "price": 12,
     "category": "pizza",
-    "allergens": []
+    "allergens": [],
+    "dietary": ["vegetarian"]
   },
   {
     "id": "20",
@@ -266,7 +269,8 @@
     },
     "price": 11,
     "category": "salad",
-    "allergens": []
+    "allergens": [],
+    "dietary": ["vegetarian"]
   },
   {
     "id": "21",
@@ -350,6 +354,7 @@
     },
     "price": 11.9,
     "category": "dish",
-    "allergens": []
+    "allergens": [],
+    "dietary": ["vegetarian"]
   }
 ]

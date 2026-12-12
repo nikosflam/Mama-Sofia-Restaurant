@@ -238,3 +238,7 @@
 2026-12-12 — Vitest `setupFiles`: its `beforeEach` runs before each test file's own hooks, so a file can override a default stub — `vitest.setup.ts`, `components/reveal.test.tsx`
 2026-12-12 — `vi.stubGlobal` sets a property on `globalThis`; `vi.unstubAllGlobals` removes every stub, including the setup file's — `vitest.setup.ts`
 2026-12-13 — Passing server-rendered JSX as `children` to a Client Component keeps it server HTML with no extra client JS — `components/reviews.tsx`, `components/reviews-carousel.tsx`
+2026-12-13 — `Record<Union, Value>` must have an entry for every member of the union, so a new flag without an icon fails `tsc` — `app/[locale]/menu/page.tsx`
+2026-12-13 — A TypeScript cast (`as Dish[]`) checks nothing at runtime; a data test does — `data/menu.test.ts`
+2026-12-13 — `alt=""` marks an image as decorative when visible text already says the same — menu legend
+2026-12-13 — Tailwind's reset makes `img` `display: block`; `inline-block` puts it back on the text line — dietary icons
