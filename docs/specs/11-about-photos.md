@@ -1,5 +1,7 @@
 # 11 · about-photos
 
+> **Superseded by spec 15** for the parts that didn't ship (family photo, two-column layout, slide-in). The dish cards shipped in 59235f1 and are removed by spec 15.
+
 ## Goal
 
 Add the family photo beside the Our story text and the featured-dish cards (photo + name) to the About page's Greek dishes section. Our story slides in from the sides on load, from `md` up. **Waits for the family photo file.**
