@@ -244,3 +244,4 @@
 2026-12-13 — Tailwind's reset makes `img` `display: block`; `inline-block` puts it back on the text line — dietary icons
 2026-12-13 — An optional prop (`band?`) lets one component render a photo for some items only — `app/[locale]/menu/page.tsx`
 2026-12-13 — `git cherry-pick -n` to carry one change (the wide header) onto a branch without the rest — `feat/menu-photo-bands`
+2026-12-13 — Testing data files: a test pins order, unique ids and non-empty fields that a type cast can't check — `data/menu.test.ts`

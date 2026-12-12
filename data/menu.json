@@ -70,6 +70,90 @@
     "allergens": []
   },
   {
+    "id": "27",
+    "name": {
+      "en": "Negroni",
+      "el": "Negroni"
+    },
+    "description": {
+      "en": "Gin, Campari, sweet vermouth, orange peel.",
+      "el": "Τζιν, Campari, γλυκό βερμούτ, φλούδα πορτοκαλιού."
+    },
+    "price": 9,
+    "category": "drink",
+    "allergens": []
+  },
+  {
+    "id": "28",
+    "name": {
+      "en": "Margarita",
+      "el": "Margarita"
+    },
+    "description": {
+      "en": "Tequila, triple sec, fresh lime, salted rim.",
+      "el": "Τεκίλα, triple sec, φρέσκο λάιμ, αλάτι στο χείλος."
+    },
+    "price": 9,
+    "category": "drink",
+    "allergens": []
+  },
+  {
+    "id": "29",
+    "name": {
+      "en": "Aperol Spritz",
+      "el": "Aperol Spritz"
+    },
+    "description": {
+      "en": "Aperol, prosecco, soda, orange slice.",
+      "el": "Aperol, prosecco, σόδα, φέτα πορτοκαλιού."
+    },
+    "price": 9,
+    "category": "drink",
+    "allergens": []
+  },
+  {
+    "id": "30",
+    "name": {
+      "en": "Mojito",
+      "el": "Mojito"
+    },
+    "description": {
+      "en": "White rum, fresh mint, lime, sugar, soda.",
+      "el": "Λευκό ρούμι, φρέσκος δυόσμος, λάιμ, ζάχαρη, σόδα."
+    },
+    "price": 9,
+    "category": "drink",
+    "allergens": []
+  },
+  {
+    "id": "31",
+    "name": {
+      "en": "Old Fashioned",
+      "el": "Old Fashioned"
+    },
+    "description": {
+      "en": "Bourbon, sugar, Angostura bitters, orange peel.",
+      "el": "Bourbon, ζάχαρη, Angostura bitters, φλούδα πορτοκαλιού."
+    },
+    "price": 9,
+    "category": "drink",
+    "allergens": []
+  },
+  {
+    "id": "32",
+    "name": {
+      "en": "Espresso Martini",
+      "el": "Espresso Martini"
+    },
+    "description": {
+      "en": "Vodka, coffee liqueur, fresh espresso.",
+      "el": "Βότκα, λικέρ καφέ, φρέσκος espresso."
+    },
+    "price": 9,
+    "category": "drink",
+    "allergens": []
+  },
+  {
     "id": "1",
     "name": {
       "en": "Lamb Moussaka",
