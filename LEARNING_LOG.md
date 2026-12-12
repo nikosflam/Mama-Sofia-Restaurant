@@ -232,3 +232,6 @@
 2026-12-12 — Heading levels follow the outline: event titles drop from `h3` to `h4` when an `h3` sits above them — `components/events.tsx`
 2026-12-12 — Faking only `Date` (`vi.useFakeTimers({ toFake: ["Date"] })` + `vi.setSystemTime`) to test date-dependent rendering — `components/events.test.tsx`
 2026-12-12 — `noUncheckedIndexedAccess`: an array element's type includes `undefined`; Vitest doesn't type-check, so tests can pass while `tsc` fails — `components/events.test.tsx`
+2026-12-12 — Union of string literals (a type that allows only the listed strings) — `Dish["category"]` in `types/menu.ts`
+2026-12-12 — Rendering a list from a config array with `map` and `key` instead of repeating JSX — menu sections in `app/[locale]/menu/page.tsx`
+2026-12-12 — `git reflog` (a local record of where HEAD has been) and `git cherry-pick -n` (apply a commit's changes without committing) — recovering the menu commit dropped by `git reset`

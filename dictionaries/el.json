@@ -115,6 +115,12 @@
   "beers": "Μπύρες",
   "drinks": "Ποτά",
   "dishes": "Πιάτα",
+  "appetizers": "Ορεκτικά",
+  "burgers": "Burgers",
+  "pizza": "Πίτσα",
+  "salads": "Σαλάτες",
+  "kidsMenu": "Παιδικό μενού",
+  "sweets": "Γλυκά",
   "weekdays": {
     "monday": "Δευτέρα",
     "tuesday": "Τρίτη",

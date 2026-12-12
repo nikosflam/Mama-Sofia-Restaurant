@@ -115,6 +115,12 @@
   "beers": "Beers",
   "drinks": "Drinks",
   "dishes": "Dishes",
+  "appetizers": "Appetizers",
+  "burgers": "Burgers",
+  "pizza": "Pizza",
+  "salads": "Salads",
+  "kidsMenu": "Kids menu",
+  "sweets": "Sweet tooth",
   "weekdays": {
     "monday": "Monday",
     "tuesday": "Tuesday",

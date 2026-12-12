@@ -91,11 +91,11 @@
       "el": "Χωριάτικ...ISH"
     },
     "description": {
-      "en": "A refreshing salad made with tomatoes, cucumbers, onions, feta cheese,olives and black-eyed peas.",
-      "el": "Ντομάτα, Ντοματίνια, Ελιές,Αγγούρι, Φέτα, Πράσινες Πιπεριές, Κρεμμύδι, Μαυρομάτικα Φασόλια, Ρόκα.(Ντρέσινγκ Ντομάτας με Βότανα)"
+      "en": "Salad with feta, tomato, cherry tomatoes, cucumber, green peppers, onion, black-eyed peas, rocket, olives and a tomato and herb dressing.",
+      "el": "Σαλάτα με φέτα, ντομάτα, ντοματίνια, αγγούρι, πιπεριές πράσινες, κρεμμύδι, φασόλια μαυρομάτικα, ρόκα, ελιές & dressing ντομάτας με βότανα"
     },
-    "price": 11.9,
-    "category": "dish",
+    "price": 9.9,
+    "category": "salad",
     "featured": true,
     "allergens": []
   },
@@ -112,6 +112,244 @@
     "price": 14.9,
     "category": "dish",
     "featured": true,
+    "allergens": []
+  },
+  {
+    "id": "10",
+    "name": {
+      "en": "El Pollo Pitakos",
+      "el": "Ελ πόγιο πιτάκος"
+    },
+    "description": {
+      "en": "Marinated grilled chicken, 3 fluffy pitas, onion, pickled lemon, aromatic tomato sauce and jalapeño tzatziki. Served with fries.",
+      "el": "Με κοτόπουλο ψητό μαριναρισμένο, 3 πίτες αφράτες, κρεμμύδι, πίκλα λεμόνι, σάλτσα ντομάτας αρωματική & τζατζίκι με jalapeno. Συνοδεύεται από τηγανητές πατάτες"
+    },
+    "price": 13.9,
+    "category": "dish",
+    "allergens": []
+  },
+  {
+    "id": "11",
+    "name": {
+      "en": "Loukanikouza Party",
+      "el": "Party με λουκανικούζα"
+    },
+    "description": {
+      "en": "A platter of Greek sausages.",
+      "el": "Ποικιλία με ελληνικά λουκάνικα"
+    },
+    "price": 22,
+    "category": "dish",
+    "allergens": []
+  },
+  {
+    "id": "12",
+    "name": {
+      "en": "Beef Burger",
+      "el": "Beef burger"
+    },
+    "description": {
+      "en": "180g patty of 100% ground beef, Rhodian mizithra cheese, porcini aioli, rocket and espresso bacon jam.",
+      "el": "Με μπιφτέκι από 100% μοσχαρίσιο κιμά 180gr, μυζήθρα ροδίτικη, aioli sauce με porcini, ρόκα & μαρμελάδα μπέικον espresso"
+    },
+    "price": 11.5,
+    "category": "burger",
+    "allergens": []
+  },
+  {
+    "id": "13",
+    "name": {
+      "en": "Chicken Burger",
+      "el": "Chicken burger"
+    },
+    "description": {
+      "en": "Fried chicken thigh, homemade sriracha mayonnaise with lime and homemade beer-pickled cucumbers.",
+      "el": "Με κοτόπουλο μπούτι τηγανητό, χειροποίητη μαγιονέζα sriracha με lime & χειροποίητες πίκλες αγγουριού από μπύρα"
+    },
+    "price": 11.5,
+    "category": "burger",
+    "allergens": []
+  },
+  {
+    "id": "14",
+    "name": {
+      "en": "Furaido Chicken",
+      "el": "Furaido chicken"
+    },
+    "description": {
+      "en": "6 pieces. Japanese-style fried chicken thigh, served with homemade yuzu mayonnaise.",
+      "el": "6 Τεμάχια. Κοτόπουλο μπούτι τηγανητό ιαπωνικού στυλ. Συνοδεύεται από χειροποίητη μαγιονέζα yuzu"
+    },
+    "price": 12,
+    "category": "appetizer",
+    "allergens": []
+  },
+  {
+    "id": "15",
+    "name": {
+      "en": "Chicken Strips",
+      "el": "Chicken strips"
+    },
+    "description": {
+      "en": "3 pieces. Fried chicken breast.",
+      "el": "3 Τεμάχια. Τηγανητό κοτόπουλο στήθος"
+    },
+    "price": 5.5,
+    "category": "appetizer",
+    "allergens": []
+  },
+  {
+    "id": "16",
+    "name": {
+      "en": "Simple Fries",
+      "el": "Simple fries"
+    },
+    "description": {
+      "en": "Crispy.",
+      "el": "Τραγανές"
+    },
+    "price": 6.5,
+    "category": "appetizer",
+    "allergens": []
+  },
+  {
+    "id": "17",
+    "name": {
+      "en": "Truffle Fries",
+      "el": "Truffle fries"
+    },
+    "description": {
+      "en": "With white truffle oil and aged Naxos cheese. Served with a black truffle mayonnaise dip.",
+      "el": "Με λάδι λευκής τρούφας & παλαιωμένο τυρί Νάξου. Συνοδεύεται από dip μαγιονέζας με μαύρη τρούφα"
+    },
+    "price": 9.5,
+    "category": "appetizer",
+    "allergens": []
+  },
+  {
+    "id": "18",
+    "name": {
+      "en": "Tokyo Street Fries",
+      "el": "Tokyo street fries"
+    },
+    "description": {
+      "en": "Fries with homemade gochujang mayonnaise, toasted sesame, furikake, chilli oil and spring onion.",
+      "el": "Τηγανητές πατάτες με χειροποίητη μαγιονέζα Gochujang, καβουρδισμένο σουσάμι, furikake, λάδι chili & κρεμμυδάκι φρέσκο"
+    },
+    "price": 9.5,
+    "category": "appetizer",
+    "allergens": []
+  },
+  {
+    "id": "19",
+    "name": {
+      "en": "Smokey Margarita Beerõkouto",
+      "el": "Smokey margarita Beerõkouto"
+    },
+    "description": {
+      "en": "San Marzano tomato sauce, fior di latte mozzarella, smoked talagani cheese and fresh basil.",
+      "el": "Με σάλτσα ντομάτας San Marzano, mozzarella fior di latte, ταλαγάνι καπνιστό & βασιλικό φρέσκο"
+    },
+    "price": 12,
+    "category": "pizza",
+    "allergens": []
+  },
+  {
+    "id": "20",
+    "name": {
+      "en": "Strawberry Fields",
+      "el": "Τα κάναμε φράουλα"
+    },
+    "description": {
+      "en": "Mixed seasonal greens, Sfakian pie filled with fennel and wild greens, finocchio, crispy quinoa and fresh strawberry dressing.",
+      "el": "Σαλάτα με ανάμεικτα φυλλώδη λαχανικά εποχής, πίτα σφακιανή γεμιστή με μάραθο & χόρτα, φινόκιο, κινόα τραγανή & dressing φράουλας φρέσκο"
+    },
+    "price": 11,
+    "category": "salad",
+    "allergens": []
+  },
+  {
+    "id": "21",
+    "name": {
+      "en": "Kids Cheeseburger",
+      "el": "Kids cheeseburger"
+    },
+    "description": {
+      "en": "130g smashed beef patty, gouda and ketchup.",
+      "el": "Με μπιφτέκι μοσχαρίσιο smashed 130gr, gouda & ketchup"
+    },
+    "price": 6.9,
+    "category": "kids",
+    "allergens": []
+  },
+  {
+    "id": "22",
+    "name": {
+      "en": "Kids Furaido Chicken",
+      "el": "Kids furaido chicken"
+    },
+    "description": {
+      "en": "Japanese-style fried chicken thigh.",
+      "el": "Ιαπωνικό στυλ τηγανητό κοτόπουλο μπούτι"
+    },
+    "price": 12,
+    "category": "kids",
+    "allergens": []
+  },
+  {
+    "id": "23",
+    "name": {
+      "en": "Cheesecake Beerokouto",
+      "el": "Cheesecake Beerokouto"
+    },
+    "description": {
+      "en": "A slice of Basque cheesecake with Aegina pistachio, red fruit sauce with yuzu and tonka beans.",
+      "el": "Κομμάτι. Cheesecake βάσκικο με φυστίκι Αιγίνης, σάλτσα κόκκινων φρούτων με yuzu & σπόρους tonka"
+    },
+    "price": 10,
+    "category": "sweet",
+    "allergens": []
+  },
+  {
+    "id": "24",
+    "name": {
+      "en": "Simple Bread",
+      "el": "Απλό ψωμί"
+    },
+    "description": {
+      "en": "Sourdough bread. Add cheese and garlic butter for +€2.50.",
+      "el": "Ψωμί με προζύμι. Με τυρί & βούτυρο σκόρδου +2,50€."
+    },
+    "price": 4.9,
+    "category": "appetizer",
+    "allergens": []
+  },
+  {
+    "id": "25",
+    "name": {
+      "en": "Cheese Saganaki",
+      "el": "Σαγανάκι τυρί"
+    },
+    "description": {
+      "en": "Talagani cheese with fresh tomato and herb sauce and rocket.",
+      "el": "Ταλαγάνι με σάλτσα φρέσκιας ντομάτας με βότανα και ρόκα."
+    },
+    "price": 8.9,
+    "category": "dish",
+    "allergens": []
+  },
+  {
+    "id": "26",
+    "name": {
+      "en": "Grilled Aubergine",
+      "el": "Ψητή μελιτζάνα"
+    },
+    "description": {
+      "en": "Grilled aubergine with feta mousse and herbs, served with sourdough bread.",
+      "el": "Ψητή μελιτζάνα με μους φέτας και βότανα. Συνοδεύεται από ψωμί με προζύμι."
+    },
+    "price": 11.9,
+    "category": "dish",
     "allergens": []
   }
 ]

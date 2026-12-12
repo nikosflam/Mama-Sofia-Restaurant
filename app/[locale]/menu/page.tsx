@@ -97,9 +97,25 @@ export default async function Page({
   }
   const dict = await getDictionary(locale);
   const menu = menuData as Dish[];
-  const beers = menu.filter((item) => item.category === "beer");
-  const drinks = menu.filter((item) => item.category === "drink");
-  const dishes = menu.filter((item) => item.category === "dish");
+  // Array order is the order of the sections on the page.
+  const sections: (Pick<MenuSectionProps, "title" | "id" | "photo"> & {
+    category: Dish["category"];
+  })[] = [
+    {
+      category: "beer",
+      title: dict.beers,
+      id: "beers",
+      photo: { image: beerPhoto, alt: dict.photoAlt.beerBanner },
+    },
+    { category: "drink", title: dict.drinks },
+    { category: "appetizer", title: dict.appetizers },
+    { category: "dish", title: dict.dishes },
+    { category: "burger", title: dict.burgers },
+    { category: "pizza", title: dict.pizza },
+    { category: "salad", title: dict.salads },
+    { category: "kids", title: dict.kidsMenu },
+    { category: "sweet", title: dict.sweets },
+  ];
   const currencyFormatter = createCurrencyFormatter(locale);
 
   return (
@@ -114,26 +130,17 @@ export default async function Page({
           <h1 className="text-3xl sm:text-4xl md:text-5xl">{dict.menu}</h1>
         </PhotoHeader>
       </div>
-      <MenuSection
-        id="beers"
-        photo={{ image: beerPhoto, alt: dict.photoAlt.beerBanner }}
-        title={dict.beers}
-        items={beers}
-        locale={locale}
-        currencyFormatter={currencyFormatter}
-      />
-      <MenuSection
-        title={dict.drinks}
-        items={drinks}
-        locale={locale}
-        currencyFormatter={currencyFormatter}
-      />
-      <MenuSection
-        title={dict.dishes}
-        items={dishes}
-        locale={locale}
-        currencyFormatter={currencyFormatter}
-      />
+      {sections.map(({ category, title, id, photo }) => (
+        <MenuSection
+          key={category}
+          id={id}
+          photo={photo}
+          title={title}
+          items={menu.filter((item) => item.category === category)}
+          locale={locale}
+          currencyFormatter={currencyFormatter}
+        />
+      ))}
     </main>
   );
 }
