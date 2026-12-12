@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
-import About from "@/components/about";
+import BeerBand from "@/components/beer-band";
 import Events from "@/components/events";
 import MenuPreview from "@/components/menu-preview";
+import OurStoryTeaser from "@/components/our-story-teaser";
 import Reveal from "@/components/reveal";
 import Reviews from "@/components/reviews";
 import SocialLinks from "@/components/social-links";
@@ -111,20 +112,21 @@ export default async function Page({
           <SocialLinks opensInNewTabLabel={dict.opensInNewTab} />
         </Reveal>
       </div>
-      {/* About is a Client Component: its props are serialized into the page,
-          so pass only the strings it uses. */}
       <Reveal>
-        <About
+        <OurStoryTeaser
           locale={locale}
           dictionary={{
             about: dict.about,
-            chooseBrother: dict.chooseBrother,
-            meetTheFamily: dict.meetTheFamily,
+            ourStory: dict.ourStory,
+            photoAlt: dict.photoAlt,
           }}
         />
       </Reveal>
       <Reveal>
         <MenuPreview locale={locale} dictionary={dict} />
+      </Reveal>
+      <Reveal>
+        <BeerBand locale={locale} dictionary={dict} />
       </Reveal>
       <Reveal>
         <Reviews
@@ -140,6 +142,7 @@ export default async function Page({
         <Events
           locale={locale}
           title={dict.events}
+          upcomingEvents={dict.upcomingEvents}
           pastEvents={dict.pastEvents}
           finished={dict.finished}
         />

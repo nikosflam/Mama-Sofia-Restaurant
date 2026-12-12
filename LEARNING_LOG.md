@@ -207,3 +207,28 @@
 2026-12-12 — `object-cover` centre crop: a square photo in a 4:3 box loses top and bottom, so the subject's position matters — dish cards
 2026-12-12 — `indexOf` returns `-1` when nothing is found, and `slice` accepts the result silently — image stub in `vitest.config.mts`
 2026-12-12 — Test stub (a simple fake standing in for something real); "works on my machine" from machine-dependent absolute paths — `vitest.config.mts`
+2026-12-12 — `next/image` `fill` + `object-cover` in an `aspect-video` box: CSS reserves the space, so no layout shift; `sizes` then tells the browser which file to pick — `components/photo-header.tsx`
+2026-12-12 — WCAG contrast over a photo: worst case is white under the overlay; blend the colors, then compare relative luminance — `components/photo-header.test.tsx`
+2026-12-12 — Tailwind generates only class names written out in full, never ones built at runtime — overlay stops in `components/photo-header.tsx`
+2026-12-12 — Spread of a conditional object (`{...(eager && {...})}`) adds several props only when true — `components/photo-header.tsx`
+2026-12-12 — Optional props to vary one component (`id?`, `photo?`) instead of a second component; a ternary picks the `h2` layout — `MenuSection` in `app/[locale]/menu/page.tsx`
+2026-12-12 — URL fragment (`/menu#beers`): the browser scrolls to the element with that `id`, no JavaScript — Beers section
+2026-12-12 — `aspect-[3/1]` with `object-cover` crops a 16:9 photo to a strip; arbitrary values in Tailwind — beer banner, contact header
+2026-12-12 — CSS Grid two columns from a breakpoint (`md:grid-cols-2`); DOM order gives "photo first" when stacked — Our story in `app/[locale]/about/page.tsx`
+2026-12-12 — A replaced element (`img`) with its own aspect ratio is not stretched by grid's default alignment, so it keeps 3:4 beside taller text — same
+2026-12-12 — Testing absence with `querySelector(...)` + `toBeNull()`; comparing all `p` texts in an array to check order — about/page.test.tsx
+2026-12-12 — Extracting a Client Component: the state and its event handlers move together, and only the props it reads are passed in — `components/brother-tabs.tsx`
+2026-12-12 — A Server Component's props are not serialized for the browser and it ships no component JavaScript — `components/our-story-teaser.tsx`
+2026-12-12 — `sizes` states the drawn width per breakpoint (`calc()`, container width) so the browser picks the right file — teaser and brother panels
+2026-12-12 — `compareDocumentPosition` checks that one element comes after another in the DOM — about/page.test.tsx
+2026-12-12 — `max-w-sm` + `mx-auto` caps and centres a stacked image, so a tall 4:5 photo doesn't fill a wide phone — `components/visit-us.tsx`
+2026-12-12 — A responsive override: `sm:grid-cols-2 md:grid-cols-1` changes the column count twice as the screen grows — details list in `components/visit-us.tsx`
+2026-12-12 — `display: block` on a `span` puts it on its own line; inline text shares a line when there is room — address in `components/visit-us.tsx`
+2026-12-12 — `nextElementSibling` / `firstElementChild` to assert which text comes first inside the `dd` — components/visit-us.test.tsx
+2026-12-12 — Changing a background means changing text and focus-ring colours with it (`ring-offset-*` must match the surface) — `components/visit-us.tsx`
+2026-12-12 — A max-width meant for the stacked layout also applies in the grid unless a breakpoint resets it (`max-w-xs sm:max-w-none`) — `components/beer-band.tsx`
+2026-12-12 — A URL fragment in a `next/link` `href` (`/menu#beers`) lands on an element `id` on another page — `components/beer-band.tsx`
+2026-12-12 — A height budget checked with `document.documentElement.scrollHeight` at fixed viewport widths, against a fixed commit — spec 18 gate
+2026-12-12 — Heading levels follow the outline: event titles drop from `h3` to `h4` when an `h3` sits above them — `components/events.tsx`
+2026-12-12 — Faking only `Date` (`vi.useFakeTimers({ toFake: ["Date"] })` + `vi.setSystemTime`) to test date-dependent rendering — `components/events.test.tsx`
+2026-12-12 — `noUncheckedIndexedAccess`: an array element's type includes `undefined`; Vitest doesn't type-check, so tests can pass while `tsc` fails — `components/events.test.tsx`

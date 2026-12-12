@@ -1,10 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { familyStory, greekDishesIntro } from "@/data/about";
-import menu from "@/data/menu.json";
+import { familyStory, familyStoryMore, greekDishesIntro } from "@/data/about";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
-import type { Dish } from "@/types/menu";
 import Page, { generateMetadata } from "./page";
 
 // jsdom has neither matchMedia nor IntersectionObserver, and Reveal needs both.
@@ -59,6 +57,50 @@ describe("About page, Our story", () => {
   );
 });
 
+describe("About page, longer story placeholder", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "follows the family story in Our story (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const section = screen
+        .getByRole("heading", { level: 2, name: dict.ourStory })
+        .closest("section")!;
+      const paragraphs = Array.from(
+        section.querySelectorAll("p"),
+        (p) => p.textContent,
+      );
+      expect(paragraphs).toEqual([
+        ...familyStory[locale],
+        ...familyStoryMore[locale],
+      ]);
+    },
+  );
+});
+
+describe("About page, brothers photo", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "shows it in Our story as an eager, high-priority blur photo (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const section = screen
+        .getByRole("heading", { level: 2, name: dict.ourStory })
+        .closest("section")!;
+      const photo = within(section).getByRole("img", {
+        name: dict.photoAlt.brothersCheers,
+      });
+      expect(photo.getAttribute("fetchpriority")).toBe("high");
+      expect(photo.getAttribute("loading")).toBe("eager");
+      expect(photo.style.backgroundImage).toContain("data:image");
+    },
+  );
+});
+
 describe("About page, Greek dishes", () => {
   it.each(["en", "el"] satisfies Locale[])(
     "renders the heading, intro and menu link in %s",
@@ -79,28 +121,19 @@ describe("About page, Greek dishes", () => {
   );
 });
 
-describe("About page, featured dish cards", () => {
+describe("About page, no dish cards", () => {
   it.each(["en", "el"] satisfies Locale[])(
-    "shows one h3 and a blur photo per featured dish, in data order (%s)",
+    "has no photo and no h3 under Greek dishes (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
-      const featured = (menu as Dish[]).filter((d) => d.featured);
 
       render(await Page({ params: Promise.resolve({ locale }) }));
 
       const section = screen
         .getByRole("heading", { level: 2, name: dict.greekDishes })
         .closest("section")!;
-      const names = Array.from(section.querySelectorAll("h3")).map(
-        (h) => h.textContent,
-      );
-      expect(names).toEqual(featured.map((d) => d.name[locale]));
-      for (const dish of featured) {
-        const photo = within(section).getByRole("img", {
-          name: dish.name[locale],
-        });
-        expect(photo.style.backgroundImage).toContain("data:image");
-      }
+      expect(section.querySelector("img")).toBeNull();
+      expect(section.querySelector("h3")).toBeNull();
     },
   );
 });
@@ -125,6 +158,35 @@ describe("About page metadata", () => {
           "x-default": "/en/about",
         },
       });
+    },
+  );
+});
+
+describe("About page, the brothers", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "puts the brother tabs between Our story and Greek dishes (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      expect(
+        screen
+          .getAllByRole("heading", { level: 2 })
+          .map((heading) => heading.textContent),
+      ).toEqual([dict.ourStory, dict.meetTheFamily, dict.greekDishes]);
+
+      const heading = screen.getByRole("heading", {
+        level: 2,
+        name: dict.meetTheFamily,
+      });
+      const tablist = within(heading.closest("section")!).getByRole("tablist", {
+        name: dict.chooseBrother,
+      });
+      expect(
+        heading.compareDocumentPosition(tablist) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
     },
   );
 });

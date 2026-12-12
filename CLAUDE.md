@@ -49,7 +49,7 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 - `Review["language"]` in `types/review.ts`, if reviews can be in the new language
 
 **Text comes from two places.**
-- UI text is in `dictionaries/*.json`. Server code calls `getDictionary`. Components, including the client ones (`Header`, `About`), receive the dictionary or its strings as props.
+- UI text is in `dictionaries/*.json`. Server code calls `getDictionary`. Components, including the client ones (`Header`, `BrotherTabs`), receive the dictionary or its strings as props.
 - Content is in `data/` and holds both languages in each record (`item.name[locale]`).
 
 **Data typing.** JSON in `data/` is cast with `as Dish[]`, `as Event[]` or `as Review[]`. A cast is not validation: when editing JSON, check the record's shape by hand (`data/images.test.ts` checks only image paths). `data/about.ts` uses `satisfies`, which is checked.
