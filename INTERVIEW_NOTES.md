@@ -149,3 +149,5 @@ One line per entry, newest at the bottom:
 2026-12-13 — decision — the Google review link is passed into the carousel as `children`, not placed after it — the carousel owns the `<section>`, so a sibling would sit outside the Reviews landmark — components/reviews.tsx
 2026-12-13 — decision — four dishes the owner listed as vegan have no icon, because their descriptions include chicken, cheese or mayo — a wrong vegan mark can hurt a diner — data/menu.json, README.md
 2026-12-13 — tradeoff — no gluten-free or per-dish allergen information, only "ask our staff" — remove by collecting allergens from the owner and using the `allergens` field — data/menu.json
+2026-12-13 — decision — the two-column scrolling menu was dropped for a photo band above Beers and above Dishes — the owner of the project preferred a single column; it also needs no client JavaScript — app/[locale]/menu/page.tsx
+2026-12-13 — tradeoff — the menu has no category nav, so reaching Sweets means scrolling past everything — remove with a sticky list of section links — app/[locale]/menu/page.tsx

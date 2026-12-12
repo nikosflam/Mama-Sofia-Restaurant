@@ -242,3 +242,5 @@
 2026-12-13 — A TypeScript cast (`as Dish[]`) checks nothing at runtime; a data test does — `data/menu.test.ts`
 2026-12-13 — `alt=""` marks an image as decorative when visible text already says the same — menu legend
 2026-12-13 — Tailwind's reset makes `img` `display: block`; `inline-block` puts it back on the text line — dietary icons
+2026-12-13 — An optional prop (`band?`) lets one component render a photo for some items only — `app/[locale]/menu/page.tsx`
+2026-12-13 — `git cherry-pick -n` to carry one change (the wide header) onto a branch without the rest — `feat/menu-photo-bands`

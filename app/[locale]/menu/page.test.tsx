@@ -25,39 +25,47 @@ describe("Menu page", () => {
       expect(photo.getAttribute("fetchpriority")).toBe("high");
       expect(photo.getAttribute("loading")).toBe("eager");
       expect(photo.style.backgroundImage).toContain("data:image");
+      // Full width from lg, so the browser must ask for a wider file there.
+      expect(photo.getAttribute("sizes")).toBe(
+        "(min-width: 1152px) 1104px, (min-width: 1024px) calc(100vw - 3rem), (min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)",
+      );
     },
   );
 
   it.each<Locale>(["en", "el"])(
-    "gives only the Beers section an anchor and a lazy photo banner (%s)",
+    "puts a lazy photo band above the Beers and Dishes headings only (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
 
-      const { container } = render(
-        await Page({ params: Promise.resolve({ locale }) }),
-      );
+      render(await Page({ params: Promise.resolve({ locale }) }));
 
-      const beers = within(
-        container.querySelector<HTMLElement>("section#beers")!,
-      );
-      const photo = beers.getByRole("img", {
-        name: dict.photoAlt.beerBanner,
-      });
-      const heading = beers.getByRole("heading", {
-        level: 2,
-        name: dict.beers,
-      });
-      expect(heading.parentElement?.parentElement?.contains(photo)).toBe(true);
-      expect(photo.getAttribute("fetchpriority")).not.toBe("high");
-      expect(photo.style.backgroundImage).toContain("data:image");
+      const sectionOf = (name: string) =>
+        screen.getByRole("heading", { level: 2, name }).closest("section")!;
+      // Bands only: photos use `fill`, the dietary icons don't.
+      const bandsIn = (name: string) =>
+        sectionOf(name).querySelectorAll('img[data-nimg="fill"]');
 
-      for (const name of [dict.drinks, dict.dishes]) {
-        const section = screen
-          .getByRole("heading", { level: 2, name })
-          .closest("section")!;
-        // No photo banner: photos use `fill`, the dietary icons don't.
-        expect(section.querySelector('img[data-nimg="fill"]')).toBeNull();
+      for (const [name, alt] of [
+        [dict.beers, dict.photoAlt.beerBanner],
+        [dict.dishes, dict.photoAlt.foodBanner],
+      ] as const) {
+        expect(bandsIn(name)).toHaveLength(1);
+        const photo = bandsIn(name)[0]!;
+        const heading = sectionOf(name).querySelector("h2")!;
+        expect(photo.getAttribute("alt")).toBe(alt);
+        expect(photo.getAttribute("loading")).toBe("lazy");
+        // Above the heading, not behind it, at every screen size.
+        expect(photo.parentElement?.contains(heading)).toBe(false);
+        expect(photo.parentElement?.className).not.toContain("lg:hidden");
+        expect(
+          photo.compareDocumentPosition(heading) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
       }
+      for (const name of [dict.drinks, dict.appetizers, dict.sweets]) {
+        expect(bandsIn(name)).toHaveLength(0);
+      }
+      expect(sectionOf(dict.beers).id).toBe("beers");
     },
   );
 });
