@@ -5,6 +5,7 @@ import BeerCursor from "@/components/beer-cursor";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import { getRestaurantJsonLd } from "@/lib/restaurant-jsonld";
 import { site, siteUrl } from "@/lib/site";
 import "../globals.css";
 
@@ -73,6 +74,16 @@ export default async function RootLayout({
       className={`${ebGaramond.variable} ${inter.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-sand text-charcoal font-body">
+        <script
+          type="application/ld+json"
+          // "<" is escaped so no value can close the script tag early.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getRestaurantJsonLd(locale)).replace(
+              /</g,
+              "\\u003c",
+            ),
+          }}
+        />
         <Header
           locale={locale}
           mainNavigationLabel={dictionary.mainNavigation}
