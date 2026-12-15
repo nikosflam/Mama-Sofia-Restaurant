@@ -14,7 +14,8 @@ export type Dish = {
     | "pizza"
     | "salad"
     | "kids"
-    | "sweet";
+    | "sweet"
+    | "wine";
   featured?: boolean;
   dietary?: Dietary[];
   allergens: string[]; //TODO: consider using a more structured type for allergens, e.g. an enum or a union of string literals

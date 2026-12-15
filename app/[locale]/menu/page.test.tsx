@@ -138,3 +138,24 @@ describe("Menu page, dietary legend", () => {
     },
   );
 });
+
+describe("Menu page, a category without dishes", () => {
+  it.each<Locale>(["en", "el"])(
+    "shows the Wine intro and note with no list or prices (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const wine = screen
+        .getByRole("heading", { level: 2, name: dict.wine })
+        .closest("section")!;
+      const text = Array.from(wine.querySelectorAll("p")).map(
+        (p) => p.textContent,
+      );
+      expect(text).toEqual([dict.wineIntro, dict.wineNote]);
+      expect(wine.querySelector("ul")).toBeNull();
+      expect(wine.querySelectorAll('img[data-nimg="fill"]')).toHaveLength(1);
+    },
+  );
+});
