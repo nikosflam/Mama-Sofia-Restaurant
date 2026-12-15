@@ -79,13 +79,18 @@ export const familyStory: LocalizedParagraphs = {
   ],
 };
 
-// Placeholder until the owner sends the real long-form story.
 export const familyStoryMore = {
   en: [
-    "[Placeholder] More of the Mama Sofia story, from 1967 to today, will be added here.",
+    'On the island of Rhodes, known since ancient times as "the island of the sun" for its calm, warm climate, and in the heart of the Medieval Town, a UNESCO World Heritage Site, Mama Sofia has served traditional Greek and Mediterranean cuisine since 1967.',
+    "We are just a few meters from the impressive Clock Tower. For weddings, baptisms, birthdays and other special occasions, our small and beautiful private sala holds up to 30 people.",
+    "Our aim is the perfect dining experience, from food and wine to service and atmosphere. The recipe for our success is no secret: quality ingredients, fair prices, an unforgettable family atmosphere and service always with a smile.",
+    "Mrs Sofia and her husband Mr Sotiris, their two sons Stavros and Giannis, and their children Sotiris, Tomoko, Dimitris, Sofia and Louiza are the most important factor in making all this happen.",
   ],
   el: [
-    "[Προσωρινό κείμενο] Εδώ θα προστεθεί περισσότερη από την ιστορία της Μαμάς Σοφίας, από το 1967 μέχρι σήμερα.",
+    "Στο νησί της Ρόδου, γνωστό από την αρχαιότητα ως «το νησί του ήλιου» για το ήρεμο και ζεστό κλίμα του, και στην καρδιά της Μεσαιωνικής Πόλης, Μνημείου Παγκόσμιας Κληρονομιάς της UNESCO, η Μαμά Σοφία σερβίρει παραδοσιακή ελληνική και μεσογειακή κουζίνα από το 1967.",
+    "Βρισκόμαστε λίγα μόλις μέτρα από τον εντυπωσιακό Πύργο του Ρολογιού. Για γάμους, βαπτίσεις, γενέθλια και άλλες ξεχωριστές περιστάσεις, η μικρή και όμορφη ιδιωτική μας σάλα φιλοξενεί έως 30 άτομα.",
+    "Στόχος μας είναι η τέλεια εμπειρία δείπνου, από το φαγητό και το κρασί μέχρι την εξυπηρέτηση και την ατμόσφαιρα. Η συνταγή της επιτυχίας μας δεν είναι μυστικό: ποιοτικά υλικά, λογικές τιμές, αξέχαστη οικογενειακή ατμόσφαιρα και εξυπηρέτηση πάντα με ένα χαμόγελο.",
+    "Η κα Σοφία και ο σύζυγός της κος Σωτήρης, οι δύο γιοι τους Σταύρος και Γιάννης και τα παιδιά τους Σωτήρης, Tomoko, Δημήτρης, Σοφία και Λουΐζα είναι ο πιο σημαντικός παράγοντας που κάνει όλα αυτά πραγματικότητα.",
   ],
 } satisfies LocalizedParagraphs;
 
