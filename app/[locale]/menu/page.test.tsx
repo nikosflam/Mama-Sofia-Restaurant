@@ -33,7 +33,7 @@ describe("Menu page", () => {
   );
 
   it.each<Locale>(["en", "el"])(
-    "puts a lazy photo band above the Beers and Dishes headings only (%s)",
+    "puts a lazy photo band above the Beers, Drinks and Dishes headings only (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
 
@@ -47,6 +47,7 @@ describe("Menu page", () => {
 
       for (const [name, alt] of [
         [dict.beers, dict.photoAlt.beerBanner],
+        [dict.drinks, dict.photoAlt.drinksBanner],
         [dict.dishes, dict.photoAlt.foodBanner],
       ] as const) {
         expect(bandsIn(name)).toHaveLength(1);
@@ -62,7 +63,7 @@ describe("Menu page", () => {
             Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
       }
-      for (const name of [dict.drinks, dict.appetizers, dict.sweets]) {
+      for (const name of [dict.appetizers, dict.sweets]) {
         expect(bandsIn(name)).toHaveLength(0);
       }
       expect(sectionOf(dict.beers).id).toBe("beers");
