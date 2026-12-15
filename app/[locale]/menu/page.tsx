@@ -13,6 +13,7 @@ import foodPhoto from "@/src/assets/images/clay-pot-dish.jpg";
 import beerPhoto from "@/src/assets/images/craft-beer-lineup.jpg";
 import cocktailPhoto from "@/src/assets/images/cocktail-peach-pitcher.jpg";
 import tablePhoto from "@/src/assets/images/food-spread-pizza.jpg";
+import winePhoto from "@/src/assets/images/wine-bottles.jpg";
 import type { Dietary, Dish } from "@/types/menu";
 
 const dietaryIcons: Record<Dietary, StaticImageData> = {
@@ -28,6 +29,9 @@ type MenuSectionProps = {
   dietaryLabels: Record<Dietary, string>;
   id?: string;
   band?: { image: StaticImageData; alt: string };
+  // For a category with copy instead of dishes (wine).
+  intro?: string;
+  note?: string;
 };
 
 function MenuSection({
@@ -38,8 +42,10 @@ function MenuSection({
   dietaryLabels,
   id,
   band,
+  intro,
+  note,
 }: MenuSectionProps) {
-  if (items.length === 0) {
+  if (items.length === 0 && !intro) {
     return null;
   }
 
@@ -64,37 +70,41 @@ function MenuSection({
         aria-hidden="true"
         className="mx-auto mt-3 mb-8 block h-0.5 w-16 bg-terracotta"
       ></span>
-      <ul className="space-y-6">
-        {items.map((item) => (
-          <li key={item.id}>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-lg sm:text-xl md:text-2xl">
-                {item.name[locale]}
-                {item.dietary?.map((flag) => (
-                  <Fragment key={flag}>
-                    {/* A real space, so the name and label aren't read as one
+      {intro && <p className="text-sm sm:text-base md:text-lg">{intro}</p>}
+      {items.length > 0 && (
+        <ul className="space-y-6">
+          {items.map((item) => (
+            <li key={item.id}>
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-lg sm:text-xl md:text-2xl">
+                  {item.name[locale]}
+                  {item.dietary?.map((flag) => (
+                    <Fragment key={flag}>
+                      {/* A real space, so the name and label aren't read as one
                         word. */}{" "}
-                    <Image
-                      src={dietaryIcons[flag]}
-                      alt={dietaryLabels[flag]}
-                      width={20}
-                      height={20}
-                      // Tailwind makes images block; this keeps it on the line.
-                      className="ms-1 inline-block size-5"
-                    />
-                  </Fragment>
-                ))}
-              </h3>
-              <p className="shrink-0 text-sm sm:text-base md:text-lg">
-                {currencyFormatter.format(item.price)}
+                      <Image
+                        src={dietaryIcons[flag]}
+                        alt={dietaryLabels[flag]}
+                        width={20}
+                        height={20}
+                        // Tailwind makes images block; this keeps it on the line.
+                        className="ms-1 inline-block size-5"
+                      />
+                    </Fragment>
+                  ))}
+                </h3>
+                <p className="shrink-0 text-sm sm:text-base md:text-lg">
+                  {currencyFormatter.format(item.price)}
+                </p>
+              </div>
+              <p className="mt-1 text-sm sm:text-base md:text-lg">
+                {item.description[locale]}
               </p>
-            </div>
-            <p className="mt-1 text-sm sm:text-base md:text-lg">
-              {item.description[locale]}
-            </p>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      )}
+      {note && <p className="mt-4 text-sm sm:text-base md:text-lg">{note}</p>}
     </section>
   );
 }
@@ -128,7 +138,10 @@ export default async function Page({
   const dict = await getDictionary(locale);
   const menu = menuData as Dish[];
   // Array order is the order of the sections on the page.
-  const sections: (Pick<MenuSectionProps, "title" | "id" | "band"> & {
+  const sections: (Pick<
+    MenuSectionProps,
+    "title" | "id" | "band" | "intro" | "note"
+  > & {
     category: Dish["category"];
   })[] = [
     {
@@ -153,6 +166,13 @@ export default async function Page({
     { category: "salad", title: dict.salads },
     { category: "kids", title: dict.kidsMenu },
     { category: "sweet", title: dict.sweets },
+    {
+      category: "wine",
+      title: dict.wine,
+      intro: dict.wineIntro,
+      note: dict.wineNote,
+      band: { image: winePhoto, alt: dict.photoAlt.wineBanner },
+    },
   ];
   const currencyFormatter = createCurrencyFormatter(locale);
 
@@ -189,11 +209,13 @@ export default async function Page({
           </ul>
           <p className="mt-2">{dict.askAboutAllergens}</p>
         </div>
-        {sections.map(({ category, title, id, band }) => (
+        {sections.map(({ category, title, id, band, intro, note }) => (
           <MenuSection
             key={category}
             id={id}
             band={band}
+            intro={intro}
+            note={note}
             title={title}
             items={menu.filter((item) => item.category === category)}
             locale={locale}

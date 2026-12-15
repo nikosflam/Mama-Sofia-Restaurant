@@ -16,6 +16,7 @@
     "menuHeader": "A cheese pizza, a skewer of grilled meat with potatoes and herbs, and a plate of fries on a white table",
     "beerBanner": "A row of craft beer bottles and cans with colourful labels on a white table, decorated with pink blossoms",
     "drinksBanner": "A glass pitcher of peach cocktail topped with mint, between four stemmed glasses of ice, peach pieces and mint, on a white table in front of a black leather booth and a teal wall",
+    "wineBanner": "A row of Greek red, white and rosé wine bottles on a wooden counter, in front of a stone arch with a round sunburst mirror",
     "foodBanner": "A clay pot of meat and aubergine in a brown sauce, covered with a white cream sauce and dried herbs",
     "contactHeader": "Set tables with striped cushioned chairs on a taverna terrace, in front of a stone wall with arches, lanterns and potted plants",
     "brothersCheers": "The two brothers in teal T-shirts and aprons, drinking beer in front of a colourful mural, one from a glass and the other from a bottle",
@@ -124,6 +125,9 @@
   "salads": "Salads",
   "kidsMenu": "Kids menu",
   "sweets": "Sweet tooth",
+  "wine": "Wine",
+  "wineIntro": "We are wine lovers, so we built a collection of over 100 labels from all over Greece, to go with your food or with the dessert you choose. In our small cava you'll find grape varieties such as Agiorgitiko, Athiri, Assyrtiko, Krasato, Lagorthi, Malagousia, Moschato, Moschofilero, Stavroto, Savvatiano, Roditis and more.",
+  "wineNote": "Ask us for the full wine list.",
   "askAboutAllergens": "Ask our staff about allergens.",
   "dietary": {
     "vegetarian": "Vegetarian",

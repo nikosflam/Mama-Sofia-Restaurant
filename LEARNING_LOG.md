@@ -253,3 +253,5 @@
 2026-12-13 — Fake `requestAnimationFrame` timers: step one frame, or check none are left — `components/beer-cursor.test.tsx`
 2026-12-15 — `aria-hidden` on a purely decorative element (the short rule under each h2) — `app/[locale]/menu/page.tsx`
 2026-12-15 — Static image import + `placeholder="blur"` reused through the existing `band` prop (data in, no new component) — `app/[locale]/menu/page.tsx`
+2026-12-15 — Optional props (`intro?`, `note?`) let one component serve two shapes; a guard clause decides when it renders nothing — `app/[locale]/menu/page.tsx`
+2026-12-15 — Conditional rendering with `items.length > 0 &&` so an empty list never reaches the DOM (an empty `<ul>` is read by screen readers) — `app/[locale]/menu/page.tsx`
