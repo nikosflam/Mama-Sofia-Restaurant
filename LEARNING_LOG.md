@@ -251,3 +251,5 @@
 2026-12-13 — `position: fixed` is relative to the viewport, unless an ancestor has a `transform`/`translate` — `app/[locale]/layout.tsx`
 2026-12-13 — `pointer-events-none` + `aria-hidden` make a decoration invisible to clicks and screen readers — `components/beer-cursor.tsx`
 2026-12-13 — Fake `requestAnimationFrame` timers: step one frame, or check none are left — `components/beer-cursor.test.tsx`
+2026-12-15 — `aria-hidden` on a purely decorative element (the short rule under each h2) — `app/[locale]/menu/page.tsx`
+2026-12-15 — Static image import + `placeholder="blur"` reused through the existing `band` prop (data in, no new component) — `app/[locale]/menu/page.tsx`

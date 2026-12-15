@@ -11,6 +11,7 @@ import veganIcon from "@/src/assets/icons/vegan.svg";
 import vegetarianIcon from "@/src/assets/icons/vegetarian.svg";
 import foodPhoto from "@/src/assets/images/clay-pot-dish.jpg";
 import beerPhoto from "@/src/assets/images/craft-beer-lineup.jpg";
+import cocktailPhoto from "@/src/assets/images/cocktail-peach-pitcher.jpg";
 import tablePhoto from "@/src/assets/images/food-spread-pizza.jpg";
 import type { Dietary, Dish } from "@/types/menu";
 
@@ -43,9 +44,9 @@ function MenuSection({
   }
 
   return (
-    <section id={id} className="mb-10">
+    <section id={id} className="mb-14">
       {band && (
-        <div className="relative mb-6 aspect-[3/1] overflow-hidden rounded-sm">
+        <div className="relative mb-8 aspect-[3/1] overflow-hidden rounded-sm">
           <Image
             src={band.image}
             alt={band.alt}
@@ -56,9 +57,13 @@ function MenuSection({
           />
         </div>
       )}
-      <h2 className="mb-8 border-b border-wood/30 pb-2 text-center text-2xl sm:text-3xl md:text-4xl">
-        {title}
-      </h2>
+      {/* EB Garamond comes from the global h2 rule in globals.css. */}
+      <h2 className="text-center text-2xl sm:text-3xl md:text-4xl">{title}</h2>
+      {/* A short decorative rule; aria-hidden keeps it out of screen readers. */}
+      <span
+        aria-hidden="true"
+        className="mx-auto mt-3 mb-8 block h-0.5 w-16 bg-terracotta"
+      ></span>
       <ul className="space-y-6">
         {items.map((item) => (
           <li key={item.id}>
@@ -132,7 +137,11 @@ export default async function Page({
       id: "beers",
       band: { image: beerPhoto, alt: dict.photoAlt.beerBanner },
     },
-    { category: "drink", title: dict.drinks },
+    {
+      category: "drink",
+      title: dict.drinks,
+      band: { image: cocktailPhoto, alt: dict.photoAlt.drinksBanner },
+    },
     { category: "appetizer", title: dict.appetizers },
     {
       category: "dish",
