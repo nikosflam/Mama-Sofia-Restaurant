@@ -161,7 +161,9 @@ export default function Header({
     >
       <nav
         aria-label={mainNavigationLabel}
-        className="mx-auto max-w-6xl px-4 py-4 sm:px-6 md:flex md:items-center md:justify-between"
+        className={`mx-auto max-w-6xl px-4 py-4 sm:px-6 md:flex md:items-center md:justify-between ${
+          isHome ? "md:pb-16 md:pt-4" : ""
+        }`}
       >
         <div className="flex items-center justify-between">
           <Link
@@ -171,7 +173,9 @@ export default function Header({
             inert={open}
             className={getNavLinkClassName(
               isHome,
-              "font-heading text-xl font-bold tracking-tight",
+              `font-heading text-xl font-bold tracking-tight ${
+                isHome ? "md:-ml-6 md:text-3xl md:uppercase xl:-ml-16" : ""
+              }`,
               "focus-visible:ring-terracotta focus-visible:ring-offset-2",
             )}
           >
@@ -224,7 +228,9 @@ export default function Header({
           id="mobile-menu"
           className={`fixed inset-y-0 right-0 z-30 flex w-72 max-w-[85vw] flex-col gap-3 overflow-y-auto bg-white px-6 pb-4 pt-20 text-sm text-charcoal shadow-xl transition-[transform,translate,visibility] duration-300 motion-reduce:transition-none ${
             open ? "visible translate-x-0" : "invisible translate-x-full"
-          } md:static md:mt-0 md:w-auto md:max-w-none md:flex-row md:items-center md:gap-x-5 md:gap-y-2 md:overflow-visible md:bg-transparent md:px-0 md:py-0 md:pt-0 md:text-inherit md:shadow-none md:transition-none md:visible md:translate-x-0`}
+          } ${
+            isHome ? "md:gap-x-8 md:text-lg" : "md:gap-x-5"
+          } md:static md:mt-0 md:w-auto md:max-w-none md:flex-row md:items-center md:gap-y-2 md:overflow-visible md:bg-transparent md:px-0 md:py-0 md:pt-0 md:text-inherit md:shadow-none md:transition-none md:visible md:translate-x-0`}
         >
           {pageLinks.map(({ href, label }) => {
             const isCurrent = pathname === href;
@@ -239,7 +245,7 @@ export default function Header({
                   isHome,
                   `font-medium hover:underline ${mobileNavSeparatorClasses} ${
                     isCurrent ? "underline decoration-2 underline-offset-8" : ""
-                  }`,
+                  } ${isHome ? "md:uppercase" : ""}`,
                   "focus-visible:ring-olive focus-visible:ring-offset-2",
                   homePanelLinkInteractionClasses,
                 )}
