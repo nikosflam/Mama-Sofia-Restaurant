@@ -257,3 +257,4 @@
 2026-12-15 — Conditional rendering with `items.length > 0 &&` so an empty list never reaches the DOM (an empty `<ul>` is read by screen readers) — `app/[locale]/menu/page.tsx`
 2026-12-15 — JSON-LD (schema.org structured data in a `<script type="application/ld+json">`) so search engines read the restaurant details — `lib/restaurant-jsonld.ts`
 2026-12-15 — `dangerouslySetInnerHTML` is safe here only because `<` is escaped to `<` (a value could otherwise close the script tag) — `app/[locale]/layout.tsx`
+2026-12-17 — `aria-label` on a `<section>` gives it a named `region` landmark when there is no visible heading; tests find it with `getByRole("region", { name })` — `app/[locale]/about/page.tsx`
