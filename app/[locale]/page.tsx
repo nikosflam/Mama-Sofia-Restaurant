@@ -109,7 +109,10 @@ export default async function Page({
       </section>
       <div className="mx-auto flex max-w-6xl justify-end px-4 py-4 sm:px-6">
         <Reveal stagger>
-          <SocialLinks opensInNewTabLabel={dict.opensInNewTab} />
+          <SocialLinks
+            opensInNewTabLabel={dict.opensInNewTab}
+            className="[&_a]:bg-accent"
+          />
         </Reveal>
       </div>
       <Reveal>
