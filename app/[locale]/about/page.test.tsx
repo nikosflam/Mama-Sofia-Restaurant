@@ -18,6 +18,21 @@ describe("About page", () => {
       );
     },
   );
+
+  it.each(["en", "el"] satisfies Locale[])(
+    "puts the h1 in the hero, over the restaurant photo (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const photo = screen.getByRole("img", {
+        name: dict.photoAlt.aboutHeader,
+      });
+      const heading = screen.getByRole("heading", { level: 1 });
+      expect(heading.parentElement?.parentElement?.contains(photo)).toBe(true);
+    },
+  );
 });
 
 describe("About page, Our story", () => {

@@ -7,7 +7,7 @@ import Page from "./page";
 
 describe("Menu page", () => {
   it.each<Locale>(["en", "el"])(
-    "puts the h1 on the header photo, loaded first with a blur placeholder (%s)",
+    "puts the only h1 in the hero, over the header photo (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
 
@@ -16,18 +16,11 @@ describe("Menu page", () => {
       const photo = screen.getByRole("img", {
         name: dict.photoAlt.menuHeader,
       });
-      const heading = screen.getByRole("heading", {
-        level: 1,
-        name: dict.menu,
-      });
-      // h1 -> overlay -> header box, which also holds the photo.
-      expect(heading.parentElement?.parentElement?.contains(photo)).toBe(true);
-      expect(photo.getAttribute("fetchpriority")).toBe("high");
-      expect(photo.getAttribute("loading")).toBe("eager");
-      expect(photo.style.backgroundImage).toContain("data:image");
-      // Full width from lg, so the browser must ask for a wider file there.
-      expect(photo.getAttribute("sizes")).toBe(
-        "(min-width: 1152px) 1104px, (min-width: 1024px) calc(100vw - 3rem), (min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)",
+      const headings = screen.getAllByRole("heading", { level: 1 });
+      expect(headings.map((h) => h.textContent)).toEqual([dict.menu]);
+      // h1 -> text box -> hero box, which also holds the photo.
+      expect(headings[0]?.parentElement?.parentElement?.contains(photo)).toBe(
+        true,
       );
     },
   );

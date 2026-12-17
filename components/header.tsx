@@ -31,13 +31,13 @@ const mobileNavSeparatorClasses =
   "border-b border-charcoal/15 pb-3 md:border-b-0 md:pb-0";
 
 function getNavLinkClassName(
-  isHome: boolean,
+  overPhoto: boolean,
   classes: string,
   defaultFocusClasses: string,
   homeFocusClasses = homeLinkInteractionClasses,
 ) {
   return `${classes} rounded-sm focus-visible:outline-none focus-visible:ring-2 ${
-    isHome ? homeFocusClasses : defaultFocusClasses
+    overPhoto ? homeFocusClasses : defaultFocusClasses
   }`;
 }
 
@@ -54,6 +54,11 @@ export default function Header({
 }: HeaderProps) {
   const pathname = usePathname() ?? `/${locale}`;
   const isHome = pathname === `/${locale}`;
+  // Pages that start with a PageHero: the header floats over the photo.
+  const hasHero = ["about", "menu", "contact"].some(
+    (page) => pathname === `/${locale}/${page}`,
+  );
+  const overPhoto = isHome || hasHero;
   const pageLinks = [
     { href: `/${locale}`, label: homeLabel },
     { href: `/${locale}/about`, label: aboutLabel },
@@ -154,7 +159,7 @@ export default function Header({
   return (
     <header
       className={
-        isHome
+        overPhoto
           ? "absolute inset-x-0 top-0 z-20 text-sand"
           : "w-full border-b border-black/10 bg-white text-charcoal"
       }
@@ -162,7 +167,7 @@ export default function Header({
       <nav
         aria-label={mainNavigationLabel}
         className={`mx-auto max-w-6xl px-4 py-4 sm:px-6 md:flex md:items-center md:justify-between ${
-          isHome ? "md:pb-16 md:pt-4" : ""
+          overPhoto ? "md:pb-16 md:pt-4" : ""
         }`}
       >
         <div className="flex items-center justify-between">
@@ -172,9 +177,9 @@ export default function Header({
             // The logo sits under the overlay while the menu is open.
             inert={open}
             className={getNavLinkClassName(
-              isHome,
+              overPhoto,
               `font-heading text-xl font-bold tracking-tight ${
-                isHome ? "md:-ml-6 md:text-3xl md:uppercase xl:-ml-16" : ""
+                overPhoto ? "md:-ml-6 md:text-3xl md:uppercase xl:-ml-16" : ""
               }`,
               "focus-visible:ring-terracotta focus-visible:ring-offset-2",
             )}
@@ -191,7 +196,7 @@ export default function Header({
               open
                 ? "fixed right-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 sm:right-6 md:hidden"
                 : getNavLinkClassName(
-                    isHome,
+                    overPhoto,
                     "inline-flex h-10 w-10 items-center justify-center md:hidden",
                     "focus-visible:ring-olive focus-visible:ring-offset-2",
                   )
@@ -229,7 +234,7 @@ export default function Header({
           className={`fixed inset-y-0 right-0 z-30 flex w-72 max-w-[85vw] flex-col gap-3 overflow-y-auto bg-white px-6 pb-4 pt-20 text-sm text-charcoal shadow-xl transition-[transform,translate,visibility] duration-300 motion-reduce:transition-none ${
             open ? "visible translate-x-0" : "invisible translate-x-full"
           } ${
-            isHome ? "md:gap-x-8 md:text-lg" : "md:gap-x-5"
+            overPhoto ? "md:gap-x-8 md:text-lg" : "md:gap-x-5"
           } md:static md:mt-0 md:w-auto md:max-w-none md:flex-row md:items-center md:gap-y-2 md:overflow-visible md:bg-transparent md:px-0 md:py-0 md:pt-0 md:text-inherit md:shadow-none md:transition-none md:visible md:translate-x-0`}
         >
           {pageLinks.map(({ href, label }) => {
@@ -242,10 +247,10 @@ export default function Header({
                 onClick={closeMenu}
                 aria-current={isCurrent ? "page" : undefined}
                 className={getNavLinkClassName(
-                  isHome,
+                  overPhoto,
                   `font-medium hover:underline ${mobileNavSeparatorClasses} ${
                     isCurrent ? "underline decoration-2 underline-offset-8" : ""
-                  } ${isHome ? "md:uppercase" : ""}`,
+                  } ${overPhoto ? "md:uppercase" : ""}`,
                   "focus-visible:ring-olive focus-visible:ring-offset-2",
                   homePanelLinkInteractionClasses,
                 )}
@@ -268,7 +273,7 @@ export default function Header({
                 hrefLang={targetLocale}
                 aria-current={locale === targetLocale ? "page" : undefined}
                 className={getNavLinkClassName(
-                  isHome,
+                  overPhoto,
                   "font-semibold hover:underline",
                   "focus-visible:ring-terracotta focus-visible:ring-offset-2",
                   homePanelLinkInteractionClasses,

@@ -258,3 +258,8 @@
 2026-12-15 — JSON-LD (schema.org structured data in a `<script type="application/ld+json">`) so search engines read the restaurant details — `lib/restaurant-jsonld.ts`
 2026-12-15 — `dangerouslySetInnerHTML` is safe here only because `<` is escaped to `<` (a value could otherwise close the script tag) — `app/[locale]/layout.tsx`
 2026-12-17 — `aria-label` on a `<section>` gives it a named `region` landmark when there is no visible heading; tests find it with `getByRole("region", { name })` — `app/[locale]/about/page.tsx`
+2026-12-17 — Shared presentational Server Component (`PageHero`) with optional prop (`subtitle?`) used by three pages — `components/page-hero.tsx`
+2026-12-17 — Stacked overlay layers composite like one layer: alpha = 1 − (1 − a₁)(1 − a₂); used to prove 4.5:1 contrast over a worst-case white photo — `components/page-hero.test.tsx`
+2026-12-17 — `fill` image + `sizes="100vw"` for a full-bleed banner; `loading="eager"` + `fetchPriority="high"` for the LCP image — `components/page-hero.tsx`
+2026-12-17 — CSS-only entrance animation behind `motion-safe:` (respects prefers-reduced-motion) vs `Reveal` (JS, IntersectionObserver) — `components/page-hero.tsx`
+2026-12-17 — One derived boolean (`overPhoto = isHome || hasHero`) separates "where the header floats" from "Home-only sizing" — `components/header.tsx`

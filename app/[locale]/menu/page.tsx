@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
-import PhotoHeader from "@/components/photo-header";
+import PageHero from "@/components/page-hero";
 import menuData from "@/data/menu.json";
 import { createCurrencyFormatter } from "@/lib/currency";
 import { getDictionary, hasLocale, type Locale } from "@/lib/dictionaries";
@@ -177,21 +177,13 @@ export default async function Page({
   const currencyFormatter = createCurrencyFormatter(locale);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:max-w-6xl">
-      <div className="mb-8">
-        <PhotoHeader
-          image={tablePhoto}
-          alt={dict.photoAlt.menuHeader}
-          aspectClassName="aspect-video lg:aspect-[3/1]"
-          eager
-          // From lg the column is max-w-6xl (1152px) minus its padding.
-          sizes="(min-width: 1152px) 1104px, (min-width: 1024px) calc(100vw - 3rem), (min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
-        >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl">{dict.menu}</h1>
-        </PhotoHeader>
-      </div>
-      {/* Only the header photo is wide; the text keeps a readable column. */}
-      <div className="mx-auto max-w-3xl">
+    <main>
+      <PageHero
+        image={tablePhoto}
+        alt={dict.photoAlt.menuHeader}
+        title={dict.menu}
+      />
+      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
         <div className="mb-8 text-sm">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {Object.entries(dietaryIcons).map(([flag, icon]) => (

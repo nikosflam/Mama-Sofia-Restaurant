@@ -93,4 +93,30 @@ describe("Header", () => {
       expect(link.getAttribute("aria-current")).toBeNull();
     }
   });
+
+  it.each(["about", "menu", "contact"])(
+    "floats over the photo on /en/%s with the large uppercase logo, as on Home",
+    async (page) => {
+      mockPathname = `/en/${page}`;
+      const dict = await renderHeader();
+
+      const header = screen.getByRole("banner");
+      expect(header.className).toContain("absolute");
+      expect(header.className).toContain("text-sand");
+      const logo = within(
+        screen.getByRole("navigation", { name: dict.mainNavigation }),
+      ).getAllByRole("link")[0]!;
+      expect(logo.className).toContain("md:uppercase");
+      expect(logo.className).toContain("md:-ml-6");
+    },
+  );
+
+  it("stays a solid white bar on a page without a hero", async () => {
+    mockPathname = "/en/privacy";
+    await renderHeader();
+
+    const header = screen.getByRole("banner");
+    expect(header.className).toContain("bg-white");
+    expect(header.className).not.toContain("absolute");
+  });
 });
