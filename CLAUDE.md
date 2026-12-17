@@ -92,6 +92,24 @@ Touch only what you must. Clean up only your own mess.
 - Mention unrelated dead code; don't delete it.
 - Remove exports and files that YOUR change made unused.
 Test: every changed line traces directly to the request.
+## 3b. No slop, and tests only where they earn their place
+Write a test only for (a) real logic with branches or edge cases (open-hours
+status, schema validation, rate limiting, data transforms, locale helpers) or
+(b) user-visible behaviour that could break silently (form submit, tab/carousel
+controls, language switch). Nothing else.
+- Do NOT test: static copy or markup, "renders without crashing", CSS classes,
+  props passed through, framework behaviour (Next, React, next/image),
+  dictionary strings, or one component per test file by habit.
+- Query by role, label or visible text, never by DOM structure or classes.
+- Prefer one test of a behaviour over several shallow ones. If in doubt, don't
+  write the test and say so in one line.
+- Don't create files I didn't ask for (docs, READMEs, helpers, extra
+  components, wrappers, barrel files). Edit existing files first.
+- No comments that restate the code, no header comments, no JSDoc on obvious
+  functions, no console.log left behind, no unused exports.
+- No speculative props, options or abstractions for a single use.
+- Before finishing, list every file you created and every test you added, with
+  one line on why each is needed. Remove anything that doesn't justify itself.
 
 ## 4. Goal-driven execution
 Define success criteria and verify them.
@@ -103,17 +121,11 @@ Define success criteria and verify them.
 - Fix a bug by reproducing it first, then making it pass.
 
 ## 5. Teach as you build (senior developer → learning junior)
-After each change, give a short explanation:
-- **What** changed, and in which files.
-- **Why** this approach, and what alternative you rejected and why.
-- **How** it works, in plain language, naming the concept (e.g. "Server Component",
-  "hydration", "discriminated union") with a one-line definition for it.
-- **Watch out**: a common pitfall or what would break if the line were removed.
-Keep changes small (one concern each) so he can review them. Don't dump big rewrites.
-Explain like a mentor at a desk, not like documentation. Be concise; no filler.
-If he asks "why" about a line, explain it before moving on.
-When you spot a bug, security, accessibility, or performance issue in his code,
-explain the problem and its impact, then propose the fix.
+Keep the end-of-task summary to 3-5 lines: what changed (files), why this
+approach, one pitfall if there is a real one. Name a concept only when it is
+new in this change. If I ask "why" about a line, explain it fully before
+moving on. When you spot a bug, security, accessibility or performance issue,
+explain the impact and propose the fix.
 
 ## Learning log and daily quiz
 - After each task that changes code, append one line per concept to `LEARNING_LOG.md`
