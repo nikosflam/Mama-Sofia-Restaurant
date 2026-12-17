@@ -18,6 +18,21 @@ describe("About page", () => {
       );
     },
   );
+
+  it.each(["en", "el"] satisfies Locale[])(
+    "puts the h1 in the hero, over the restaurant photo (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      const photo = screen.getByRole("img", {
+        name: dict.photoAlt.aboutHeader,
+      });
+      const heading = screen.getByRole("heading", { level: 1 });
+      expect(heading.parentElement?.parentElement?.contains(photo)).toBe(true);
+    },
+  );
 });
 
 describe("About page, Our story", () => {
@@ -28,9 +43,8 @@ describe("About page, Our story", () => {
 
       render(await Page({ params: Promise.resolve({ locale }) }));
 
-      expect(
-        screen.getByRole("heading", { level: 2, name: dict.ourStory }),
-      ).toBeDefined();
+      expect(screen.getByRole("region", { name: dict.ourStory })).toBeDefined();
+      expect(screen.queryByRole("heading", { name: dict.ourStory })).toBeNull();
       for (const paragraph of familyStory[locale]) {
         expect(screen.getByText(paragraph)).toBeDefined();
       }
@@ -46,9 +60,7 @@ describe("About page, longer story placeholder", () => {
 
       render(await Page({ params: Promise.resolve({ locale }) }));
 
-      const section = screen
-        .getByRole("heading", { level: 2, name: dict.ourStory })
-        .closest("section")!;
+      const section = screen.getByRole("region", { name: dict.ourStory });
       const paragraphs = Array.from(
         section.querySelectorAll("p"),
         (p) => p.textContent,
@@ -69,9 +81,7 @@ describe("About page, brothers photo", () => {
 
       render(await Page({ params: Promise.resolve({ locale }) }));
 
-      const section = screen
-        .getByRole("heading", { level: 2, name: dict.ourStory })
-        .closest("section")!;
+      const section = screen.getByRole("region", { name: dict.ourStory });
       const photo = within(section).getByRole("img", {
         name: dict.photoAlt.brothersCheers,
       });
@@ -119,6 +129,20 @@ describe("About page, no dish cards", () => {
   );
 });
 
+describe("About page, moved text", () => {
+  it.each(["en", "el"] satisfies Locale[])(
+    "no longer mentions private events or the Clock Tower (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      render(await Page({ params: Promise.resolve({ locale }) }));
+
+      expect(screen.queryByText(dict.privateEventsText)).toBeNull();
+      expect(document.body.textContent).not.toMatch(/Clock Tower|Πύργο/);
+    },
+  );
+});
+
 describe("About page metadata", () => {
   it.each(["en", "el"] satisfies Locale[])(
     "sets the title, description and alternates in %s",
@@ -155,7 +179,7 @@ describe("About page, the brothers", () => {
         screen
           .getAllByRole("heading", { level: 2 })
           .map((heading) => heading.textContent),
-      ).toEqual([dict.ourStory, dict.meetTheFamily, dict.greekDishes]);
+      ).toEqual([dict.meetTheFamily, dict.greekDishes]);
 
       const heading = screen.getByRole("heading", {
         level: 2,
