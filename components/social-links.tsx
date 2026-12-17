@@ -49,7 +49,7 @@ type SocialLinksProps = {
 export default function SocialLinks({
   opensInNewTabLabel,
   className,
-  linkFocusClassName = "focus-visible:ring-olive focus-visible:ring-offset-white",
+  linkFocusClassName = "focus-visible:ring-brand focus-visible:ring-offset-surface-alt",
 }: SocialLinksProps) {
   return (
     <ul className={`flex gap-3${className ? ` ${className}` : ""}`}>
@@ -67,7 +67,7 @@ export default function SocialLinks({
             rel="noopener noreferrer"
             // aria-label replaces the link's content, so the new-tab hint goes inside it.
             aria-label={`${socialLinkLabels[id]} (${opensInNewTabLabel})`}
-            className={`flex h-11 w-11 items-center justify-center rounded-full bg-olive text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${linkFocusClassName}`}
+            className={`flex h-11 w-11 items-center justify-center rounded-full bg-brand text-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${linkFocusClassName}`}
           >
             {socialIcons[id]}
           </a>

@@ -15,7 +15,7 @@ type BeerBandProps = {
 
 export default function BeerBand({ locale, dictionary }: BeerBandProps) {
   return (
-    <section className="bg-charcoal py-12 text-sand">
+    <section className="bg-dark py-12 text-on-dark">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto grid max-w-4xl gap-8 sm:grid-cols-[2fr_3fr] sm:items-center">
           <Image
@@ -33,7 +33,7 @@ export default function BeerBand({ locale, dictionary }: BeerBandProps) {
             <p className="mb-8">{dictionary.beerBandText}</p>
             <Link
               href={`/${locale}/menu#beers`}
-              className="inline-flex rounded-sm bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+              className="inline-flex rounded-sm bg-accent px-5 py-3 font-semibold text-surface-alt hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
             >
               {dictionary.beerBandCta}
             </Link>

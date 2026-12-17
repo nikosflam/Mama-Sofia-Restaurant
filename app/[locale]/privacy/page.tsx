@@ -5,7 +5,7 @@ import { getLocalizedAlternates } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 const phoneLinkClasses =
-  "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+  "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt";
 
 export async function generateMetadata({
   params,
@@ -38,14 +38,14 @@ export default async function Page({
 
   return (
     <main>
-      <section className="bg-sand py-16 md:py-24">
+      <section className="bg-surface py-16 md:py-24">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <h1 className="mb-4 text-center text-3xl sm:text-4xl md:text-5xl">
             {dict.privacyTitle}
           </h1>
         </div>
       </section>
-      <div className="bg-white py-16 md:py-24">
+      <div className="bg-surface-alt py-16 md:py-24">
         <div className="mx-auto w-full max-w-3xl space-y-10 px-4 sm:px-6">
           {dict.privacySections.map(({ heading, body }) => (
             <section key={heading}>

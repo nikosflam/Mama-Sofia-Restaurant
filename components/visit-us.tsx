@@ -6,7 +6,7 @@ import { site, type Weekday } from "@/lib/site";
 import clockTower from "@/src/assets/images/taverna-clock-tower.jpg";
 
 const visitLinkClasses =
-  "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand";
+  "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
 type VisitUsProps = {
   locale: Locale;
@@ -32,7 +32,7 @@ export default function VisitUs({ locale, dictionary }: VisitUsProps) {
     <section
       id="visit-us"
       aria-labelledby="visit-us-heading"
-      className="bg-sand py-12 text-charcoal md:py-16"
+      className="bg-surface py-12 text-ink md:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2

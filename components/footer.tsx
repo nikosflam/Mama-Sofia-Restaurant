@@ -31,7 +31,7 @@ type FooterProps = {
 };
 
 const footerLinkClasses =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal";
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-dark focus-visible:ring-offset-2 focus-visible:ring-offset-dark";
 
 export default function Footer({ locale, dictionary }: FooterProps) {
   const year = new Date().getFullYear();
@@ -50,7 +50,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
   ];
 
   return (
-    <footer className="mt-auto bg-charcoal text-sand">
+    <footer className="mt-auto bg-dark text-on-dark">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <section aria-labelledby="footer-contact-heading">
@@ -120,7 +120,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
             </h2>
             <SocialLinks
               opensInNewTabLabel={dictionary.opensInNewTab}
-              linkFocusClassName="focus-visible:ring-sand focus-visible:ring-offset-charcoal"
+              linkFocusClassName="focus-visible:ring-on-dark focus-visible:ring-offset-dark"
             />
           </section>
 
@@ -142,7 +142,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
         </div>
       </div>
 
-      <div className="border-t border-sand/20">
+      <div className="border-t border-on-dark/20">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             © <time dateTime={`${year}`}>{year}</time> {site.name}.{" "}

@@ -68,7 +68,7 @@ function MenuSection({
       {/* A short decorative rule; aria-hidden keeps it out of screen readers. */}
       <span
         aria-hidden="true"
-        className="mx-auto mt-3 mb-8 block h-0.5 w-16 bg-terracotta"
+        className="mx-auto mt-3 mb-8 block h-0.5 w-16 bg-accent"
       ></span>
       {intro && <p className="text-sm sm:text-base md:text-lg">{intro}</p>}
       {items.length > 0 && (

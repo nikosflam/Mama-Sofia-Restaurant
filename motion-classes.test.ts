@@ -61,7 +61,7 @@ describe("unsafeMotionClasses", () => {
   it("accepts motion-safe movement and movement that is not on hover/active", () => {
     expect(
       unsafeMotionClasses(
-        "motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 hover:motion-safe:scale-105 translate-y-4 data-[reveal=hidden]:translate-y-4 hover:bg-olive/90",
+        "motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 hover:motion-safe:scale-105 translate-y-4 data-[reveal=hidden]:translate-y-4 hover:bg-brand/90",
       ),
     ).toEqual([]);
   });

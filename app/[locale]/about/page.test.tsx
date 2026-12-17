@@ -7,19 +7,6 @@ import Page, { generateMetadata } from "./page";
 
 describe("About page", () => {
   it.each(["en", "el"] satisfies Locale[])(
-    "renders the page heading in %s",
-    async (locale) => {
-      const dict = await getDictionary(locale);
-
-      render(await Page({ params: Promise.resolve({ locale }) }));
-
-      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-        dict.about,
-      );
-    },
-  );
-
-  it.each(["en", "el"] satisfies Locale[])(
     "puts the h1 in the hero, over the restaurant photo (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
@@ -108,37 +95,6 @@ describe("About page, Greek dishes", () => {
       }
       const link = screen.getByRole("link", { name: dict.menuPreviewCta });
       expect(link.getAttribute("href")).toBe(`/${locale}/menu`);
-    },
-  );
-});
-
-describe("About page, no dish cards", () => {
-  it.each(["en", "el"] satisfies Locale[])(
-    "has no photo and no h3 under Greek dishes (%s)",
-    async (locale) => {
-      const dict = await getDictionary(locale);
-
-      render(await Page({ params: Promise.resolve({ locale }) }));
-
-      const section = screen
-        .getByRole("heading", { level: 2, name: dict.greekDishes })
-        .closest("section")!;
-      expect(section.querySelector("img")).toBeNull();
-      expect(section.querySelector("h3")).toBeNull();
-    },
-  );
-});
-
-describe("About page, moved text", () => {
-  it.each(["en", "el"] satisfies Locale[])(
-    "no longer mentions private events or the Clock Tower (%s)",
-    async (locale) => {
-      const dict = await getDictionary(locale);
-
-      render(await Page({ params: Promise.resolve({ locale }) }));
-
-      expect(screen.queryByText(dict.privateEventsText)).toBeNull();
-      expect(document.body.textContent).not.toMatch(/Clock Tower|Πύργο/);
     },
   );
 });

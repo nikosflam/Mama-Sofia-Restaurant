@@ -68,10 +68,10 @@ export default function BrotherTabs({ locale, label }: BrotherTabsProps) {
             aria-controls={`panel-${brother.id}`}
             onClick={() => setSelectedId(brother.id)}
             onKeyDown={handleTabKeyDown}
-            className={`rounded-sm border px-5 py-3 font-semibold transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand ${
+            className={`rounded-sm border px-5 py-3 font-semibold transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
               selectedId === brother.id
-                ? "border-olive bg-olive text-sand"
-                : "border-wood/20 bg-white text-charcoal hover:border-olive"
+                ? "border-brand bg-brand text-on-dark"
+                : "border-ink-muted/20 bg-surface-alt text-ink hover:border-brand"
             }`}
           >
             {brother.name}
@@ -88,7 +88,7 @@ export default function BrotherTabs({ locale, label }: BrotherTabsProps) {
             aria-labelledby={`tab-${brother.id}`}
             tabIndex={selectedId === brother.id ? 0 : undefined}
             inert={selectedId !== brother.id}
-            className={`col-start-1 row-start-1 grid overflow-hidden rounded-sm border border-wood/20 bg-white transition-opacity duration-300 motion-reduce:transition-none md:min-h-[36rem] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${
+            className={`col-start-1 row-start-1 grid overflow-hidden rounded-sm border border-ink-muted/20 bg-surface-alt transition-opacity duration-300 motion-reduce:transition-none md:min-h-[36rem] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${
               selectedId === brother.id ? "" : "opacity-0"
             }`}
           >

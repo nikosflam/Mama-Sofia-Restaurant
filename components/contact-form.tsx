@@ -5,8 +5,8 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 
 const contactFieldClasses =
-  "w-full rounded-sm border border-charcoal/30 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-white";
-const fieldErrorClasses = "mt-1 text-sm font-medium text-terracotta";
+  "w-full rounded-sm border border-ink/30 bg-surface-alt px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt";
+const fieldErrorClasses = "mt-1 text-sm font-medium text-accent";
 
 type ContactFormProps = {
   dictionary: {
@@ -211,7 +211,7 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-sm bg-terracotta px-5 py-3 font-semibold text-white hover:bg-terracotta/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+          className="rounded-sm bg-accent px-5 py-3 font-semibold text-surface-alt hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
         >
           {dictionary.contactFormSubmit}
         </button>
@@ -221,10 +221,10 @@ export default function ContactForm({
           ref={resultRef}
           role="status"
           tabIndex={-1}
-          className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+          className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
         >
           {status === "success" && (
-            <p className="mt-4 font-medium text-olive">
+            <p className="mt-4 font-medium text-brand">
               {dictionary.contactFormSuccess}
             </p>
           )}
@@ -238,7 +238,7 @@ export default function ContactForm({
           {dictionary.contactPrivacyNotice}{" "}
           <Link
             href={privacyHref}
-            className="rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+            className="rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
           >
             {dictionary.contactPrivacyLink}
           </Link>

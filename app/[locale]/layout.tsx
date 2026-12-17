@@ -73,7 +73,7 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       className={`${ebGaramond.variable} ${inter.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-sand text-charcoal font-body">
+      <body className="min-h-full flex flex-col bg-surface text-ink font-body">
         <script
           type="application/ld+json"
           // "<" is escaped so no value can close the script tag early.

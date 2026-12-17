@@ -10,8 +10,13 @@ import { groupOpeningHours } from "@/lib/hours";
 import { site } from "@/lib/site";
 import wineGlassesPhoto from "@/src/assets/images/wine-glasses.jpg";
 
+const contactCardClasses =
+  "rounded-md border border-ink/10 bg-surface-alt p-8 shadow-xl";
+
+const contactCardTitleClasses = "font-heading text-2xl";
+
 const contactDetailLinkClasses =
-  "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand";
+  "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt";
 
 export async function generateMetadata({
   params,
@@ -65,34 +70,47 @@ export default async function Page({
         image={wineGlassesPhoto}
         alt={dict.photoAlt.contactHeader}
         title={dict.contactTitle}
-        subtitle={dict.contactIntro}
       />
       <section
         aria-labelledby="contact-form-heading"
-        className="bg-white py-16 md:py-24"
+        className="bg-surface-muted py-16 md:py-24"
       >
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-          <h2
-            id="contact-form-heading"
-            className="mb-6 text-center font-heading text-2xl sm:text-3xl"
-          >
-            {dict.contactFormTitle}
-          </h2>
-          <ContactForm
-            dictionary={formText}
-            privacyHref={`/${locale}/privacy`}
-          />
+        <div className="mx-auto grid w-full max-w-6xl items-start gap-12 px-4 sm:px-6 md:grid-cols-2 md:gap-16">
+          <div className="rounded-md border border-ink/10 bg-surface-alt p-6 shadow-xl sm:p-8">
+            <h2
+              id="contact-form-heading"
+              className="mb-6 text-center font-heading text-2xl sm:text-3xl"
+            >
+              {dict.contactFormTitle}
+            </h2>
+            <ContactForm
+              dictionary={formText}
+              privacyHref={`/${locale}/privacy`}
+            />
+          </div>
+          <div className="md:pt-24">
+            <h2 className="mb-3 font-heading text-2xl sm:text-3xl">
+              {dict.privateEventsTitle}
+            </h2>
+            <p>{dict.privateEventsText}</p>
+          </div>
         </div>
       </section>
       <section
-        aria-label={dict.contactTitle}
-        className="bg-sand py-16 text-charcoal md:py-24"
+        aria-labelledby="contact-details-heading"
+        className="border-t border-ink/10 bg-surface-muted py-16 text-ink md:py-24"
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <dl className="mx-auto grid max-w-4xl gap-x-8 gap-y-6 text-center sm:grid-cols-2 md:grid-cols-3">
-            <div>
-              <dt className="font-semibold">{dict.phone}</dt>
-              <dd className="mt-2">
+          <h2
+            id="contact-details-heading"
+            className="mb-10 text-center font-heading text-3xl sm:text-4xl"
+          >
+            {dict.contactIntro}
+          </h2>
+          <dl className="mx-auto grid max-w-5xl gap-8 text-center sm:grid-cols-2 md:grid-cols-3">
+            <div className={contactCardClasses}>
+              <dt className={contactCardTitleClasses}>{dict.phone}</dt>
+              <dd className="mt-4">
                 <a
                   href={`tel:${site.phone.e164}`}
                   className={contactDetailLinkClasses}
@@ -101,24 +119,24 @@ export default async function Page({
                 </a>
               </dd>
             </div>
-            <div>
-              <dt className="font-semibold">{dict.address}</dt>
-              <dd className="mt-2">
+            <div className={contactCardClasses}>
+              <dt className={contactCardTitleClasses}>{dict.address}</dt>
+              <dd className="mt-4">
                 <span className="block">{address}</span>
                 <a
                   href={site.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mx-auto mt-3 flex w-fit rounded-sm bg-terracotta px-4 py-2 font-semibold text-sand hover:bg-terracotta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand"
+                  className="mx-auto mt-3 flex w-fit rounded-sm bg-accent px-4 py-2 font-semibold text-on-dark hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
                 >
                   {dict.mapLink}
                   <span className="sr-only"> {dict.opensInNewTab}</span>
                 </a>
               </dd>
             </div>
-            <div>
-              <dt className="font-semibold">{dict.openingHours}</dt>
-              <dd className="mt-2">
+            <div className={contactCardClasses}>
+              <dt className={contactCardTitleClasses}>{dict.openingHours}</dt>
+              <dd className="mt-4">
                 <OpeningHoursContent
                   summary={hours}
                   unavailableLabel={dict.hoursUnavailable}
@@ -126,22 +144,10 @@ export default async function Page({
               </dd>
             </div>
           </dl>
-          <div className="mx-auto mt-12 max-w-xl text-center">
-            <h2 className="mb-3 font-heading text-2xl sm:text-3xl">
-              {dict.privateEventsTitle}
-            </h2>
-            <p>{dict.privateEventsText}</p>
-            <a
-              href={`tel:${site.phone.e164}`}
-              className={`mt-3 inline-block font-semibold ${contactDetailLinkClasses}`}
-            >
-              {dict.privateEventsCall}: {site.phone.display}
-            </a>
-          </div>
           <SocialLinks
             opensInNewTabLabel={dict.opensInNewTab}
             className="mx-auto mt-12 w-fit"
-            linkFocusClassName="focus-visible:ring-olive focus-visible:ring-offset-sand"
+            linkFocusClassName="focus-visible:ring-brand focus-visible:ring-offset-surface-muted"
           />
         </div>
       </section>

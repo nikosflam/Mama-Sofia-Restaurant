@@ -2,12 +2,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
-import { site } from "@/lib/site";
 import Page from "./page";
 
 describe("Contact page", () => {
   it.each<Locale>(["en", "el"])(
-    "puts the only h1 and the intro in the hero, over the wine glasses photo (%s)",
+    "puts the only h1 in the hero, over the wine glasses photo, and the intro below it as the cards' heading (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
 
@@ -21,30 +20,11 @@ describe("Contact page", () => {
       // h1 -> text box -> hero box, which also holds the photo.
       const hero = headings[0]?.parentElement?.parentElement;
       expect(hero?.contains(photo)).toBe(true);
-      expect(hero?.contains(screen.getByText(dict.contactIntro))).toBe(true);
-    },
-  );
-});
-
-describe("Contact page, private events", () => {
-  it.each<Locale>(["en", "el"])(
-    "shows the heading, text and a call link (%s)",
-    async (locale) => {
-      const dict = await getDictionary(locale);
-
-      render(await Page({ params: Promise.resolve({ locale }) }));
-
-      expect(
-        screen.getByRole("heading", {
-          level: 2,
-          name: dict.privateEventsTitle,
-        }),
-      ).toBeDefined();
-      expect(screen.getByText(dict.privateEventsText)).toBeDefined();
-      const link = screen.getByRole("link", {
-        name: new RegExp(dict.privateEventsCall),
+      const intro = screen.getByRole("heading", {
+        level: 2,
+        name: dict.contactIntro,
       });
-      expect(link.getAttribute("href")).toBe(`tel:${site.phone.e164}`);
+      expect(hero?.contains(intro)).toBe(false);
     },
   );
 });
