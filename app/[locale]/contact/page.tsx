@@ -8,7 +8,7 @@ import PageHero from "@/components/page-hero";
 import SocialLinks from "@/components/social-links";
 import { groupOpeningHours } from "@/lib/hours";
 import { site } from "@/lib/site";
-import winePhoto from "@/src/assets/images/wine-bottles.jpg";
+import wineGlassesPhoto from "@/src/assets/images/wine-glasses.jpg";
 
 const contactDetailLinkClasses =
   "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand";
@@ -62,8 +62,8 @@ export default async function Page({
   return (
     <main>
       <PageHero
-        image={winePhoto}
-        alt={dict.photoAlt.wineBanner}
+        image={wineGlassesPhoto}
+        alt={dict.photoAlt.contactHeader}
         title={dict.contactTitle}
         subtitle={dict.contactIntro}
       />

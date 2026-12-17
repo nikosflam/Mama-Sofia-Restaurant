@@ -7,13 +7,15 @@ import Page from "./page";
 
 describe("Contact page", () => {
   it.each<Locale>(["en", "el"])(
-    "puts the only h1 and the intro in the hero, over the wine photo (%s)",
+    "puts the only h1 and the intro in the hero, over the wine glasses photo (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
 
       render(await Page({ params: Promise.resolve({ locale }) }));
 
-      const photo = screen.getByRole("img", { name: dict.photoAlt.wineBanner });
+      const photo = screen.getByRole("img", {
+        name: dict.photoAlt.contactHeader,
+      });
       const headings = screen.getAllByRole("heading", { level: 1 });
       expect(headings.map((h) => h.textContent)).toEqual([dict.contactTitle]);
       // h1 -> text box -> hero box, which also holds the photo.
