@@ -146,7 +146,7 @@ export default async function Page({
           </dl>
           <SocialLinks
             opensInNewTabLabel={dict.opensInNewTab}
-            className="mx-auto mt-12 w-fit"
+            className="mx-auto mt-12 w-fit [&_a]:bg-accent"
             linkFocusClassName="focus-visible:ring-brand focus-visible:ring-offset-surface-muted"
           />
         </div>

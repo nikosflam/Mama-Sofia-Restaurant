@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface: #efe7da;
+  --color-surface: #ffffff;
   --color-surface-alt: #ffffff;
-  --color-surface-muted: oklch(97% 0 0);
-  --color-ink: #1e1b18;
-  --color-ink-muted: #6b4a32;
-  --color-brand: #2f4a34;
-  --color-accent: #a63f2a;
-  --color-dark: #1e1b18;
-  --color-on-dark: #efe7da;
+  --color-surface-muted: #f7f7f7;
+  --color-ink: #141414;
+  --color-ink-muted: #5c5c5c;
+  --color-brand: #141414;
+  --color-accent: #8a2723;
+  --color-dark: #141414;
+  --color-on-dark: #ffffff;
 
   /* Hero load motion. scale/translate (not transform) so nothing fights the
      button hover lift. Always used behind motion-safe:. */
