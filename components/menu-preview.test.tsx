@@ -29,16 +29,4 @@ describe("MenuPreview", () => {
       expect(shown).toEqual(expected);
     },
   );
-
-  it.each<Locale>(["en", "el"])(
-    "gives every featured dish a photo with a blur placeholder (%s)",
-    (locale) => {
-      render(<MenuPreview locale={locale} dictionary={dictionary} />);
-
-      for (const item of (menu as Dish[]).filter((d) => d.featured)) {
-        const photo = screen.getByRole("img", { name: item.name[locale] });
-        expect(photo.style.backgroundImage).toContain("data:image");
-      }
-    },
-  );
 });

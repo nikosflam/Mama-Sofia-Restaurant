@@ -2,7 +2,7 @@ import type { LocalizedText } from "@/types/menu";
 
 export type BrotherId = "dimitris" | "sotiris";
 
-export type Brother = {
+type Brother = {
   id: BrotherId;
   name: string;
   photo: string;
@@ -10,7 +10,7 @@ export type Brother = {
   story: LocalizedParagraphs;
 };
 
-export type LocalizedParagraphs = {
+type LocalizedParagraphs = {
   en: string[];
   el: string[];
 };

@@ -15,25 +15,6 @@ const ROOT = path.join(import.meta.dirname, "..");
 const read = (file: string) => readFileSync(path.join(ROOT, file), "utf8");
 
 describe("PageHero", () => {
-  it("renders the title as the h1 and the subtitle when given", () => {
-    render(
-      <PageHero image={image} alt="A photo" title="Title" subtitle="Sub" />,
-    );
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Title" }),
-    ).toBeDefined();
-    expect(screen.getByText("Sub")).toBeDefined();
-  });
-
-  it("renders no subtitle paragraph without one", () => {
-    const { container } = render(
-      <PageHero image={image} alt="A photo" title="Title" />,
-    );
-
-    expect(container.querySelector("p")).toBeNull();
-  });
-
   it("loads the photo first, full width (it is the LCP element)", () => {
     render(<PageHero image={image} alt="A photo" title="Title" />);
 

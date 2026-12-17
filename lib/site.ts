@@ -21,7 +21,7 @@ export type OpeningHours = {
 
 export type SocialId = "instagram" | "untappd" | "tripadvisor";
 
-export type SocialUrl = {
+type SocialUrl = {
   id: SocialId;
   url: string;
 };

@@ -42,5 +42,3 @@ export const contactSchema = z.object({
     .transform((phone) => phone || undefined),
   website: z.string().max(0, "must_be_empty").optional(),
 });
-
-export type ContactInput = z.infer<typeof contactSchema>;

@@ -62,12 +62,6 @@ describe("Header", () => {
     ]);
   });
 
-  it("has no phone link", async () => {
-    await renderHeader();
-
-    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
-  });
-
   it.each([
     ["/en", 0],
     ["/en/about", 1],

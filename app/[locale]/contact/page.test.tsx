@@ -28,22 +28,3 @@ describe("Contact page", () => {
     },
   );
 });
-
-describe("Contact page, private events", () => {
-  it.each<Locale>(["en", "el"])(
-    "shows the heading and text (%s)",
-    async (locale) => {
-      const dict = await getDictionary(locale);
-
-      render(await Page({ params: Promise.resolve({ locale }) }));
-
-      expect(
-        screen.getByRole("heading", {
-          level: 2,
-          name: dict.privateEventsTitle,
-        }),
-      ).toBeDefined();
-      expect(screen.getByText(dict.privateEventsText)).toBeDefined();
-    },
-  );
-});

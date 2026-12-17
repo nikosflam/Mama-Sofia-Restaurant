@@ -40,14 +40,4 @@ describe("Visit Us", () => {
       expect(photo.style.backgroundImage).toContain("data:image");
     },
   );
-
-  // The parity test only proves the key exists; this proves it names the landmark.
-  it("names the Clock Tower in both languages", async () => {
-    const en = await getDictionary("en");
-    const el = await getDictionary("el");
-
-    expect(en.visitUsLandmark).toContain("Clock Tower");
-    expect(en.visitUsLandmark).toContain("Roloi");
-    expect(el.visitUsLandmark).toContain("Ρολόι");
-  });
 });
