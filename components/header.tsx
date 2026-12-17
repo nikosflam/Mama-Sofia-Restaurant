@@ -24,11 +24,11 @@ const languageOptions = [
 ] as const;
 
 const homeLinkInteractionClasses =
-  "focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal";
+  "focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark";
 const homePanelLinkInteractionClasses =
-  "md:text-sand focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-white md:focus-visible:ring-white md:focus-visible:ring-offset-charcoal";
+  "md:text-on-dark focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt md:focus-visible:ring-surface-alt md:focus-visible:ring-offset-dark";
 const mobileNavSeparatorClasses =
-  "border-b border-charcoal/15 pb-3 md:border-b-0 md:pb-0";
+  "border-b border-ink/15 pb-3 md:border-b-0 md:pb-0";
 
 function getNavLinkClassName(
   overPhoto: boolean,
@@ -160,8 +160,8 @@ export default function Header({
     <header
       className={
         overPhoto
-          ? "absolute inset-x-0 top-0 z-20 text-sand"
-          : "w-full border-b border-black/10 bg-white text-charcoal"
+          ? "absolute inset-x-0 top-0 z-20 text-on-dark"
+          : "w-full border-b border-ink/10 bg-surface-alt text-ink"
       }
     >
       <nav
@@ -181,7 +181,7 @@ export default function Header({
               `font-heading text-xl font-bold tracking-tight ${
                 overPhoto ? "md:-ml-6 md:text-3xl md:uppercase xl:-ml-16" : ""
               }`,
-              "focus-visible:ring-terracotta focus-visible:ring-offset-2",
+              "focus-visible:ring-accent focus-visible:ring-offset-2",
             )}
           >
             {site.name}
@@ -194,11 +194,11 @@ export default function Header({
             onClick={() => setOpen((isOpen) => !isOpen)}
             className={
               open
-                ? "fixed right-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 sm:right-6 md:hidden"
+                ? "fixed right-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:right-6 md:hidden"
                 : getNavLinkClassName(
                     overPhoto,
                     "inline-flex h-10 w-10 items-center justify-center md:hidden",
-                    "focus-visible:ring-olive focus-visible:ring-offset-2",
+                    "focus-visible:ring-brand focus-visible:ring-offset-2",
                   )
             }
           >
@@ -225,13 +225,13 @@ export default function Header({
           <div
             aria-hidden="true"
             onClick={closeMenu}
-            className="fixed inset-0 z-20 bg-charcoal/40 md:hidden"
+            className="fixed inset-0 z-20 bg-dark/40 md:hidden"
           />
         )}
 
         <div
           id="mobile-menu"
-          className={`fixed inset-y-0 right-0 z-30 flex w-72 max-w-[85vw] flex-col gap-3 overflow-y-auto bg-white px-6 pb-4 pt-20 text-sm text-charcoal shadow-xl transition-[transform,translate,visibility] duration-300 motion-reduce:transition-none ${
+          className={`fixed inset-y-0 right-0 z-30 flex w-72 max-w-[85vw] flex-col gap-3 overflow-y-auto bg-surface-alt px-6 pb-4 pt-20 text-sm text-ink shadow-xl transition-[transform,translate,visibility] duration-300 motion-reduce:transition-none ${
             open ? "visible translate-x-0" : "invisible translate-x-full"
           } ${
             overPhoto ? "md:gap-x-8 md:text-lg" : "md:gap-x-5"
@@ -251,7 +251,7 @@ export default function Header({
                   `font-medium hover:underline ${mobileNavSeparatorClasses} ${
                     isCurrent ? "underline decoration-2 underline-offset-8" : ""
                   } ${overPhoto ? "md:uppercase" : ""}`,
-                  "focus-visible:ring-olive focus-visible:ring-offset-2",
+                  "focus-visible:ring-brand focus-visible:ring-offset-2",
                   homePanelLinkInteractionClasses,
                 )}
               >
@@ -275,7 +275,7 @@ export default function Header({
                 className={getNavLinkClassName(
                   overPhoto,
                   "font-semibold hover:underline",
-                  "focus-visible:ring-terracotta focus-visible:ring-offset-2",
+                  "focus-visible:ring-accent focus-visible:ring-offset-2",
                   homePanelLinkInteractionClasses,
                 )}
               >

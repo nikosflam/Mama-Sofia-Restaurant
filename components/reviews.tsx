@@ -32,7 +32,7 @@ export default function Reviews({ labels }: ReviewsProps) {
           href={site.googleReviewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-4 hover:text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand"
+          className="underline underline-offset-4 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           {labels.reviewOnGoogle}
           <span className="sr-only"> {labels.opensInNewTab}</span>

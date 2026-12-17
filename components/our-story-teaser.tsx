@@ -18,7 +18,7 @@ export default function OurStoryTeaser({
   dictionary,
 }: OurStoryTeaserProps) {
   return (
-    <section id="about" className="bg-sand py-16 md:py-24">
+    <section id="about" className="bg-surface py-16 md:py-24">
       <div className="mx-auto grid max-w-4xl gap-8 px-6 md:grid-cols-[2fr_3fr] md:items-center">
         <Image
           src={brothersCheers}
@@ -35,7 +35,7 @@ export default function OurStoryTeaser({
           <p className="mb-8">{ourStoryTeaser[locale]}</p>
           <Link
             href={`/${locale}/about`}
-            className="inline-flex rounded-sm bg-olive px-5 py-3 font-semibold text-sand hover:bg-olive/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2"
+            className="inline-flex rounded-sm bg-brand px-5 py-3 font-semibold text-on-dark hover:bg-brand/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             {dictionary.about}
           </Link>

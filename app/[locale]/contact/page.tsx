@@ -11,12 +11,12 @@ import { site } from "@/lib/site";
 import wineGlassesPhoto from "@/src/assets/images/wine-glasses.jpg";
 
 const contactCardClasses =
-  "rounded-md border border-charcoal/10 bg-white p-8 shadow-xl";
+  "rounded-md border border-ink/10 bg-surface-alt p-8 shadow-xl";
 
 const contactCardTitleClasses = "font-heading text-2xl";
 
 const contactDetailLinkClasses =
-  "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+  "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt";
 
 export async function generateMetadata({
   params,
@@ -73,10 +73,10 @@ export default async function Page({
       />
       <section
         aria-labelledby="contact-form-heading"
-        className="bg-neutral-100 py-16 md:py-24"
+        className="bg-surface-muted py-16 md:py-24"
       >
         <div className="mx-auto grid w-full max-w-6xl items-start gap-12 px-4 sm:px-6 md:grid-cols-2 md:gap-16">
-          <div className="rounded-md border border-charcoal/10 bg-white p-6 shadow-xl sm:p-8">
+          <div className="rounded-md border border-ink/10 bg-surface-alt p-6 shadow-xl sm:p-8">
             <h2
               id="contact-form-heading"
               className="mb-6 text-center font-heading text-2xl sm:text-3xl"
@@ -98,7 +98,7 @@ export default async function Page({
       </section>
       <section
         aria-labelledby="contact-details-heading"
-        className="border-t border-charcoal/10 bg-neutral-100 py-16 text-charcoal md:py-24"
+        className="border-t border-ink/10 bg-surface-muted py-16 text-ink md:py-24"
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <h2
@@ -127,7 +127,7 @@ export default async function Page({
                   href={site.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mx-auto mt-3 flex w-fit rounded-sm bg-terracotta px-4 py-2 font-semibold text-sand hover:bg-terracotta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                  className="mx-auto mt-3 flex w-fit rounded-sm bg-accent px-4 py-2 font-semibold text-on-dark hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
                 >
                   {dict.mapLink}
                   <span className="sr-only"> {dict.opensInNewTab}</span>
@@ -147,7 +147,7 @@ export default async function Page({
           <SocialLinks
             opensInNewTabLabel={dict.opensInNewTab}
             className="mx-auto mt-12 w-fit"
-            linkFocusClassName="focus-visible:ring-olive focus-visible:ring-offset-neutral-100"
+            linkFocusClassName="focus-visible:ring-brand focus-visible:ring-offset-surface-muted"
           />
         </div>
       </section>

@@ -13,7 +13,7 @@ interview. Act as a senior developer who is also his teacher.
 - Next.js 16 (App Router, Turbopack), React, TypeScript, Tailwind v4, pnpm.
 - Routes live under `app/[locale]/`; `params` is a Promise. Validate with `hasLocale` + `notFound()`.
 - No user-facing text typed into JSX; take it from the dictionaries (`en`/`el`).
-- Use the design tokens in `globals.css` (sand, charcoal, olive,wood, terracotta) and the existing fonts.
+- Use the design tokens in `globals.css` (named by role: `surface`, `surface-alt`, `surface-muted`, `ink`, `ink-muted`, `brand`, `accent`, `dark`, `on-dark`; never a raw colour or Tailwind palette class) and the existing fonts.
 - Accessibility jsx-a11y can't check: visible focus rings, 4.5:1 text contrast, a label on every control, aria state (e.g. `aria-expanded`).
 - Server Components by default; add "use client" only when state/effects/browser APIs need it.
 - Match the existing naming and file structure.
@@ -60,7 +60,7 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 
 **Metadata.** The layout sets `metadataBase`, the title template and Open Graph. The layout sets no `alternates`, so every page must call `getLocalizedAlternates` in its own `generateMetadata`; otherwise it gets no canonical or `hreflang` links. Home passes `""` and keeps the layout's default title. Each subpage passes its `"/path"` and sets its own `title`.
 
-**Styling.** Tailwind v4 has no `tailwind.config`. Tokens are in `@theme` in `app/globals.css`, including `wood`. Tailwind runs through a Turbopack loader in `next.config.ts`, with no PostCSS config.
+**Styling.** Tailwind v4 has no `tailwind.config`. Tokens are in `@theme` in `app/globals.css`, named by role, not colour (see Conventions). Tailwind runs through a Turbopack loader in `next.config.ts`, with no PostCSS config.
 
 **Current state.**
 - The contact form sends email through `/api/contact` (Resend test sender; in-memory rate limit per server instance, 5 per 10 minutes per IP).

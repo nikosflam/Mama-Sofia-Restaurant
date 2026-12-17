@@ -67,7 +67,7 @@ function Stars({ rating }: { rating: number }) {
         <svg
           key={star}
           viewBox="0 0 20 20"
-          className={`h-5 w-5 ${star <= rating ? "text-terracotta" : "text-wood/25"}`}
+          className={`h-5 w-5 ${star <= rating ? "text-accent" : "text-ink-muted/25"}`}
           fill="currentColor"
         >
           <path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7L10 1.5z" />
@@ -122,13 +122,13 @@ export default function ReviewsCarousel({
   }
 
   const arrowClassName =
-    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-wood transition hover:bg-white hover:text-olive sm:h-12 sm:w-12 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-sand";
+    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-surface-alt hover:text-brand sm:h-12 sm:w-12 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
   return (
     <section
       aria-roledescription="carousel"
       aria-labelledby={headingId}
-      className="bg-sand py-16 md:py-24"
+      className="bg-surface py-16 md:py-24"
     >
       <div className="mx-auto w-full max-w-5xl px-3 sm:px-6">
         <h2
@@ -139,7 +139,7 @@ export default function ReviewsCarousel({
         </h2>
         <div
           aria-hidden="true"
-          className="mx-auto mb-10 mt-4 h-0.5 w-16 bg-terracotta"
+          className="mx-auto mb-10 mt-4 h-0.5 w-16 bg-accent"
         />
 
         <div className="flex items-center gap-1 sm:gap-4">
@@ -173,8 +173,8 @@ export default function ReviewsCarousel({
                   lang={review.language}
                   className="flex flex-1 flex-col"
                 >
-                  <div className="relative flex flex-1 flex-col items-center justify-center rounded-md border border-wood/25 bg-white px-5 pb-8 pt-11 text-center shadow-sm sm:px-10">
-                    <div className="absolute left-1/2 top-0 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-wood/25 bg-white shadow-sm">
+                  <div className="relative flex flex-1 flex-col items-center justify-center rounded-md border border-ink-muted/25 bg-surface-alt px-5 pb-8 pt-11 text-center shadow-sm sm:px-10">
+                    <div className="absolute left-1/2 top-0 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink-muted/25 bg-surface-alt shadow-sm">
                       <SourceIcon source={review.source} />
                     </div>
                     {review.rating !== undefined && (
@@ -187,14 +187,14 @@ export default function ReviewsCarousel({
                       two outer borders continue the card's border. */}
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-b border-r border-wood/25 bg-white"
+                      className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-b border-r border-ink-muted/25 bg-surface-alt"
                     />
                   </div>
                   <footer className="mt-7 text-center">
                     <cite className="font-heading text-xl font-semibold not-italic">
                       {review.author}
                     </cite>
-                    <p className="mt-1 text-sm text-charcoal/80">
+                    <p className="mt-1 text-sm text-ink/80">
                       {reviewSourceLabels[review.source]}
                       {review.rating !== undefined && (
                         <span className="sr-only"> {review.rating}/5</span>
@@ -225,7 +225,7 @@ export default function ReviewsCarousel({
             <span
               key={review.id}
               className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                index === currentIndex ? "bg-olive" : "bg-wood/25"
+                index === currentIndex ? "bg-brand" : "bg-ink-muted/25"
               }`}
             />
           ))}

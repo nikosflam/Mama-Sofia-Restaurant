@@ -96,7 +96,7 @@ describe("Header", () => {
 
       const header = screen.getByRole("banner");
       expect(header.className).toContain("absolute");
-      expect(header.className).toContain("text-sand");
+      expect(header.className).toContain("text-on-dark");
       const logo = within(
         screen.getByRole("navigation", { name: dict.mainNavigation }),
       ).getAllByRole("link")[0]!;
@@ -110,7 +110,7 @@ describe("Header", () => {
     await renderHeader();
 
     const header = screen.getByRole("banner");
-    expect(header.className).toContain("bg-white");
+    expect(header.className).toContain("bg-surface-alt");
     expect(header.className).not.toContain("absolute");
   });
 });

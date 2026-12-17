@@ -55,8 +55,8 @@ function EventCard({
 
   return (
     <li
-      className={`rounded-sm border border-wood/20 bg-sand p-6 ${
-        past ? "text-wood" : "text-charcoal"
+      className={`rounded-sm border border-ink-muted/20 bg-surface p-6 ${
+        past ? "text-ink-muted" : "text-ink"
       } ${centered ? "md:col-span-2 md:mx-auto md:w-full md:max-w-xl" : ""}`}
     >
       <div className={`grid gap-6 ${event.photo ? "md:grid-cols-3" : ""}`}>
@@ -78,7 +78,7 @@ function EventCard({
               {event.title[locale]}
             </Heading>
             {past && (
-              <span className="shrink-0 rounded-sm bg-olive px-2 py-1 text-sm font-semibold text-sand">
+              <span className="shrink-0 rounded-sm bg-brand px-2 py-1 text-sm font-semibold text-on-dark">
                 {finished}
               </span>
             )}
@@ -125,7 +125,7 @@ export default function Events({
   });
 
   return (
-    <section id="events" className="bg-white py-12 md:py-16">
+    <section id="events" className="bg-surface-alt py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <h2 className="mb-8 text-center font-heading text-3xl sm:text-4xl">
           {title}
