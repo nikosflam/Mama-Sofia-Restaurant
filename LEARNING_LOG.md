@@ -267,3 +267,5 @@
 2026-12-17 — Two near-whites (`bg-neutral-100` section, `bg-white` card) plus border and shadow to lift a card off its background — `app/[locale]/contact/page.tsx`
 2026-12-17 — Shared Tailwind class constants for repeated card/title styling; focus-ring offset must match the surface the control sits on — `app/[locale]/contact/page.tsx`
 2026-12-17 — `aria-labelledby` pointing at a visible heading vs `aria-label`; thin `border-t` to separate sections — `app/[locale]/contact/page.tsx`
+2026-12-17 — Finding dead code without a tool: grep each export for importers outside its own file and its test; a symbol whose only user is its own test is dead — `components/photo-header.tsx`, `components/page-hero.tsx`
+2026-12-17 — `export` only what another module imports; a type used only in its own file stays local — `data/about.ts`, `lib/site.ts`
