@@ -225,7 +225,7 @@ export default function ReviewsCarousel({
             <span
               key={review.id}
               className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                index === currentIndex ? "bg-brand" : "bg-ink-muted/25"
+                index === currentIndex ? "bg-accent" : "bg-ink-muted/25"
               }`}
             />
           ))}

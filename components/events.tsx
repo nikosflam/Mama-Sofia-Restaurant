@@ -78,7 +78,7 @@ function EventCard({
               {event.title[locale]}
             </Heading>
             {past && (
-              <span className="shrink-0 rounded-sm bg-brand px-2 py-1 text-sm font-semibold text-on-dark">
+              <span className="shrink-0 rounded-sm bg-accent px-2 py-1 text-sm font-semibold text-on-dark">
                 {finished}
               </span>
             )}

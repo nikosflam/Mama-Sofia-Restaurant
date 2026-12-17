@@ -35,7 +35,7 @@ export default function OurStoryTeaser({
           <p className="mb-8">{ourStoryTeaser[locale]}</p>
           <Link
             href={`/${locale}/about`}
-            className="inline-flex rounded-sm bg-brand px-5 py-3 font-semibold text-on-dark hover:bg-brand/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="inline-flex rounded-sm bg-accent px-5 py-3 font-semibold text-on-dark hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             {dictionary.about}
           </Link>

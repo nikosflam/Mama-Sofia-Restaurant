@@ -70,7 +70,7 @@ export default function BrotherTabs({ locale, label }: BrotherTabsProps) {
             onKeyDown={handleTabKeyDown}
             className={`rounded-sm border px-5 py-3 font-semibold transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
               selectedId === brother.id
-                ? "border-brand bg-brand text-on-dark"
+                ? "border-accent bg-accent text-on-dark"
                 : "border-ink-muted/20 bg-surface-alt text-ink hover:border-brand"
             }`}
           >
