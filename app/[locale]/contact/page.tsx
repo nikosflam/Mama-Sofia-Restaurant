@@ -135,6 +135,18 @@ export default async function Page({
               </dd>
             </div>
           </dl>
+          <div className="mx-auto mt-12 max-w-xl text-center">
+            <h2 className="mb-3 font-heading text-2xl sm:text-3xl">
+              {dict.privateEventsTitle}
+            </h2>
+            <p>{dict.privateEventsText}</p>
+            <a
+              href={`tel:${site.phone.e164}`}
+              className={`mt-3 inline-block font-semibold ${contactDetailLinkClasses}`}
+            >
+              {dict.privateEventsCall}: {site.phone.display}
+            </a>
+          </div>
           <SocialLinks
             opensInNewTabLabel={dict.opensInNewTab}
             className="mx-auto mt-12 w-fit"
