@@ -263,3 +263,7 @@
 2026-12-17 — `fill` image + `sizes="100vw"` for a full-bleed banner; `loading="eager"` + `fetchPriority="high"` for the LCP image — `components/page-hero.tsx`
 2026-12-17 — CSS-only entrance animation behind `motion-safe:` (respects prefers-reduced-motion) vs `Reveal` (JS, IntersectionObserver) — `components/page-hero.tsx`
 2026-12-17 — One derived boolean (`overPhoto = isHome || hasHero`) separates "where the header floats" from "Home-only sizing" — `components/header.tsx`
+2026-12-17 — CSS Grid two-column layout (`md:grid-cols-2`, `items-start` + top padding to place the text, `gap-*`) that collapses to one column on mobile — `app/[locale]/contact/page.tsx`
+2026-12-17 — Two near-whites (`bg-neutral-100` section, `bg-white` card) plus border and shadow to lift a card off its background — `app/[locale]/contact/page.tsx`
+2026-12-17 — Shared Tailwind class constants for repeated card/title styling; focus-ring offset must match the surface the control sits on — `app/[locale]/contact/page.tsx`
+2026-12-17 — `aria-labelledby` pointing at a visible heading vs `aria-label`; thin `border-t` to separate sections — `app/[locale]/contact/page.tsx`
