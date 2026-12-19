@@ -270,3 +270,6 @@
 2026-12-17 — Finding dead code without a tool: grep each export for importers outside its own file and its test; a symbol whose only user is its own test is dead — `components/photo-header.tsx`, `components/page-hero.tsx`
 2026-12-17 — `export` only what another module imports; a type used only in its own file stays local — `data/about.ts`, `lib/site.ts`
 2026-12-17 — Design tokens named by role (`surface`, `ink`, `on-dark`), not by colour, so a palette swap is a one-file edit; Tailwind v4 `@theme` `--color-*` generates every colour utility — `app/globals.css`
+2026-12-19 — `position: sticky` stays inside its parent; `scroll-margin-top` keeps anchor targets clear of a sticky bar — `app/[locale]/menu/page.tsx`
+2026-12-19 — IntersectionObserver `rootMargin` to track the section in view — `components/menu-nav.tsx`
+2026-12-19 — `scrollIntoView({ inline: "center", block: "nearest" })` scrolls only the bar sideways, not the page — `components/menu-nav.tsx`
