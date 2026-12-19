@@ -281,3 +281,5 @@
 2026-12-19 — Slides stacked in one grid cell (`col-start-1 row-start-1`, hidden ones `invisible`) all take the height of the tallest, so one long slide stretches every short one — `components/reviews-carousel.tsx`
 2026-12-19 — `vi.mock` of a data module with a `vi.hoisted` fixture: `vi.mock` runs before the imports, so the fixture it returns must be created inside `vi.hoisted`; the test then no longer depends on real content — `components/events.test.tsx`
 2026-12-19 — Visual hierarchy: emphasis by state (accent border and date only on upcoming events) instead of by section colour — `components/events.tsx`
+2026-12-19 — Decorative icons get `aria-hidden="true"` next to a visible text label, so the label is read once and the icon never stands in for it — `components/visit-us.tsx`
+2026-12-19 — Shared SVG attributes in one object spread into each `<svg>`, typed with `satisfies SVGProps<SVGSVGElement>` so a wrong attribute is a type error — `components/visit-us.tsx`
