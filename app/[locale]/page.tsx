@@ -121,6 +121,7 @@ export default async function Page({
           dictionary={{
             about: dict.about,
             ourStory: dict.ourStory,
+            ourStoryEyebrow: dict.ourStoryEyebrow,
             photoAlt: dict.photoAlt,
           }}
         />

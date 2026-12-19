@@ -6,9 +6,9 @@ class NoopIntersectionObserver {
   disconnect() {}
 }
 
-// Default browser stubs for every test. jsdom has no IntersectionObserver, and
-// `matches: false` pins every media query to the plain path (e.g. no reduced
-// motion). beforeEach, not module level: reveal.test.tsx calls
+// Default browser stubs for every test. jsdom has no IntersectionObserver or
+// scrollIntoView, and `matches: false` pins every media query to the plain path
+// (e.g. no reduced motion). beforeEach, not module level: reveal.test.tsx calls
 // vi.unstubAllGlobals(), which would remove a one-time stub for good. A test
 // file's own beforeEach runs after this one, so it can override either stub.
 beforeEach(() => {
@@ -21,6 +21,10 @@ beforeEach(() => {
     }),
   );
   vi.stubGlobal("IntersectionObserver", NoopIntersectionObserver);
+  // Node-environment test files have no DOM, so no Element.
+  if (typeof Element !== "undefined") {
+    Element.prototype.scrollIntoView = vi.fn();
+  }
 });
 
 // Vitest has no globals here, so Testing Library can't register this itself.

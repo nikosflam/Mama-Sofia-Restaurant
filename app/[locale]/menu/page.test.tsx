@@ -152,3 +152,25 @@ describe("Menu page, a category without dishes", () => {
     },
   );
 });
+
+describe("Menu page, category nav", () => {
+  it.each<Locale>(["en", "el"])(
+    "links only to sections that exist (%s)",
+    async (locale) => {
+      const dict = await getDictionary(locale);
+
+      const { container } = render(
+        await Page({ params: Promise.resolve({ locale }) }),
+      );
+
+      const links = within(
+        screen.getByRole("navigation", { name: dict.menuCategories }),
+      ).getAllByRole("link");
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        const id = link.getAttribute("href")!.slice(1);
+        expect(container.querySelector(`section#${id}`)).not.toBeNull();
+      }
+    },
+  );
+});

@@ -270,3 +270,16 @@
 2026-12-17 — Finding dead code without a tool: grep each export for importers outside its own file and its test; a symbol whose only user is its own test is dead — `components/photo-header.tsx`, `components/page-hero.tsx`
 2026-12-17 — `export` only what another module imports; a type used only in its own file stays local — `data/about.ts`, `lib/site.ts`
 2026-12-17 — Design tokens named by role (`surface`, `ink`, `on-dark`), not by colour, so a palette swap is a one-file edit; Tailwind v4 `@theme` `--color-*` generates every colour utility — `app/globals.css`
+2026-12-19 — `position: sticky` stays inside its parent; `scroll-margin-top` keeps anchor targets clear of a sticky bar — `app/[locale]/menu/page.tsx`
+2026-12-19 — IntersectionObserver `rootMargin` to track the section in view — `components/menu-nav.tsx`
+2026-12-19 — `scrollIntoView({ inline: "center", block: "nearest" })` scrolls only the bar sideways, not the page — `components/menu-nav.tsx`
+2026-12-19 — Underline growing from the left with an `after:` pseudo-element, `origin-left` and `scale-x`; reusing `Reveal` on more pages — `components/header.tsx`, contact/menu/privacy pages
+2026-12-19 — Two role tokens with the same value (`surface` and `surface-alt` both `#ffffff`) make an alternation in the code invisible on screen; change the class per section, not the shared token — `components/events.tsx`, `components/menu-preview.tsx`
+2026-12-19 — `ring-offset-<colour>` must match the background behind the control, or the offset shows as a halo — `components/menu-preview.tsx`
+2026-12-19 — Eyebrow label: a small uppercase, letter-spaced `<p>` above the `<h2>`, kept out of the heading so the heading text (and its accessible name) stays "Our story" — `components/our-story-teaser.tsx`
+2026-12-19 — Working out `sizes` for a 1fr/1fr grid: (container − padding − gap) / 2 = (1024 − 48 − 48) / 2 = 464px when full, `calc(50vw - 3rem)` below that — `components/our-story-teaser.tsx`
+2026-12-19 — Slides stacked in one grid cell (`col-start-1 row-start-1`, hidden ones `invisible`) all take the height of the tallest, so one long slide stretches every short one — `components/reviews-carousel.tsx`
+2026-12-19 — `vi.mock` of a data module with a `vi.hoisted` fixture: `vi.mock` runs before the imports, so the fixture it returns must be created inside `vi.hoisted`; the test then no longer depends on real content — `components/events.test.tsx`
+2026-12-19 — Visual hierarchy: emphasis by state (accent border and date only on upcoming events) instead of by section colour — `components/events.tsx`
+2026-12-19 — Decorative icons get `aria-hidden="true"` next to a visible text label, so the label is read once and the icon never stands in for it — `components/visit-us.tsx`
+2026-12-19 — Shared SVG attributes in one object spread into each `<svg>`, typed with `satisfies SVGProps<SVGSVGElement>` so a wrong attribute is a type error — `components/visit-us.tsx`

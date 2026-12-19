@@ -248,8 +248,10 @@ export default function Header({
                 aria-current={isCurrent ? "page" : undefined}
                 className={getNavLinkClassName(
                   overPhoto,
-                  `font-medium hover:underline ${mobileNavSeparatorClasses} ${
-                    isCurrent ? "underline decoration-2 underline-offset-8" : ""
+                  `relative font-medium after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:bg-current after:transition-transform after:duration-300 motion-safe:after:scale-x-0 motion-safe:hover:after:scale-x-100 motion-reduce:after:opacity-0 motion-reduce:hover:after:opacity-100 ${mobileNavSeparatorClasses} ${
+                    isCurrent
+                      ? "underline decoration-2 underline-offset-8 after:hidden"
+                      : ""
                   } ${overPhoto ? "md:uppercase" : ""}`,
                   "focus-visible:ring-brand focus-visible:ring-offset-2",
                   homePanelLinkInteractionClasses,

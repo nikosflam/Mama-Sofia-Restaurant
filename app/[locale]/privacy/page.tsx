@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { getLocalizedAlternates } from "@/lib/metadata";
+import Reveal from "@/components/reveal";
 import { site } from "@/lib/site";
 
 const phoneLinkClasses =
@@ -48,28 +49,35 @@ export default async function Page({
       <div className="bg-surface-alt py-16 md:py-24">
         <div className="mx-auto w-full max-w-3xl space-y-10 px-4 sm:px-6">
           {dict.privacySections.map(({ heading, body }) => (
-            <section key={heading}>
-              <h2 className="mb-3 font-heading text-2xl sm:text-3xl">
-                {heading}
-              </h2>
-              <p>{body}</p>
-            </section>
+            <Reveal key={heading}>
+              <section>
+                <h2 className="mb-3 font-heading text-2xl sm:text-3xl">
+                  {heading}
+                </h2>
+                <p>{body}</p>
+              </section>
+            </Reveal>
           ))}
-          <section>
-            <h2 className="mb-3 font-heading text-2xl sm:text-3xl">
-              {dict.privacyContactHeading}
-            </h2>
-            <address className="space-y-1 not-italic">
-              <p>{site.name}</p>
-              <p>{site.address[locale]}</p>
-              <p>
-                {dict.phone}:{" "}
-                <a href={`tel:${site.phone.e164}`} className={phoneLinkClasses}>
-                  {site.phone.display}
-                </a>
-              </p>
-            </address>
-          </section>
+          <Reveal>
+            <section>
+              <h2 className="mb-3 font-heading text-2xl sm:text-3xl">
+                {dict.privacyContactHeading}
+              </h2>
+              <address className="space-y-1 not-italic">
+                <p>{site.name}</p>
+                <p>{site.address[locale]}</p>
+                <p>
+                  {dict.phone}:{" "}
+                  <a
+                    href={`tel:${site.phone.e164}`}
+                    className={phoneLinkClasses}
+                  >
+                    {site.phone.display}
+                  </a>
+                </p>
+              </address>
+            </section>
+          </Reveal>
         </div>
       </div>
     </main>

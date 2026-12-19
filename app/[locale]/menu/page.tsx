@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
+import MenuNav from "@/components/menu-nav";
 import PageHero from "@/components/page-hero";
+import Reveal from "@/components/reveal";
 import menuData from "@/data/menu.json";
 import { createCurrencyFormatter } from "@/lib/currency";
 import { getDictionary, hasLocale, type Locale } from "@/lib/dictionaries";
@@ -50,7 +52,7 @@ function MenuSection({
   }
 
   return (
-    <section id={id} className="mb-14">
+    <section id={id} className="mb-14 scroll-mt-16">
       {band && (
         <div className="relative mb-8 aspect-[3/1] overflow-hidden rounded-sm">
           <Image
@@ -153,68 +155,87 @@ export default async function Page({
     {
       category: "drink",
       title: dict.drinks,
+      id: "drinks",
       band: { image: cocktailPhoto, alt: dict.photoAlt.drinksBanner },
     },
-    { category: "appetizer", title: dict.appetizers },
+    { category: "appetizer", title: dict.appetizers, id: "appetizers" },
+    { category: "salad", title: dict.salads, id: "salads" },
     {
       category: "dish",
       title: dict.dishes,
+      id: "dishes",
       band: { image: foodPhoto, alt: dict.photoAlt.foodBanner },
     },
-    { category: "burger", title: dict.burgers },
-    { category: "pizza", title: dict.pizza },
-    { category: "salad", title: dict.salads },
-    { category: "kids", title: dict.kidsMenu },
-    { category: "sweet", title: dict.sweets },
+    { category: "burger", title: dict.burgers, id: "burgers" },
+    { category: "pizza", title: dict.pizza, id: "pizza" },
+    { category: "kids", title: dict.kidsMenu, id: "kids" },
+    { category: "sweet", title: dict.sweets, id: "sweets" },
     {
       category: "wine",
       title: dict.wine,
+      id: "wine",
       intro: dict.wineIntro,
       note: dict.wineNote,
       band: { image: winePhoto, alt: dict.photoAlt.wineBanner },
     },
   ];
   const currencyFormatter = createCurrencyFormatter(locale);
+  // Same rule as MenuSection: a category with neither dishes nor intro is not
+  // rendered, so it gets no link either.
+  const navLinks = sections
+    .filter(
+      ({ category, intro }) =>
+        intro || menu.some((item) => item.category === category),
+    )
+    .map(({ id, title }) => ({ id: id!, title }));
 
   return (
-    <main>
+    <main className="bg-surface-muted">
       <PageHero
         image={tablePhoto}
         alt={dict.photoAlt.menuHeader}
         title={dict.menu}
       />
-      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-        <div className="mb-8 text-sm">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {Object.entries(dietaryIcons).map(([flag, icon]) => (
-              <li key={flag} className="flex items-center gap-2">
-                <Image
-                  src={icon}
-                  alt=""
-                  width={20}
-                  height={20}
-                  className="size-5"
+      <MenuNav label={dict.menuCategories} links={navLinks} />
+      <div className="mx-auto w-full max-w-3xl px-4 pb-8 sm:px-6">
+        {/* The page scrolls, not the card, so anchor links and keyboard
+            scrolling work normally. */}
+        <div className="my-8 bg-surface shadow-lg md:my-12">
+          <div className="px-4 pt-8 sm:px-8">
+            <div className="mb-8 text-sm">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {Object.entries(dietaryIcons).map(([flag, icon]) => (
+                  <li key={flag} className="flex items-center gap-2">
+                    <Image
+                      src={icon}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="size-5"
+                    />
+                    {dict.dietary[flag as Dietary]}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2">{dict.askAboutAllergens}</p>
+            </div>
+            {sections.map(({ category, title, id, band, intro, note }) => (
+              <Reveal key={category}>
+                <MenuSection
+                  id={id}
+                  band={band}
+                  intro={intro}
+                  note={note}
+                  title={title}
+                  items={menu.filter((item) => item.category === category)}
+                  locale={locale}
+                  currencyFormatter={currencyFormatter}
+                  dietaryLabels={dict.dietary}
                 />
-                {dict.dietary[flag as Dietary]}
-              </li>
+              </Reveal>
             ))}
-          </ul>
-          <p className="mt-2">{dict.askAboutAllergens}</p>
+          </div>
         </div>
-        {sections.map(({ category, title, id, band, intro, note }) => (
-          <MenuSection
-            key={category}
-            id={id}
-            band={band}
-            intro={intro}
-            note={note}
-            title={title}
-            items={menu.filter((item) => item.category === category)}
-            locale={locale}
-            currencyFormatter={currencyFormatter}
-            dietaryLabels={dict.dietary}
-          />
-        ))}
       </div>
     </main>
   );

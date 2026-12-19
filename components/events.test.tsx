@@ -1,13 +1,32 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import eventsData from "@/data/events.json";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
+import type { Event } from "@/types/event";
 import Events from "./events";
 
-// The data has one event on 2026-10-31 and one on 2026-12-25.
-const halloween = eventsData[0]!;
-const christmas = eventsData[1]!;
+// Fixture events instead of the real data/events.json, so adding or removing
+// an event there can't break these tests. vi.mock is hoisted above the
+// imports, so the fixture it uses must be hoisted with vi.hoisted too.
+const { halloween, christmas } = vi.hoisted(() => ({
+  halloween: {
+    id: "halloween",
+    title: { en: "Halloween Party", el: "Πάρτι Halloween" },
+    text: { en: "A Halloween party.", el: "Ένα πάρτι Halloween." },
+    date: "2026-10-31",
+  } satisfies Event,
+  christmas: {
+    id: "christmas",
+    title: { en: "Christmas Celebration", el: "Χριστουγεννιάτικη γιορτή" },
+    text: {
+      en: "A Christmas celebration.",
+      el: "Μια χριστουγεννιάτικη γιορτή.",
+    },
+    date: "2026-12-25",
+  } satisfies Event,
+}));
+
+vi.mock("@/data/events.json", () => ({ default: [halloween, christmas] }));
 
 async function renderEvents(today: string, locale: Locale = "en") {
   vi.setSystemTime(new Date(`${today}T12:00:00Z`));
