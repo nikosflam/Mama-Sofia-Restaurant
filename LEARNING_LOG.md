@@ -273,3 +273,4 @@
 2026-12-19 — `position: sticky` stays inside its parent; `scroll-margin-top` keeps anchor targets clear of a sticky bar — `app/[locale]/menu/page.tsx`
 2026-12-19 — IntersectionObserver `rootMargin` to track the section in view — `components/menu-nav.tsx`
 2026-12-19 — `scrollIntoView({ inline: "center", block: "nearest" })` scrolls only the bar sideways, not the page — `components/menu-nav.tsx`
+2026-12-19 — Underline growing from the left with an `after:` pseudo-element, `origin-left` and `scale-x`; reusing `Reveal` on more pages — `components/header.tsx`, contact/menu/privacy pages

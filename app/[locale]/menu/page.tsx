@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import MenuNav from "@/components/menu-nav";
 import PageHero from "@/components/page-hero";
+import Reveal from "@/components/reveal";
 import menuData from "@/data/menu.json";
 import { createCurrencyFormatter } from "@/lib/currency";
 import { getDictionary, hasLocale, type Locale } from "@/lib/dictionaries";
@@ -219,18 +220,19 @@ export default async function Page({
               <p className="mt-2">{dict.askAboutAllergens}</p>
             </div>
             {sections.map(({ category, title, id, band, intro, note }) => (
-              <MenuSection
-                key={category}
-                id={id}
-                band={band}
-                intro={intro}
-                note={note}
-                title={title}
-                items={menu.filter((item) => item.category === category)}
-                locale={locale}
-                currencyFormatter={currencyFormatter}
-                dietaryLabels={dict.dietary}
-              />
+              <Reveal key={category}>
+                <MenuSection
+                  id={id}
+                  band={band}
+                  intro={intro}
+                  note={note}
+                  title={title}
+                  items={menu.filter((item) => item.category === category)}
+                  locale={locale}
+                  currencyFormatter={currencyFormatter}
+                  dietaryLabels={dict.dietary}
+                />
+              </Reveal>
             ))}
           </div>
         </div>
