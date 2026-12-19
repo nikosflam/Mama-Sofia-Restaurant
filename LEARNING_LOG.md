@@ -278,3 +278,4 @@
 2026-12-19 — `ring-offset-<colour>` must match the background behind the control, or the offset shows as a halo — `components/menu-preview.tsx`
 2026-12-19 — Eyebrow label: a small uppercase, letter-spaced `<p>` above the `<h2>`, kept out of the heading so the heading text (and its accessible name) stays "Our story" — `components/our-story-teaser.tsx`
 2026-12-19 — Working out `sizes` for a 1fr/1fr grid: (container − padding − gap) / 2 = (1024 − 48 − 48) / 2 = 464px when full, `calc(50vw - 3rem)` below that — `components/our-story-teaser.tsx`
+2026-12-19 — Slides stacked in one grid cell (`col-start-1 row-start-1`, hidden ones `invisible`) all take the height of the tallest, so one long slide stretches every short one — `components/reviews-carousel.tsx`
