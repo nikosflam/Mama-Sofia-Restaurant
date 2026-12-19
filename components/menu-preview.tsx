@@ -25,7 +25,7 @@ export default function MenuPreview({ locale, dictionary }: MenuPreviewProps) {
   const currencyFormatter = createCurrencyFormatter(locale);
 
   return (
-    <section id="menu-preview" className="bg-surface-alt py-12 md:py-16">
+    <section id="menu-preview" className="bg-surface-muted py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <header className="mb-8 text-center sm:mb-10">
           <h2 className="font-heading text-3xl sm:text-4xl">
@@ -62,7 +62,7 @@ export default function MenuPreview({ locale, dictionary }: MenuPreviewProps) {
         <div className="mt-8 text-center">
           <Link
             href={`/${locale}/menu`}
-            className="inline-flex rounded-sm bg-accent px-5 py-3 font-semibold text-on-dark hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="inline-flex rounded-sm bg-accent px-5 py-3 font-semibold text-on-dark hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-muted"
           >
             {dictionary.menuPreviewCta}
           </Link>

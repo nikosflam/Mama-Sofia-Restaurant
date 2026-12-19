@@ -274,3 +274,7 @@
 2026-12-19 — IntersectionObserver `rootMargin` to track the section in view — `components/menu-nav.tsx`
 2026-12-19 — `scrollIntoView({ inline: "center", block: "nearest" })` scrolls only the bar sideways, not the page — `components/menu-nav.tsx`
 2026-12-19 — Underline growing from the left with an `after:` pseudo-element, `origin-left` and `scale-x`; reusing `Reveal` on more pages — `components/header.tsx`, contact/menu/privacy pages
+2026-12-19 — Two role tokens with the same value (`surface` and `surface-alt` both `#ffffff`) make an alternation in the code invisible on screen; change the class per section, not the shared token — `components/events.tsx`, `components/menu-preview.tsx`
+2026-12-19 — `ring-offset-<colour>` must match the background behind the control, or the offset shows as a halo — `components/menu-preview.tsx`
+2026-12-19 — Eyebrow label: a small uppercase, letter-spaced `<p>` above the `<h2>`, kept out of the heading so the heading text (and its accessible name) stays "Our story" — `components/our-story-teaser.tsx`
+2026-12-19 — Working out `sizes` for a 1fr/1fr grid: (container − padding − gap) / 2 = (1024 − 48 − 48) / 2 = 464px when full, `calc(50vw - 3rem)` below that — `components/our-story-teaser.tsx`

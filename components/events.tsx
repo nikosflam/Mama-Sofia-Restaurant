@@ -125,7 +125,7 @@ export default function Events({
   });
 
   return (
-    <section id="events" className="bg-surface-alt py-12 md:py-16">
+    <section id="events" className="bg-surface-muted py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <h2 className="mb-8 text-center font-heading text-3xl sm:text-4xl">
           {title}
