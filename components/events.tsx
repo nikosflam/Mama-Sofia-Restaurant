@@ -56,7 +56,7 @@ function EventCard({
   return (
     <li
       className={`rounded-sm border border-ink-muted/20 bg-surface p-6 ${
-        past ? "text-ink-muted" : "text-ink"
+        past ? "text-ink-muted" : "border-t-4 border-t-accent text-ink"
       } ${centered ? "md:col-span-2 md:mx-auto md:w-full md:max-w-xl" : ""}`}
     >
       <div className={`grid gap-6 ${event.photo ? "md:grid-cols-3" : ""}`}>
@@ -83,7 +83,10 @@ function EventCard({
               </span>
             )}
           </div>
-          <time dateTime={event.date} className="mt-2 block">
+          <time
+            dateTime={event.date}
+            className={`mt-2 block ${past ? "" : "text-accent"}`}
+          >
             {dateFormatter.format(new Date(`${event.date}T00:00:00.000Z`))}
           </time>
           <p className="mt-3">{event.text[locale]}</p>
@@ -127,9 +130,13 @@ export default function Events({
   return (
     <section id="events" className="bg-surface-muted py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <h2 className="mb-8 text-center font-heading text-3xl sm:text-4xl">
+        <h2 className="text-center font-heading text-3xl sm:text-4xl">
           {title}
         </h2>
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-8 mt-4 h-0.5 w-16 bg-accent"
+        />
         <div
           className={
             hasBothLists
