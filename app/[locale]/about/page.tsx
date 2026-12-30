@@ -4,10 +4,11 @@ import Link from "next/link";
 import BrotherTabs from "@/components/brother-tabs";
 import PageHero from "@/components/page-hero";
 import Reveal from "@/components/reveal";
-import { familyStory, familyStoryMore, greekDishesIntro } from "@/data/about";
+import { familyStory, familyStoryMore } from "@/data/about";
 import { getDictionary, hasLocale } from "@/lib/dictionaries";
 import { getLocalizedAlternates } from "@/lib/metadata";
 import brothersCheers from "@/src/assets/images/staff-tasting-beer.jpg";
+import nightTablesPhoto from "@/src/assets/images/taverna-night-tables.jpg";
 import terracePhoto from "@/src/assets/images/taverna-terrace.jpg";
 import { notFound } from "next/navigation";
 
@@ -47,11 +48,11 @@ export default async function Page({
         alt={dict.photoAlt.aboutHeader}
         title={dict.about}
       />
-      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
         <Reveal>
           <section
-            aria-label={dict.ourStory}
-            className="grid gap-8 md:grid-cols-2"
+            aria-labelledby="our-story-heading"
+            className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
           >
             <Image
               src={brothersCheers}
@@ -59,12 +60,21 @@ export default async function Page({
               placeholder="blur"
               loading="eager"
               fetchPriority="high"
-              // From md: half of the 720px column, minus half of the 32px gap.
-              sizes="(min-width: 768px) 344px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
-              className="aspect-[3/4] w-full rounded-sm object-cover"
+              // From lg: half of the 976px row minus half the gap. Below: max-w-md.
+              sizes="(min-width: 1024px) 464px, (min-width: 480px) 448px, calc(100vw - 2rem)"
+              className="mx-auto h-auto w-full max-w-md rounded-sm lg:max-w-none"
             />
-            <div>
-              <div className="space-y-4 text-lg leading-relaxed">
+            <div className="text-center">
+              <h2
+                id="our-story-heading"
+                className="font-heading text-3xl sm:text-4xl"
+              >
+                {dict.ourStory}
+              </h2>
+              <p className="mt-3 text-xl uppercase tracking-wide text-accent">
+                {dict.ourStoryEyebrow}
+              </p>
+              <div className="mt-6 space-y-4 leading-relaxed">
                 {familyStory[locale].map((paragraph, index) => (
                   <p key={`family-story-${index}`}>{paragraph}</p>
                 ))}
@@ -76,34 +86,47 @@ export default async function Page({
           </section>
         </Reveal>
         <Reveal>
-          <section className="mt-12">
+          <section className="mt-16">
             <h2 className="mb-6 text-center font-heading text-2xl sm:text-3xl">
-              {dict.meetTheFamily}
+              {dict.meetTheBrothers}
             </h2>
             <BrotherTabs locale={locale} label={dict.chooseBrother} />
           </section>
         </Reveal>
+      </div>
+      <section className="relative bg-dark py-24 text-center text-on-dark sm:py-32">
+        <Image
+          src={nightTablesPhoto}
+          alt=""
+          placeholder="blur"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-dark/70" />
         <Reveal>
-          <section className="mt-12">
-            <h2 className="mb-6 text-center font-heading text-2xl sm:text-3xl">
-              {dict.greekDishes}
+          <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+            <h2 className="mb-4 text-balance font-heading text-3xl sm:text-4xl">
+              {dict.aboutCtaTitle}
             </h2>
-            <div className="space-y-4 text-lg leading-relaxed">
-              {greekDishesIntro[locale].map((paragraph, index) => (
-                <p key={`greek-dishes-intro-${index}`}>{paragraph}</p>
-              ))}
-            </div>
-            <div className="mt-8 text-center">
+            <p className="mb-8 text-balance text-lg">{dict.aboutCtaText}</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                href={`/${locale}/reservations`}
+                className="rounded-sm bg-accent px-5 py-3 font-semibold text-on-dark hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-dark focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
+              >
+                {dict.bookTable}
+              </Link>
               <Link
                 href={`/${locale}/menu`}
-                className="inline-flex rounded-sm bg-accent px-5 py-3 font-semibold text-on-dark hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                className="rounded-sm border border-on-dark px-5 py-3 font-semibold text-on-dark hover:bg-on-dark/10 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-dark focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
               >
-                {dict.menuPreviewCta}
+                {dict.heroCta}
               </Link>
             </div>
-          </section>
+          </div>
         </Reveal>
-      </div>
+      </section>
     </main>
   );
 }

@@ -96,14 +96,3 @@ export const ourStoryTeaser = {
   en: "Mama Sofia has been part of Rhodes Old Town since 1967. Today brothers Dimitris and Sotiris carry the family table forward: drinks and craft beer from one, Greek plates from the other.",
   el: "Η Μαμά Σοφία είναι κομμάτι της Παλιάς Πόλης της Ρόδου από το 1967. Σήμερα τα αδέλφια Δημήτρης και Σωτήρης συνεχίζουν το οικογενειακό τραπέζι: ο ένας με ποτά και craft μπύρες, ο άλλος με ελληνικά πιάτα.",
 } satisfies LocalizedText;
-
-export const greekDishesIntro = {
-  en: [
-    "Alongside our beers and drinks, our kitchen serves Greek dishes made the way we grew up eating them.",
-    "Have a look at the menu and find something to share at the table.",
-  ],
-  el: [
-    "Δίπλα στις μπύρες και τα ποτά μας, η κουζίνα μας σερβίρει ελληνικά πιάτα, όπως τα μάθαμε στο τραπέζι της οικογένειας.",
-    "Δείτε το μενού και διαλέξτε κάτι για να μοιραστείτε στο τραπέζι.",
-  ],
-} satisfies LocalizedParagraphs;
