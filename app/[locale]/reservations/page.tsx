@@ -145,6 +145,9 @@ export default async function Page({
               className="aspect-[4/3] w-full rounded-sm object-cover"
             />
             <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">
+                {dict.privateEventsEyebrow}
+              </p>
               <h2
                 id="private-events-heading"
                 className="mb-4 font-heading text-3xl sm:text-4xl"
