@@ -88,6 +88,9 @@ export default async function Page({
             </Link>
           </div>
         </div>
+        <p className="absolute bottom-2 right-6 text-xs text-on-dark sm:right-10 lg:bottom-6">
+          {dict.heroImageCaption}
+        </p>
         {/* The wrapper centers the cue; the link animates. Both can't use the
             CSS `translate` property, which the fade-up keyframes also set. */}
         <div className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex">
