@@ -22,6 +22,7 @@ type FooterProps = {
     opensInNewTab: string;
     phone: string;
     privacyTitle: string;
+    reservations: string;
     visitUs: string;
     about: string;
     openingHours: string;
@@ -44,6 +45,7 @@ export default function Footer({ locale, dictionary }: FooterProps) {
     { href: `/${locale}`, label: dictionary.footerHome },
     { href: `/${locale}/about`, label: dictionary.about },
     { href: `/${locale}/menu`, label: dictionary.menu },
+    { href: `/${locale}/reservations`, label: dictionary.reservations },
     { href: `/${locale}/contact`, label: dictionary.contact },
     { href: `/${locale}#visit-us`, label: dictionary.visitUs },
     { href: `/${locale}#events`, label: dictionary.events },

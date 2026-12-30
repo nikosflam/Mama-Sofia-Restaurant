@@ -13,9 +13,7 @@ type HeaderProps = {
   aboutLabel: string;
   menuLabel: string;
   contactLabel: string;
-  bookingUrl: string;
   reservationsLabel: string;
-  opensInNewTabLabel: string;
   chooseLanguageLabel: string;
   openMenu: string;
   closeMenu: string;
@@ -51,9 +49,7 @@ export default function Header({
   aboutLabel,
   menuLabel,
   contactLabel,
-  bookingUrl,
   reservationsLabel,
-  opensInNewTabLabel,
   chooseLanguageLabel,
   openMenu: openMenuLabel,
   closeMenu: closeMenuLabel,
@@ -61,7 +57,7 @@ export default function Header({
   const pathname = usePathname() ?? `/${locale}`;
   const isHome = pathname === `/${locale}`;
   // Pages that start with a PageHero: the header floats over the photo.
-  const hasHero = ["about", "menu", "contact"].some(
+  const hasHero = ["about", "menu", "reservations", "contact"].some(
     (page) => pathname === `/${locale}/${page}`,
   );
   const overPhoto = isHome || hasHero;
@@ -69,7 +65,7 @@ export default function Header({
     { href: `/${locale}`, label: homeLabel },
     { href: `/${locale}/about`, label: aboutLabel },
     { href: `/${locale}/menu`, label: menuLabel },
-    { href: bookingUrl, label: reservationsLabel, newTab: true },
+    { href: `/${locale}/reservations`, label: reservationsLabel },
     { href: `/${locale}/contact`, label: contactLabel },
   ];
   const [open, setOpen] = useState(false);
@@ -244,15 +240,13 @@ export default function Header({
             overPhoto ? "md:gap-x-5 xl:gap-x-8 xl:text-lg" : "md:gap-x-5"
           } md:static md:mt-0 md:w-auto md:max-w-none md:flex-row md:items-center md:gap-y-2 md:overflow-visible md:bg-transparent md:px-0 md:py-0 md:pt-0 md:text-inherit md:shadow-none md:transition-none md:visible md:translate-x-0`}
         >
-          {pageLinks.map(({ href, label, newTab }) => {
+          {pageLinks.map(({ href, label }) => {
             const isCurrent = pathname === href;
 
             return (
               <Link
                 key={href}
                 href={href}
-                target={newTab ? "_blank" : undefined}
-                rel={newTab ? "noopener noreferrer" : undefined}
                 onClick={closeMenu}
                 aria-current={isCurrent ? "page" : undefined}
                 className={getNavLinkClassName(
@@ -267,9 +261,6 @@ export default function Header({
                 )}
               >
                 {label}
-                {newTab && (
-                  <span className="sr-only"> {opensInNewTabLabel}</span>
-                )}
               </Link>
             );
           })}

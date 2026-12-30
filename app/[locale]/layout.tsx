@@ -91,9 +91,7 @@ export default async function RootLayout({
           aboutLabel={dictionary.about}
           menuLabel={dictionary.menu}
           contactLabel={dictionary.contact}
-          bookingUrl={site.bookingUrl[locale]}
           reservationsLabel={dictionary.reservations}
-          opensInNewTabLabel={dictionary.opensInNewTab}
           chooseLanguageLabel={dictionary.chooseLanguage}
           openMenu={dictionary.openMenu}
           closeMenu={dictionary.closeMenu}

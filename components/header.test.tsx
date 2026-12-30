@@ -2,7 +2,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getDictionary } from "@/lib/dictionaries";
-import { site } from "@/lib/site";
 import Header from "./header";
 
 let mockPathname = "/en";
@@ -22,9 +21,7 @@ async function renderHeader() {
       aboutLabel={dict.about}
       menuLabel={dict.menu}
       contactLabel={dict.contact}
-      bookingUrl={site.bookingUrl.en}
       reservationsLabel={dict.reservations}
-      opensInNewTabLabel={dict.opensInNewTab}
       chooseLanguageLabel={dict.chooseLanguage}
       openMenu={dict.openMenu}
       closeMenu={dict.closeMenu}
@@ -56,14 +53,14 @@ describe("Header", () => {
       dict.footerHome,
       dict.about,
       dict.menu,
-      `${dict.reservations} ${dict.opensInNewTab}`,
+      dict.reservations,
       dict.contact,
     ]);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/en",
       "/en/about",
       "/en/menu",
-      site.bookingUrl.en,
+      "/en/reservations",
       "/en/contact",
     ]);
   });
@@ -72,6 +69,7 @@ describe("Header", () => {
     ["/en", 0],
     ["/en/about", 1],
     ["/en/menu", 2],
+    ["/en/reservations", 3],
     ["/en/contact", 4],
   ])("marks only the matching link as current on %s", async (path, index) => {
     mockPathname = path;
@@ -94,7 +92,7 @@ describe("Header", () => {
     }
   });
 
-  it.each(["about", "menu", "contact"])(
+  it.each(["about", "menu", "reservations", "contact"])(
     "floats over the photo on /en/%s with the large uppercase logo, as on Home",
     async (page) => {
       mockPathname = `/en/${page}`;
