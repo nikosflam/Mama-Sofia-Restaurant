@@ -116,7 +116,7 @@ Define success criteria and verify them.
 - For multi-step tasks, state a brief plan:
   1. [Step] → verify: [check]
   2. [Step] → verify: [check]
-- Verify locally before claiming done: `pnpm lint`, `pnpm format:check`, `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm build`.
+- Verify locally before claiming done: `pnpm build`. Hooks in `.claude/hooks/` handle formatting, lint, types and tests.
   Say what you ran and what it showed. Never claim "it works" without checking.
 - Fix a bug by reproducing it first, then making it pass.
 
@@ -143,7 +143,6 @@ explain the impact and propose the fix.
 - Never add dependencies without asking.
 - Never commit or delete files unless he asks.
 - Don't touch `.env*` or secrets. 
-- Never push without my explicit approval in this conversation; ask before every push.
 
 ## Agent skills
 
