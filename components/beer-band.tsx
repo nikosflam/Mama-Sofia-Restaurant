@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import SocialLinks from "@/components/social-links";
 import type { Locale } from "@/lib/dictionaries";
 import craftBeers from "@/src/assets/images/craft-beers-closeup.jpg";
 
@@ -9,6 +10,7 @@ type BeerBandProps = {
     beerBandTitle: string;
     beerBandText: string;
     beerBandCta: string;
+    opensInNewTab: string;
     photoAlt: { beerBand: string };
   };
 };
@@ -31,12 +33,20 @@ export default function BeerBand({ locale, dictionary }: BeerBandProps) {
               {dictionary.beerBandTitle}
             </h2>
             <p className="mb-8">{dictionary.beerBandText}</p>
-            <Link
-              href={`/${locale}/menu#beers`}
-              className="inline-flex rounded-sm bg-accent px-5 py-3 font-semibold text-surface-alt hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
-            >
-              {dictionary.beerBandCta}
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href={`/${locale}/menu#beers`}
+                className="inline-flex rounded-sm bg-accent px-5 py-3 font-semibold text-surface-alt hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
+              >
+                {dictionary.beerBandCta}
+              </Link>
+              <SocialLinks
+                only="untappd"
+                opensInNewTabLabel={dictionary.opensInNewTab}
+                className="[&_a]:bg-accent"
+                linkFocusClassName="focus-visible:ring-on-dark focus-visible:ring-offset-dark"
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { familyStory, familyStoryMore, greekDishesIntro } from "@/data/about";
+import { familyStory, familyStoryMore } from "@/data/about";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import Page, { generateMetadata } from "./page";
 
@@ -31,7 +31,6 @@ describe("About page, Our story", () => {
       render(await Page({ params: Promise.resolve({ locale }) }));
 
       expect(screen.getByRole("region", { name: dict.ourStory })).toBeDefined();
-      expect(screen.queryByRole("heading", { name: dict.ourStory })).toBeNull();
       for (const paragraph of familyStory[locale]) {
         expect(screen.getByText(paragraph)).toBeDefined();
       }
@@ -53,6 +52,7 @@ describe("About page, longer story placeholder", () => {
         (p) => p.textContent,
       );
       expect(paragraphs).toEqual([
+        dict.ourStoryEyebrow,
         ...familyStory[locale],
         ...familyStoryMore[locale],
       ]);
@@ -79,22 +79,18 @@ describe("About page, brothers photo", () => {
   );
 });
 
-describe("About page, Greek dishes", () => {
+describe("About page, call to action", () => {
   it.each(["en", "el"] satisfies Locale[])(
-    "renders the heading, intro and menu link in %s",
+    "links to reservations and the menu in %s",
     async (locale) => {
       const dict = await getDictionary(locale);
 
       render(await Page({ params: Promise.resolve({ locale }) }));
 
-      expect(
-        screen.getByRole("heading", { level: 2, name: dict.greekDishes }),
-      ).toBeDefined();
-      for (const paragraph of greekDishesIntro[locale]) {
-        expect(screen.getByText(paragraph)).toBeDefined();
-      }
-      const link = screen.getByRole("link", { name: dict.menuPreviewCta });
-      expect(link.getAttribute("href")).toBe(`/${locale}/menu`);
+      const bookLink = screen.getByRole("link", { name: dict.bookTable });
+      expect(bookLink.getAttribute("href")).toBe(`/${locale}/reservations`);
+      const menuLink = screen.getByRole("link", { name: dict.heroCta });
+      expect(menuLink.getAttribute("href")).toBe(`/${locale}/menu`);
     },
   );
 });
@@ -125,7 +121,7 @@ describe("About page metadata", () => {
 
 describe("About page, the brothers", () => {
   it.each(["en", "el"] satisfies Locale[])(
-    "puts the brother tabs between Our story and Greek dishes (%s)",
+    "puts the brother tabs between Our story and the call to action (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
 
@@ -135,11 +131,11 @@ describe("About page, the brothers", () => {
         screen
           .getAllByRole("heading", { level: 2 })
           .map((heading) => heading.textContent),
-      ).toEqual([dict.meetTheFamily, dict.greekDishes]);
+      ).toEqual([dict.ourStory, dict.meetTheBrothers, dict.aboutCtaTitle]);
 
       const heading = screen.getByRole("heading", {
         level: 2,
-        name: dict.meetTheFamily,
+        name: dict.meetTheBrothers,
       });
       const tablist = within(heading.closest("section")!).getByRole("tablist", {
         name: dict.chooseBrother,

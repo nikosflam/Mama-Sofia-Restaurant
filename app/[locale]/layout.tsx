@@ -38,8 +38,6 @@ export async function generateMetadata({
     },
     description: dictionary.description,
     openGraph: {
-      title: dictionary.title,
-      description: dictionary.description,
       locale: locale === "el" ? "el_GR" : "en_US",
       siteName: site.name,
       type: "website",
@@ -91,6 +89,7 @@ export default async function RootLayout({
           aboutLabel={dictionary.about}
           menuLabel={dictionary.menu}
           contactLabel={dictionary.contact}
+          reservationsLabel={dictionary.reservations}
           chooseLanguageLabel={dictionary.chooseLanguage}
           openMenu={dictionary.openMenu}
           closeMenu={dictionary.closeMenu}

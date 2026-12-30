@@ -42,18 +42,24 @@ const socialIcons: Record<SocialId, ReactNode> = {
 
 type SocialLinksProps = {
   opensInNewTabLabel: string;
+  only?: SocialId;
   className?: string;
   linkFocusClassName?: string;
 };
 
 export default function SocialLinks({
   opensInNewTabLabel,
+  only,
   className,
   linkFocusClassName = "focus-visible:ring-brand focus-visible:ring-offset-surface-alt",
 }: SocialLinksProps) {
+  const links = only
+    ? site.socialUrls.filter(({ id }) => id === only)
+    : site.socialUrls;
+
   return (
     <ul className={`flex gap-3${className ? ` ${className}` : ""}`}>
-      {site.socialUrls.map(({ id, url }, index) => (
+      {links.map(({ id, url }, index) => (
         <li
           key={id}
           // CSSProperties has no custom properties, so the cast is needed. It is

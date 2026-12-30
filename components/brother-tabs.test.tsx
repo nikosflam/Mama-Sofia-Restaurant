@@ -46,7 +46,7 @@ describe("brother tabs", () => {
     const html = renderToString(<BrotherTabs {...props} />);
 
     for (const brother of brothers) {
-      expect(html).toContain(brother.name);
+      expect(html).toContain(brother.name.en);
       expect(html).toContain(brother.story.en[0]?.replace(/'/g, "&#x27;"));
     }
   });

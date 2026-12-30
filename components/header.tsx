@@ -13,6 +13,7 @@ type HeaderProps = {
   aboutLabel: string;
   menuLabel: string;
   contactLabel: string;
+  reservationsLabel: string;
   chooseLanguageLabel: string;
   openMenu: string;
   closeMenu: string;
@@ -48,6 +49,7 @@ export default function Header({
   aboutLabel,
   menuLabel,
   contactLabel,
+  reservationsLabel,
   chooseLanguageLabel,
   openMenu: openMenuLabel,
   closeMenu: closeMenuLabel,
@@ -55,7 +57,7 @@ export default function Header({
   const pathname = usePathname() ?? `/${locale}`;
   const isHome = pathname === `/${locale}`;
   // Pages that start with a PageHero: the header floats over the photo.
-  const hasHero = ["about", "menu", "contact"].some(
+  const hasHero = ["about", "menu", "reservations", "contact"].some(
     (page) => pathname === `/${locale}/${page}`,
   );
   const overPhoto = isHome || hasHero;
@@ -63,6 +65,7 @@ export default function Header({
     { href: `/${locale}`, label: homeLabel },
     { href: `/${locale}/about`, label: aboutLabel },
     { href: `/${locale}/menu`, label: menuLabel },
+    { href: `/${locale}/reservations`, label: reservationsLabel },
     { href: `/${locale}/contact`, label: contactLabel },
   ];
   const [open, setOpen] = useState(false);
@@ -179,7 +182,7 @@ export default function Header({
             className={getNavLinkClassName(
               overPhoto,
               `font-heading text-xl font-bold tracking-tight ${
-                overPhoto ? "md:-ml-6 md:text-3xl md:uppercase xl:-ml-16" : ""
+                overPhoto ? "xl:-ml-16 xl:text-3xl xl:uppercase" : ""
               }`,
               "focus-visible:ring-accent focus-visible:ring-offset-2",
             )}
@@ -234,7 +237,7 @@ export default function Header({
           className={`fixed inset-y-0 right-0 z-30 flex w-72 max-w-[85vw] flex-col gap-3 overflow-y-auto bg-surface-alt px-6 pb-4 pt-20 text-sm text-ink shadow-xl transition-[transform,translate,visibility] duration-300 motion-reduce:transition-none ${
             open ? "visible translate-x-0" : "invisible translate-x-full"
           } ${
-            overPhoto ? "md:gap-x-8 md:text-lg" : "md:gap-x-5"
+            overPhoto ? "md:gap-x-5 xl:gap-x-8 xl:text-lg" : "md:gap-x-5"
           } md:static md:mt-0 md:w-auto md:max-w-none md:flex-row md:items-center md:gap-y-2 md:overflow-visible md:bg-transparent md:px-0 md:py-0 md:pt-0 md:text-inherit md:shadow-none md:transition-none md:visible md:translate-x-0`}
         >
           {pageLinks.map(({ href, label }) => {
@@ -252,7 +255,7 @@ export default function Header({
                     isCurrent
                       ? "underline decoration-2 underline-offset-8 after:hidden"
                       : ""
-                  } ${overPhoto ? "md:uppercase" : ""}`,
+                  } ${overPhoto ? "xl:uppercase" : ""}`,
                   "focus-visible:ring-brand focus-visible:ring-offset-2",
                   homePanelLinkInteractionClasses,
                 )}

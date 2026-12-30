@@ -7,6 +7,7 @@ import OpeningHoursContent from "@/components/opening-hours-content";
 import PageHero from "@/components/page-hero";
 import Reveal from "@/components/reveal";
 import SocialLinks from "@/components/social-links";
+import { AddressIcon, HoursIcon, PhoneIcon } from "@/components/visit-us";
 import { groupOpeningHours } from "@/lib/hours";
 import { site } from "@/lib/site";
 import wineGlassesPhoto from "@/src/assets/images/wine-glasses.jpg";
@@ -14,7 +15,8 @@ import wineGlassesPhoto from "@/src/assets/images/wine-glasses.jpg";
 const contactCardClasses =
   "rounded-md border border-ink/10 bg-surface-alt p-8 shadow-xl";
 
-const contactCardTitleClasses = "font-heading text-2xl";
+const contactCardTitleClasses =
+  "inline-flex items-center gap-2 font-heading text-2xl";
 
 const contactDetailLinkClasses =
   "rounded-sm underline underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt";
@@ -32,6 +34,7 @@ export async function generateMetadata({
   const dictionary = await getDictionary(locale);
   return {
     title: dictionary.contactTitle,
+    description: dictionary.contactDescription,
     alternates: getLocalizedAlternates(locale, "/contact"),
   };
 }
@@ -58,6 +61,7 @@ export default async function Page({
     phone: dict.phone,
     subject: dict.subject,
     message: dict.message,
+    optional: dict.optional,
     contactFormSubmit: dict.contactFormSubmit,
     contactFormSuccess: dict.contactFormSuccess,
     contactPrivacyNotice: dict.contactPrivacyNotice,
@@ -113,7 +117,10 @@ export default async function Page({
             </h2>
             <dl className="mx-auto grid max-w-5xl gap-8 text-center sm:grid-cols-2 md:grid-cols-3">
               <div className={contactCardClasses}>
-                <dt className={contactCardTitleClasses}>{dict.phone}</dt>
+                <dt className={contactCardTitleClasses}>
+                  <PhoneIcon />
+                  {dict.phone}
+                </dt>
                 <dd className="mt-4">
                   <a
                     href={`tel:${site.phone.e164}`}
@@ -124,7 +131,10 @@ export default async function Page({
                 </dd>
               </div>
               <div className={contactCardClasses}>
-                <dt className={contactCardTitleClasses}>{dict.address}</dt>
+                <dt className={contactCardTitleClasses}>
+                  <AddressIcon />
+                  {dict.address}
+                </dt>
                 <dd className="mt-4">
                   <span className="block">{address}</span>
                   <a
@@ -139,7 +149,10 @@ export default async function Page({
                 </dd>
               </div>
               <div className={contactCardClasses}>
-                <dt className={contactCardTitleClasses}>{dict.openingHours}</dt>
+                <dt className={contactCardTitleClasses}>
+                  <HoursIcon />
+                  {dict.openingHours}
+                </dt>
                 <dd className="mt-4">
                   <OpeningHoursContent
                     summary={hours}

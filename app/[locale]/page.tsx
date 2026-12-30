@@ -12,6 +12,7 @@ import Reviews from "@/components/reviews";
 import SocialLinks from "@/components/social-links";
 import VisitUs from "@/components/visit-us";
 import { getLocalizedAlternates } from "@/lib/metadata";
+import { site } from "@/lib/site";
 import heroImage from "@/public/anessis-hero-front.jpg";
 
 export async function generateMetadata({
@@ -70,20 +71,26 @@ export default async function Page({
             />
           </div>
           <div className="flex flex-wrap gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:300ms]">
+            <a
+              href={site.bookingUrl[locale]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm bg-accent px-5 py-3 font-semibold text-surface-alt hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
+            >
+              {dict.bookTable}
+              <span className="sr-only"> {dict.opensInNewTab}</span>
+            </a>
             <Link
               href={`/${locale}/menu`}
-              className="rounded-sm bg-accent px-5 py-3 font-semibold text-surface-alt hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
+              className="rounded-sm border border-on-dark px-5 py-3 font-semibold text-on-dark hover:bg-on-dark/10 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
             >
               {dict.heroCta}
             </Link>
-            <Link
-              href={`/${locale}/contact`}
-              className="rounded-sm border border-on-dark px-5 py-3 font-semibold text-on-dark hover:bg-on-dark/10 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
-            >
-              {dict.contact}
-            </Link>
           </div>
         </div>
+        <p className="absolute bottom-2 right-6 text-xs text-on-dark sm:right-10 lg:bottom-6">
+          {dict.heroImageCaption}
+        </p>
         {/* The wrapper centers the cue; the link animates. Both can't use the
             CSS `translate` property, which the fade-up keyframes also set. */}
         <div className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex">

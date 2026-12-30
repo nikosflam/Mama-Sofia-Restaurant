@@ -15,6 +15,7 @@ import foodPhoto from "@/src/assets/images/clay-pot-dish.jpg";
 import beerPhoto from "@/src/assets/images/craft-beer-lineup.jpg";
 import cocktailPhoto from "@/src/assets/images/cocktail-peach-pitcher.jpg";
 import tablePhoto from "@/src/assets/images/food-spread-pizza.jpg";
+import draftPhoto from "@/src/assets/images/voreia-beer-taps.jpg";
 import winePhoto from "@/src/assets/images/wine-bottles.jpg";
 import type { Dietary, Dish } from "@/types/menu";
 
@@ -30,8 +31,8 @@ type MenuSectionProps = {
   currencyFormatter: Intl.NumberFormat;
   dietaryLabels: Record<Dietary, string>;
   id?: string;
-  band?: { image: StaticImageData; alt: string };
-  // For a category with copy instead of dishes (wine).
+  band?: { image: StaticImageData; alt: string; position?: string };
+  // Copy above the dishes, or instead of them (wine).
   intro?: string;
   note?: string;
 };
@@ -61,7 +62,7 @@ function MenuSection({
             fill
             sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
             placeholder="blur"
-            className="object-cover"
+            className={`object-cover ${band.position ?? ""}`}
           />
         </div>
       )}
@@ -74,7 +75,7 @@ function MenuSection({
       ></span>
       {intro && <p className="text-sm sm:text-base md:text-lg">{intro}</p>}
       {items.length > 0 && (
-        <ul className="space-y-6">
+        <ul className="mt-6 space-y-6">
           {items.map((item) => (
             <li key={item.id}>
               <div className="flex items-baseline justify-between gap-4">
@@ -95,8 +96,18 @@ function MenuSection({
                     </Fragment>
                   ))}
                 </h3>
-                <p className="shrink-0 text-sm sm:text-base md:text-lg">
-                  {currencyFormatter.format(item.price)}
+                <p className="shrink-0 text-right text-sm sm:text-base md:text-lg">
+                  {item.volume && `${item.volume} `}
+                  {item.maxPrice
+                    ? currencyFormatter.formatRange(item.price, item.maxPrice)
+                    : currencyFormatter.format(item.price)}
+                  {item.large && (
+                    <>
+                      <br />
+                      {item.large.volume}{" "}
+                      {currencyFormatter.format(item.large.price)}
+                    </>
+                  )}
                 </p>
               </div>
               <p className="mt-1 text-sm sm:text-base md:text-lg">
@@ -124,6 +135,7 @@ export async function generateMetadata({
   const dictionary = await getDictionary(locale);
   return {
     title: dictionary.menu,
+    description: dictionary.menuDescription,
     alternates: getLocalizedAlternates(locale, "/menu"),
   };
 }
@@ -147,10 +159,33 @@ export default async function Page({
     category: Dish["category"];
   })[] = [
     {
-      category: "beer",
-      title: dict.beers,
+      category: "draft",
+      title: dict.draftBeers,
       id: "beers",
+      band: {
+        image: draftPhoto,
+        alt: dict.photoAlt.draftBanner,
+        // The strip shows a quarter of this portrait photo: keep the taps in it.
+        position: "object-[50%_33%]",
+      },
+    },
+    {
+      category: "bottle",
+      title: dict.bottledBeers,
+      id: "bottles",
       band: { image: beerPhoto, alt: dict.photoAlt.beerBanner },
+    },
+    {
+      category: "flight",
+      title: dict.beerFlights,
+      id: "beer-flights",
+      intro: dict.beerFlightsIntro,
+      // Same photo as the draft beers, lower down: the tasting board.
+      band: {
+        image: draftPhoto,
+        alt: dict.photoAlt.flightBanner,
+        position: "object-[50%_70%]",
+      },
     },
     {
       category: "drink",

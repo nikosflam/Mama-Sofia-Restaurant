@@ -283,3 +283,17 @@
 2026-12-19 — Visual hierarchy: emphasis by state (accent border and date only on upcoming events) instead of by section colour — `components/events.tsx`
 2026-12-19 — Decorative icons get `aria-hidden="true"` next to a visible text label, so the label is read once and the icon never stands in for it — `components/visit-us.tsx`
 2026-12-19 — Shared SVG attributes in one object spread into each `<svg>`, typed with `satisfies SVGProps<SVGSVGElement>` so a wrong attribute is a type error — `components/visit-us.tsx`
+2026-12-30 — `Link` also accepts external URLs, but client-side navigation and prefetching only work inside the app: a plain `<a>` is enough for a lone external link, `Link` keeps one list of nav items simple — `app/[locale]/page.tsx`, `components/header.tsx`
+2026-12-30 — Responsive breakpoints chosen by the longest language: Greek labels are wider than English, so a layout that fits in English can overflow in Greek — `components/header.tsx`
+2026-12-30 — Contrast belongs to a colour pair, not a colour: `accent` text passes 4.5:1 on `surface-muted` but fails on `dark`, so the same label style can't be reused on every background — `app/[locale]/reservations/page.tsx`
+2026-12-30 — `object-cover` never stretches a photo, it crops it: a tall narrow box forced by the text beside it (`h-full`) zooms in and cuts the sides; `h-auto w-full` keeps the photo's own ratio — `components/brother-tabs.tsx`
+2026-12-30 — `aria-labelledby` pointing at a visible heading instead of a separate `aria-label`, so the region name and the text on screen can't differ — `app/[locale]/about/page.tsx`
+2026-12-30 — A full-width band must sit outside the `max-w-*` container, because a child can't grow past its parent's width without tricks; the band sets the background and an inner `max-w-3xl` div limits the text — `app/[locale]/about/page.tsx`
+2026-12-30 — Decorative images get `alt=""`, not a missing `alt`: empty tells screen readers to skip the image, while a missing one can make them read the file name — `app/[locale]/about/page.tsx`
+2026-12-30 — Typing an optional prop with an existing union (`only?: SocialId`) means a misspelled network name fails the type-check instead of silently showing no link — `components/social-links.tsx`
+2026-12-30 — `Intl.NumberFormat.formatRange` formats two numbers as one range and places the € sign and dash by locale — `app/[locale]/menu/page.tsx`
+2026-12-30 — `<br />` inside one `<p>` keeps two sizes and prices as one text block, so `items-baseline` lines the first one up with the name — `app/[locale]/menu/page.tsx`
+2026-12-30 — `object-position` chooses which part of a photo survives an `object-cover` crop; in `50% 33%` the second value moves the visible strip up or down — `app/[locale]/menu/page.tsx`
+2026-12-30 — A catch-all route (`[...rest]`) that calls `notFound()`: an unmatched URL skips a root layout inside `[locale]`, so without it Next shows its own English 404 — `app/[locale]/[...rest]/page.tsx`
+2026-12-30 — `next/root-params` reads the locale in a Server Component that gets no props, such as `not-found.tsx` — `app/[locale]/not-found.tsx`
+2026-12-30 — Open Graph inheritance: if `openGraph` has no title or description, Next fills them from the page's own `title` and `description`; values set in the layout would repeat on every page — `app/[locale]/layout.tsx`

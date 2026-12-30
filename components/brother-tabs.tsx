@@ -74,7 +74,7 @@ export default function BrotherTabs({ locale, label }: BrotherTabsProps) {
                 : "border-ink-muted/20 bg-surface-alt text-ink hover:border-brand"
             }`}
           >
-            {brother.name}
+            {brother.name[locale]}
           </button>
         ))}
       </div>
@@ -88,7 +88,7 @@ export default function BrotherTabs({ locale, label }: BrotherTabsProps) {
             aria-labelledby={`tab-${brother.id}`}
             tabIndex={selectedId === brother.id ? 0 : undefined}
             inert={selectedId !== brother.id}
-            className={`col-start-1 row-start-1 grid overflow-hidden rounded-sm border border-ink-muted/20 bg-surface-alt transition-opacity duration-300 motion-reduce:transition-none md:min-h-[36rem] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${
+            className={`col-start-1 row-start-1 grid content-start items-center gap-8 transition-opacity duration-300 motion-reduce:transition-none lg:grid-cols-2 lg:content-stretch lg:gap-12 ${
               selectedId === brother.id ? "" : "opacity-0"
             }`}
           >
@@ -97,11 +97,11 @@ export default function BrotherTabs({ locale, label }: BrotherTabsProps) {
               alt={brother.photoAlt[locale]}
               width={1000}
               height={1333}
-              sizes="(min-width: 768px) 288px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
-              className="aspect-[4/5] w-full object-cover object-top md:h-full md:aspect-auto"
+              sizes="(min-width: 1024px) 464px, (min-width: 480px) 448px, calc(100vw - 2rem)"
+              className="mx-auto h-auto w-full max-w-md rounded-sm lg:max-w-none"
             />
-            <div className="p-6 sm:p-8">
-              <h3 className="font-heading text-2xl">{brother.name}</h3>
+            <div>
+              <h3 className="font-heading text-2xl">{brother.name[locale]}</h3>
               <div className="mt-4 space-y-4">
                 {brother.story[locale].map((paragraph, index) => (
                   <p key={`${brother.id}-story-${index}`}>{paragraph}</p>
