@@ -36,7 +36,7 @@ describe("Home page", () => {
     expect(photo.style.backgroundImage).toContain("data:image");
   });
 
-  it("links the hero to the menu and the contact page", async () => {
+  it("links the hero to the menu and the booking page", async () => {
     const dict = await getDictionary("en");
 
     render(await Page({ params: Promise.resolve({ locale: "en" }) }));
@@ -48,8 +48,10 @@ describe("Home page", () => {
       hero.getByRole("link", { name: dict.heroCta }).getAttribute("href"),
     ).toBe("/en/menu");
     expect(
-      hero.getByRole("link", { name: dict.contact }).getAttribute("href"),
-    ).toBe("/en/contact");
+      hero
+        .getByRole("link", { name: new RegExp(dict.bookTable) })
+        .getAttribute("href"),
+    ).toBe(site.bookingUrl.en);
   });
 
   it("gives the hero a scroll cue to the About section", async () => {

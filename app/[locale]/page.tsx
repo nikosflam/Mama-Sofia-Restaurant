@@ -12,6 +12,7 @@ import Reviews from "@/components/reviews";
 import SocialLinks from "@/components/social-links";
 import VisitUs from "@/components/visit-us";
 import { getLocalizedAlternates } from "@/lib/metadata";
+import { site } from "@/lib/site";
 import heroImage from "@/public/anessis-hero-front.jpg";
 
 export async function generateMetadata({
@@ -70,17 +71,20 @@ export default async function Page({
             />
           </div>
           <div className="flex flex-wrap gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:300ms]">
-            <Link
-              href={`/${locale}/menu`}
+            <a
+              href={site.bookingUrl[locale]}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-sm bg-accent px-5 py-3 font-semibold text-surface-alt hover:bg-accent/90 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
             >
-              {dict.heroCta}
-            </Link>
+              {dict.bookTable}
+              <span className="sr-only"> {dict.opensInNewTab}</span>
+            </a>
             <Link
-              href={`/${locale}/contact`}
+              href={`/${locale}/menu`}
               className="rounded-sm border border-on-dark px-5 py-3 font-semibold text-on-dark hover:bg-on-dark/10 transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-alt focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
             >
-              {dict.contact}
+              {dict.heroCta}
             </Link>
           </div>
         </div>

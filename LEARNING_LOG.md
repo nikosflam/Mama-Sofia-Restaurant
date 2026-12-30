@@ -283,3 +283,5 @@
 2026-12-19 — Visual hierarchy: emphasis by state (accent border and date only on upcoming events) instead of by section colour — `components/events.tsx`
 2026-12-19 — Decorative icons get `aria-hidden="true"` next to a visible text label, so the label is read once and the icon never stands in for it — `components/visit-us.tsx`
 2026-12-19 — Shared SVG attributes in one object spread into each `<svg>`, typed with `satisfies SVGProps<SVGSVGElement>` so a wrong attribute is a type error — `components/visit-us.tsx`
+2026-12-30 — `Link` also accepts external URLs, but client-side navigation and prefetching only work inside the app: a plain `<a>` is enough for a lone external link, `Link` keeps one list of nav items simple — `app/[locale]/page.tsx`, `components/header.tsx`
+2026-12-30 — Responsive breakpoints chosen by the longest language: Greek labels are wider than English, so a layout that fits in English can overflow in Greek — `components/header.tsx`

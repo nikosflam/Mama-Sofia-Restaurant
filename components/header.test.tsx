@@ -2,6 +2,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getDictionary } from "@/lib/dictionaries";
+import { site } from "@/lib/site";
 import Header from "./header";
 
 let mockPathname = "/en";
@@ -21,6 +22,9 @@ async function renderHeader() {
       aboutLabel={dict.about}
       menuLabel={dict.menu}
       contactLabel={dict.contact}
+      bookingUrl={site.bookingUrl.en}
+      reservationsLabel={dict.reservations}
+      opensInNewTabLabel={dict.opensInNewTab}
       chooseLanguageLabel={dict.chooseLanguage}
       openMenu={dict.openMenu}
       closeMenu={dict.closeMenu}
@@ -44,7 +48,7 @@ describe("Header", () => {
     mockPathname = "/en";
   });
 
-  it("lists Home, About, Menu and Contact in order", async () => {
+  it("lists Home, About, Menu, Reservations and Contact in order", async () => {
     const dict = await renderHeader();
     const links = getPageLinks(dict);
 
@@ -52,12 +56,14 @@ describe("Header", () => {
       dict.footerHome,
       dict.about,
       dict.menu,
+      `${dict.reservations} ${dict.opensInNewTab}`,
       dict.contact,
     ]);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/en",
       "/en/about",
       "/en/menu",
+      site.bookingUrl.en,
       "/en/contact",
     ]);
   });
@@ -66,7 +72,7 @@ describe("Header", () => {
     ["/en", 0],
     ["/en/about", 1],
     ["/en/menu", 2],
-    ["/en/contact", 3],
+    ["/en/contact", 4],
   ])("marks only the matching link as current on %s", async (path, index) => {
     mockPathname = path;
     const dict = await renderHeader();
@@ -100,8 +106,8 @@ describe("Header", () => {
       const logo = within(
         screen.getByRole("navigation", { name: dict.mainNavigation }),
       ).getAllByRole("link")[0]!;
-      expect(logo.className).toContain("md:uppercase");
-      expect(logo.className).toContain("md:-ml-6");
+      expect(logo.className).toContain("xl:uppercase");
+      expect(logo.className).toContain("xl:-ml-16");
     },
   );
 

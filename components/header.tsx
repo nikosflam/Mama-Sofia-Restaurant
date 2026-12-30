@@ -13,6 +13,9 @@ type HeaderProps = {
   aboutLabel: string;
   menuLabel: string;
   contactLabel: string;
+  bookingUrl: string;
+  reservationsLabel: string;
+  opensInNewTabLabel: string;
   chooseLanguageLabel: string;
   openMenu: string;
   closeMenu: string;
@@ -48,6 +51,9 @@ export default function Header({
   aboutLabel,
   menuLabel,
   contactLabel,
+  bookingUrl,
+  reservationsLabel,
+  opensInNewTabLabel,
   chooseLanguageLabel,
   openMenu: openMenuLabel,
   closeMenu: closeMenuLabel,
@@ -63,6 +69,7 @@ export default function Header({
     { href: `/${locale}`, label: homeLabel },
     { href: `/${locale}/about`, label: aboutLabel },
     { href: `/${locale}/menu`, label: menuLabel },
+    { href: bookingUrl, label: reservationsLabel, newTab: true },
     { href: `/${locale}/contact`, label: contactLabel },
   ];
   const [open, setOpen] = useState(false);
@@ -179,7 +186,7 @@ export default function Header({
             className={getNavLinkClassName(
               overPhoto,
               `font-heading text-xl font-bold tracking-tight ${
-                overPhoto ? "md:-ml-6 md:text-3xl md:uppercase xl:-ml-16" : ""
+                overPhoto ? "xl:-ml-16 xl:text-3xl xl:uppercase" : ""
               }`,
               "focus-visible:ring-accent focus-visible:ring-offset-2",
             )}
@@ -234,16 +241,18 @@ export default function Header({
           className={`fixed inset-y-0 right-0 z-30 flex w-72 max-w-[85vw] flex-col gap-3 overflow-y-auto bg-surface-alt px-6 pb-4 pt-20 text-sm text-ink shadow-xl transition-[transform,translate,visibility] duration-300 motion-reduce:transition-none ${
             open ? "visible translate-x-0" : "invisible translate-x-full"
           } ${
-            overPhoto ? "md:gap-x-8 md:text-lg" : "md:gap-x-5"
+            overPhoto ? "md:gap-x-5 xl:gap-x-8 xl:text-lg" : "md:gap-x-5"
           } md:static md:mt-0 md:w-auto md:max-w-none md:flex-row md:items-center md:gap-y-2 md:overflow-visible md:bg-transparent md:px-0 md:py-0 md:pt-0 md:text-inherit md:shadow-none md:transition-none md:visible md:translate-x-0`}
         >
-          {pageLinks.map(({ href, label }) => {
+          {pageLinks.map(({ href, label, newTab }) => {
             const isCurrent = pathname === href;
 
             return (
               <Link
                 key={href}
                 href={href}
+                target={newTab ? "_blank" : undefined}
+                rel={newTab ? "noopener noreferrer" : undefined}
                 onClick={closeMenu}
                 aria-current={isCurrent ? "page" : undefined}
                 className={getNavLinkClassName(
@@ -252,12 +261,15 @@ export default function Header({
                     isCurrent
                       ? "underline decoration-2 underline-offset-8 after:hidden"
                       : ""
-                  } ${overPhoto ? "md:uppercase" : ""}`,
+                  } ${overPhoto ? "xl:uppercase" : ""}`,
                   "focus-visible:ring-brand focus-visible:ring-offset-2",
                   homePanelLinkInteractionClasses,
                 )}
               >
                 {label}
+                {newTab && (
+                  <span className="sr-only"> {opensInNewTabLabel}</span>
+                )}
               </Link>
             );
           })}
