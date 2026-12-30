@@ -290,3 +290,4 @@
 2026-12-30 — `aria-labelledby` pointing at a visible heading instead of a separate `aria-label`, so the region name and the text on screen can't differ — `app/[locale]/about/page.tsx`
 2026-12-30 — A full-width band must sit outside the `max-w-*` container, because a child can't grow past its parent's width without tricks; the band sets the background and an inner `max-w-3xl` div limits the text — `app/[locale]/about/page.tsx`
 2026-12-30 — Decorative images get `alt=""`, not a missing `alt`: empty tells screen readers to skip the image, while a missing one can make them read the file name — `app/[locale]/about/page.tsx`
+2026-12-30 — Typing an optional prop with an existing union (`only?: SocialId`) means a misspelled network name fails the type-check instead of silently showing no link — `components/social-links.tsx`
