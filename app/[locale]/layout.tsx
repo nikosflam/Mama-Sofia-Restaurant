@@ -38,8 +38,6 @@ export async function generateMetadata({
     },
     description: dictionary.description,
     openGraph: {
-      title: dictionary.title,
-      description: dictionary.description,
       locale: locale === "el" ? "el_GR" : "en_US",
       siteName: site.name,
       type: "website",

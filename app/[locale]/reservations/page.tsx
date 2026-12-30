@@ -32,6 +32,7 @@ export async function generateMetadata({
   const dictionary = await getDictionary(locale);
   return {
     title: dictionary.reservationsTitle,
+    description: dictionary.reservationsDescription,
     alternates: getLocalizedAlternates(locale, "/reservations"),
   };
 }

@@ -34,6 +34,7 @@ export async function generateMetadata({
   const dictionary = await getDictionary(locale);
   return {
     title: dictionary.contactTitle,
+    description: dictionary.contactDescription,
     alternates: getLocalizedAlternates(locale, "/contact"),
   };
 }
@@ -60,6 +61,7 @@ export default async function Page({
     phone: dict.phone,
     subject: dict.subject,
     message: dict.message,
+    optional: dict.optional,
     contactFormSubmit: dict.contactFormSubmit,
     contactFormSuccess: dict.contactFormSuccess,
     contactPrivacyNotice: dict.contactPrivacyNotice,

@@ -1,6 +1,12 @@
 {
   "title": "Mama Sofia Anessis",
-  "description": "Drinks by Mama Sofia Anessis",
+  "description": "Greek and Mediterranean food, craft beer and cocktails in Rhodes Old Town. A family restaurant since 1967.",
+  "menuDescription": "The Mama Sofia Anessis menu with prices: Greek dishes, salads, burgers, craft beer and cocktails.",
+  "reservationsDescription": "Book a table online at Mama Sofia Anessis in Rhodes Old Town, or call us.",
+  "contactDescription": "Phone, address and opening hours of Mama Sofia Anessis in Rhodes Old Town, and a form to send us a message.",
+  "notFoundTitle": "Page not found",
+  "notFoundText": "This page doesn't exist or has been moved.",
+  "notFoundCta": "Back to the home page",
   "mainNavigation": "Main navigation",
   "footerNavigation": "Footer navigation",
   "footerSitemap": "Sitemap",
@@ -45,6 +51,7 @@
   "email": "Email",
   "subject": "Subject",
   "message": "Message",
+  "optional": "(optional)",
   "contactFormTitle": "Send us a message",
   "contactFormSuccess": "Thank you! Your message was sent.",
   "contactErrors": {

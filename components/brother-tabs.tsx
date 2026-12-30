@@ -74,7 +74,7 @@ export default function BrotherTabs({ locale, label }: BrotherTabsProps) {
                 : "border-ink-muted/20 bg-surface-alt text-ink hover:border-brand"
             }`}
           >
-            {brother.name}
+            {brother.name[locale]}
           </button>
         ))}
       </div>
@@ -101,7 +101,7 @@ export default function BrotherTabs({ locale, label }: BrotherTabsProps) {
               className="mx-auto h-auto w-full max-w-md rounded-sm lg:max-w-none"
             />
             <div>
-              <h3 className="font-heading text-2xl">{brother.name}</h3>
+              <h3 className="font-heading text-2xl">{brother.name[locale]}</h3>
               <div className="mt-4 space-y-4">
                 {brother.story[locale].map((paragraph, index) => (
                   <p key={`${brother.id}-story-${index}`}>{paragraph}</p>

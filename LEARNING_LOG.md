@@ -294,3 +294,6 @@
 2026-12-30 — `Intl.NumberFormat.formatRange` formats two numbers as one range and places the € sign and dash by locale — `app/[locale]/menu/page.tsx`
 2026-12-30 — `<br />` inside one `<p>` keeps two sizes and prices as one text block, so `items-baseline` lines the first one up with the name — `app/[locale]/menu/page.tsx`
 2026-12-30 — `object-position` chooses which part of a photo survives an `object-cover` crop; in `50% 33%` the second value moves the visible strip up or down — `app/[locale]/menu/page.tsx`
+2026-12-30 — A catch-all route (`[...rest]`) that calls `notFound()`: an unmatched URL skips a root layout inside `[locale]`, so without it Next shows its own English 404 — `app/[locale]/[...rest]/page.tsx`
+2026-12-30 — `next/root-params` reads the locale in a Server Component that gets no props, such as `not-found.tsx` — `app/[locale]/not-found.tsx`
+2026-12-30 — Open Graph inheritance: if `openGraph` has no title or description, Next fills them from the page's own `title` and `description`; values set in the layout would repeat on every page — `app/[locale]/layout.tsx`

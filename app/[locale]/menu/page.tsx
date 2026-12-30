@@ -135,6 +135,7 @@ export async function generateMetadata({
   const dictionary = await getDictionary(locale);
   return {
     title: dictionary.menu,
+    description: dictionary.menuDescription,
     alternates: getLocalizedAlternates(locale, "/menu"),
   };
 }

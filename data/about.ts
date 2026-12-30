@@ -4,7 +4,7 @@ export type BrotherId = "dimitris" | "sotiris";
 
 type Brother = {
   id: BrotherId;
-  name: string;
+  name: LocalizedText;
   photo: string;
   photoAlt: LocalizedText;
   story: LocalizedParagraphs;
@@ -18,7 +18,7 @@ type LocalizedParagraphs = {
 export const brothers = [
   {
     id: "dimitris",
-    name: "Dimitris",
+    name: { en: "Dimitris", el: "Δημήτρης" },
     photo: "/dimitris.jpg",
     photoAlt: {
       en: "Dimitris in a cap and teal apron, holding a beer can and pointing toward it.",
@@ -43,7 +43,7 @@ export const brothers = [
   },
   {
     id: "sotiris",
-    name: "Sotiris",
+    name: { en: "Sotiris", el: "Σωτήρης" },
     photo: "/sotiris.jpg",
     photoAlt: {
       en: "Sotiris wearing glasses, a pink shirt and a patterned apron, holding two beer cans.",
@@ -74,7 +74,7 @@ export const familyStory: LocalizedParagraphs = {
     "Together, they shape a welcoming experience that reflects both their roots and their own ideas.",
   ],
   el: [
-    "Το Mama Sofia ενώνει τις κοινές οικογενειακές τους ρίζες στη φιλοξενία με τις ξεχωριστές τους δημιουργικές αναζητήσεις: την περιέργεια του Δημήτρη για τα ποτά και τη δημιουργικότητα του Σωτήρη στο φαγητό, την τέχνη και τον σχεδιασμό.",
+    "Το Mama Sofia ενώνει τις κοινές οικογενειακές ρίζες των δύο αδελφών στη φιλοξενία με τις ξεχωριστές δημιουργικές τους αναζητήσεις: την περιέργεια του Δημήτρη για τα ποτά και τη δημιουργικότητα του Σωτήρη στο φαγητό, την τέχνη και τον σχεδιασμό.",
     "Μαζί διαμορφώνουν μια φιλόξενη εμπειρία που αντανακλά τόσο τις ρίζες τους όσο και τις δικές τους ιδέες.",
   ],
 };

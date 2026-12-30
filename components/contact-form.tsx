@@ -16,6 +16,7 @@ type ContactFormProps = {
     phone: string;
     subject: string;
     message: string;
+    optional: string;
     contactFormSubmit: string;
     contactFormSuccess: string;
     contactPrivacyNotice: string;
@@ -162,7 +163,10 @@ export default function ContactForm({
       </div>
       <div>
         <label htmlFor="contact-phone" className="mb-1 block font-medium">
-          {dictionary.phone}
+          {dictionary.phone}{" "}
+          <span className="font-normal text-ink-muted">
+            {dictionary.optional}
+          </span>
         </label>
         <input
           id="contact-phone"
@@ -176,7 +180,10 @@ export default function ContactForm({
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="contact-subject" className="mb-1 block font-medium">
-          {dictionary.subject}
+          {dictionary.subject}{" "}
+          <span className="font-normal text-ink-muted">
+            {dictionary.optional}
+          </span>
         </label>
         <input
           id="contact-subject"
