@@ -1,58 +1,722 @@
 [
   {
-    "id": "4",
+    "id": "38",
     "name": {
-      "en": "Mythos",
-      "el": "Mythos"
+      "en": "Beerókouto Slushy Homebrew",
+      "el": "Beerókouto Slushy Homebrew"
     },
     "description": {
-      "en": "A refreshing Greek lager.",
-      "el": "Μια δροσιστική ελληνική lager."
+      "en": "Fruited sour, 5% ABV. Beerokouto.",
+      "el": "Fruited sour, 5% ABV. Beerokouto."
     },
-    "price": 5.5,
-    "category": "beer",
+    "price": 7,
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 8.9
+    },
+    "category": "draft",
     "allergens": []
   },
   {
-    "id": "5",
+    "id": "39",
     "name": {
-      "en": "Fix Hellas",
-      "el": "Fix Hellas"
+      "en": "Marmita Bohemian Lager",
+      "el": "Marmita Bohemian Lager"
     },
     "description": {
-      "en": "A classic Greek lager with a crisp, clean finish.",
-      "el": "Μια κλασική ελληνική lager με καθαρή, τραγανή επίγευση."
+      "en": "Czech pale lager, 4.7% ABV. Kavala's Microbrewery.",
+      "el": "Czech pale lager, 4,7% ABV. Kavala's Microbrewery."
     },
-    "price": 5,
-    "category": "beer",
+    "price": 4.5,
+    "volume": "330ml",
+    "large": {
+      "volume": "500ml",
+      "price": 5.5
+    },
+    "category": "draft",
     "allergens": []
   },
   {
-    "id": "6",
+    "id": "40",
     "name": {
-      "en": "Alfa",
-      "el": "Alfa"
+      "en": "NEIPA Happy Brewers",
+      "el": "NEIPA Happy Brewers"
     },
     "description": {
-      "en": "A smooth, golden Greek lager.",
-      "el": "Μια απαλή, χρυσαφένια ελληνική lager."
+      "en": "New England IPA, 5.9% ABV. Siris Microbrewery.",
+      "el": "New England IPA, 5,9% ABV. Siris Microbrewery."
     },
-    "price": 5,
-    "category": "beer",
+    "price": 7.1,
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 9.7
+    },
+    "category": "draft",
     "allergens": []
   },
   {
-    "id": "7",
+    "id": "41",
     "name": {
-      "en": "Nissos Pilsner",
-      "el": "Nissos Pilsner"
+      "en": "Hopluminati",
+      "el": "Hopluminati"
     },
     "description": {
-      "en": "An unfiltered craft pilsner brewed on the island of Tinos.",
-      "el": "Μια αφιλτράριστη craft pilsner από την Τήνο."
+      "en": "Triple IPA, 10% ABV. Dark Crops Brewery.",
+      "el": "Triple IPA, 10% ABV. Dark Crops Brewery."
+    },
+    "price": 9.5,
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 11
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "42",
+    "name": {
+      "en": "Wit Voreia",
+      "el": "Wit Voreia"
+    },
+    "description": {
+      "en": "Witbier, 6% ABV. Siris Microbrewery.",
+      "el": "Witbier, 6% ABV. Siris Microbrewery."
+    },
+    "price": 6.1,
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 7.9
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "43",
+    "name": {
+      "en": "Freezing Moon",
+      "el": "Freezing Moon"
+    },
+    "description": {
+      "en": "Imperial stout, 10% ABV. Dark Crops Brewery.",
+      "el": "Imperial stout, 10% ABV. Dark Crops Brewery."
+    },
+    "price": 8,
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 9.9
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "44",
+    "name": {
+      "en": "Thria",
+      "el": "Thria"
+    },
+    "description": {
+      "en": "Imperial IPA, 7.5% ABV. 33 Brewing Company.",
+      "el": "Imperial IPA, 7,5% ABV. 33 Brewing Company."
+    },
+    "price": 7.5,
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 9.9
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "45",
+    "name": {
+      "en": "Candivore",
+      "el": "Candivore"
+    },
+    "description": {
+      "en": "Wheat beer, 6.5% ABV. Dark Crops Brewery.",
+      "el": "Μπύρα σίτου, 6,5% ABV. Dark Crops Brewery."
+    },
+    "price": 6.2,
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 8.3
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "46",
+    "name": {
+      "en": "Lager Chrysafenia",
+      "el": "Lager Χρυσαφένια"
+    },
+    "description": {
+      "en": "Lager, 5% ABV. 33 Brewing Company.",
+      "el": "Lager, 5% ABV. 33 Brewing Company."
+    },
+    "price": 3.5,
+    "volume": "330ml",
+    "large": {
+      "volume": "500ml",
+      "price": 4.5
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "47",
+    "name": {
+      "en": "Stout Voreia",
+      "el": "Stout Voreia"
+    },
+    "description": {
+      "en": "Export stout, 6.2% ABV. Siris Microbrewery.",
+      "el": "Export stout, 6,2% ABV. Siris Microbrewery."
+    },
+    "price": 7.1,
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 9.1
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "48",
+    "name": {
+      "en": "IPA Voreia",
+      "el": "IPA Voreia"
+    },
+    "description": {
+      "en": "American IPA, 6% ABV. Siris Microbrewery.",
+      "el": "American IPA, 6% ABV. Siris Microbrewery."
     },
     "price": 6.5,
-    "category": "beer",
+    "volume": "330ml",
+    "large": {
+      "volume": "475ml",
+      "price": 8.5
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "49",
+    "name": {
+      "en": "Pilsner Voreia",
+      "el": "Pilsner Voreia"
+    },
+    "description": {
+      "en": "Pilsner, gluten-free, 4.5% ABV. Siris Microbrewery.",
+      "el": "Pilsner, χωρίς γλουτένη, 4,5% ABV. Siris Microbrewery."
+    },
+    "price": 5,
+    "volume": "330ml",
+    "large": {
+      "volume": "500ml",
+      "price": 6.9
+    },
+    "category": "draft",
+    "allergens": []
+  },
+  {
+    "id": "50",
+    "name": {
+      "en": "Sunshine",
+      "el": "Sunshine"
+    },
+    "description": {
+      "en": "Lager, gluten-free, 4.5% ABV. Pineios Brewery.",
+      "el": "Lager, χωρίς γλουτένη, 4,5% ABV. Pineios Brewery."
+    },
+    "price": 5.5,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "51",
+    "name": {
+      "en": "Cruiser",
+      "el": "Cruiser"
+    },
+    "description": {
+      "en": "Herbal lager, gluten-free, 4.5% ABV. Earth & Gravel Brewing Co.",
+      "el": "Herbal lager, χωρίς γλουτένη, 4,5% ABV. Earth & Gravel Brewing Co."
+    },
+    "price": 5.8,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "52",
+    "name": {
+      "en": "Latina",
+      "el": "Λατίνα"
+    },
+    "description": {
+      "en": "Mexican lager, 4.5% ABV. Siris Microbrewery.",
+      "el": "Mexican lager, 4,5% ABV. Siris Microbrewery."
+    },
+    "price": 6,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "53",
+    "name": {
+      "en": "Fresh Chios Beer House Ale",
+      "el": "Fresh Chios Beer House Ale"
+    },
+    "description": {
+      "en": "Golden ale, 4.9% ABV. Chios Microbrewery.",
+      "el": "Golden ale, 4,9% ABV. Chios Microbrewery."
+    },
+    "price": 6.5,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "54",
+    "name": {
+      "en": "Sublime (Citrus Gose)",
+      "el": "Sublime (Citrus Gose)"
+    },
+    "description": {
+      "en": "Fruited gose, 4.8% ABV. Taos Brewing.",
+      "el": "Fruited gose, 4,8% ABV. Taos Brewing."
+    },
+    "price": 9.9,
+    "volume": "440ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "55",
+    "name": {
+      "en": "Yellow Submarine",
+      "el": "Yellow Submarine"
+    },
+    "description": {
+      "en": "Sour, 3.8% ABV. Strange Brew.",
+      "el": "Sour, 3,8% ABV. Strange Brew."
+    },
+    "price": 10.9,
+    "volume": "440ml",
+    "category": "bottle",
+    "allergens": [],
+    "dietary": ["vegan"]
+  },
+  {
+    "id": "56",
+    "name": {
+      "en": "Royal Ionian Pilsner",
+      "el": "Royal Ionian Pilsner"
+    },
+    "description": {
+      "en": "Pilsner, 5% ABV. Corfu Microbrewery.",
+      "el": "Pilsner, 5% ABV. Corfu Microbrewery."
+    },
+    "price": 5,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "57",
+    "name": {
+      "en": "Unfiltered",
+      "el": "Αφιλτράριστη"
+    },
+    "description": {
+      "en": "Pilsner, 5% ABV. Corfu Microbrewery.",
+      "el": "Pilsner, 5% ABV. Corfu Microbrewery."
+    },
+    "price": 6.5,
+    "volume": "500ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "58",
+    "name": {
+      "en": "Madame Pilsneuer",
+      "el": "Madame Pilsneuer"
+    },
+    "description": {
+      "en": "Pilsner, 5.5% ABV. Noble Men Craft Beer Artisanal.",
+      "el": "Pilsner, 5,5% ABV. Noble Men Craft Beer Artisanal."
+    },
+    "price": 7,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "59",
+    "name": {
+      "en": "Genesis",
+      "el": "Genesis"
+    },
+    "description": {
+      "en": "Pale ale, 5% ABV. Raven.",
+      "el": "Pale ale, 5% ABV. Raven."
+    },
+    "price": 6.5,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "60",
+    "name": {
+      "en": "Pale Ale",
+      "el": "Pale Ale"
+    },
+    "description": {
+      "en": "American pale ale, 5% ABV. Alea Brewing Co.",
+      "el": "American pale ale, 5% ABV. Alea Brewing Co."
+    },
+    "price": 8.9,
+    "volume": "500ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "61",
+    "name": {
+      "en": "LOLA IPA",
+      "el": "LOLA IPA"
+    },
+    "description": {
+      "en": "American IPA, gluten-free, 6% ABV. Pineios Brewery.",
+      "el": "American IPA, χωρίς γλουτένη, 6% ABV. Pineios Brewery."
+    },
+    "price": 5.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "62",
+    "name": {
+      "en": "Chios IPA",
+      "el": "Chios IPA"
+    },
+    "description": {
+      "en": "American IPA, 6.3% ABV. Chios Microbrewery.",
+      "el": "American IPA, 6,3% ABV. Chios Microbrewery."
+    },
+    "price": 6.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "63",
+    "name": {
+      "en": "Jasmine IPA",
+      "el": "Jasmine IPA"
+    },
+    "description": {
+      "en": "New England IPA, 6.2% ABV. Strange Brew.",
+      "el": "New England IPA, 6,2% ABV. Strange Brew."
+    },
+    "price": 7.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "64",
+    "name": {
+      "en": "Happy Brewers East Coast IPA",
+      "el": "Happy Brewers East Coast IPA"
+    },
+    "description": {
+      "en": "New England IPA, 5.2% ABV. Siris Microbrewery.",
+      "el": "New England IPA, 5,2% ABV. Siris Microbrewery."
+    },
+    "price": 8.2,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "65",
+    "name": {
+      "en": "Dr. Haze",
+      "el": "Dr. Haze"
+    },
+    "description": {
+      "en": "Double New England IPA, 8% ABV. Strange Brew.",
+      "el": "Double New England IPA, 8% ABV. Strange Brew."
+    },
+    "price": 8.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "66",
+    "name": {
+      "en": "Chios Beer Wheat With Mastic",
+      "el": "Chios Beer Wheat With Mastic"
+    },
+    "description": {
+      "en": "Wheat beer with mastic, 5.5% ABV. Chios Microbrewery.",
+      "el": "Μπύρα σίτου με μαστίχα, 5,5% ABV. Chios Microbrewery."
+    },
+    "price": 6.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "67",
+    "name": {
+      "en": "Wit",
+      "el": "Wit"
+    },
+    "description": {
+      "en": "Witbier, 5% ABV. Alea Brewing Co.",
+      "el": "Witbier, 5% ABV. Alea Brewing Co."
+    },
+    "price": 7.9,
+    "volume": "500ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "68",
+    "name": {
+      "en": "Drama Queen",
+      "el": "Drama Queen"
+    },
+    "description": {
+      "en": "Red ale, 4.5% ABV. Midnight Circus Gypsy Brewing.",
+      "el": "Red ale, 4,5% ABV. Midnight Circus Gypsy Brewing."
+    },
+    "price": 6.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "69",
+    "name": {
+      "en": "Ierne",
+      "el": "Ierne"
+    },
+    "description": {
+      "en": "Oatmeal stout, 5% ABV. 33 Brewing Company.",
+      "el": "Oatmeal stout, 5% ABV. 33 Brewing Company."
+    },
+    "price": 6.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "70",
+    "name": {
+      "en": "Bitter Dark",
+      "el": "Bitter Dark"
+    },
+    "description": {
+      "en": "Extra special bitter, 5% ABV. Corfu Microbrewery.",
+      "el": "Extra special bitter, 5% ABV. Corfu Microbrewery."
+    },
+    "price": 5.5,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "71",
+    "name": {
+      "en": "Mandy Black",
+      "el": "Mandy Black"
+    },
+    "description": {
+      "en": "Export stout, 7% ABV. Strange Brew.",
+      "el": "Export stout, 7% ABV. Strange Brew."
+    },
+    "price": 7.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "72",
+    "name": {
+      "en": "Voreia Smoked Amber Ale",
+      "el": "Voreia Smoked Amber Ale"
+    },
+    "description": {
+      "en": "Smoked beer, 7% ABV. Siris Microbrewery.",
+      "el": "Καπνιστή μπύρα, 7% ABV. Siris Microbrewery."
+    },
+    "price": 7.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "73",
+    "name": {
+      "en": "Holy Strength",
+      "el": "Holy Strength"
+    },
+    "description": {
+      "en": "Belgian tripel, 10% ABV. Noble Men Craft Beer Artisanal.",
+      "el": "Belgian tripel, 10% ABV. Noble Men Craft Beer Artisanal."
+    },
+    "price": 8.9,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "74",
+    "name": {
+      "en": "Epos",
+      "el": "Epos"
+    },
+    "description": {
+      "en": "English barleywine, 7.5% ABV. Corfu Microbrewery.",
+      "el": "English barleywine, 7,5% ABV. Corfu Microbrewery."
+    },
+    "price": 7.5,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "75",
+    "name": {
+      "en": "Craft Alcohol Free",
+      "el": "Craft Alcohol Free"
+    },
+    "description": {
+      "en": "Alcohol-free lager, 0.3% ABV. Craft Microbrewery.",
+      "el": "Lager χωρίς αλκοόλ, 0,3% ABV. Craft Microbrewery."
+    },
+    "price": 5.3,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "76",
+    "name": {
+      "en": "Apple Cider",
+      "el": "Apple Cider"
+    },
+    "description": {
+      "en": "Sweet cider, 5% ABV. Militsa.",
+      "el": "Γλυκός μηλίτης, 5% ABV. Militsa."
+    },
+    "price": 5.5,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "77",
+    "name": {
+      "en": "Militsa Strawberry & Lime Cider",
+      "el": "Militsa Strawberry & Lime Cider"
+    },
+    "description": {
+      "en": "Fruit cider, 4.5% ABV. Militsa.",
+      "el": "Φρουτώδης μηλίτης, 4,5% ABV. Militsa."
+    },
+    "price": 6.5,
+    "volume": "330ml",
+    "category": "bottle",
+    "allergens": []
+  },
+  {
+    "id": "33",
+    "name": {
+      "en": "Voreia Beer Flight",
+      "el": "Voreia Beer Flight"
+    },
+    "description": {
+      "en": "A tasting of 4 of our Voreia draft beers.",
+      "el": "Γευσιγνωσία με 4 από τις βαρελίσιες μπύρες Voreia."
+    },
+    "price": 15,
+    "category": "flight",
+    "allergens": []
+  },
+  {
+    "id": "34",
+    "name": {
+      "en": "The Premium",
+      "el": "The Premium"
+    },
+    "description": {
+      "en": "4 of our more special draft beers.",
+      "el": "Η πιο «σπέσιαλ» τετράδα από τις βαρελίσιες μπύρες μας."
+    },
+    "price": 20,
+    "category": "flight",
+    "allergens": []
+  },
+  {
+    "id": "35",
+    "name": {
+      "en": "I BelIPA I Can Flight",
+      "el": "I BelIPA I Can Flight"
+    },
+    "description": {
+      "en": "4 draft IPAs, four times the joy!",
+      "el": "4 βαρελίσιες IPA, τετραπλή χαρά!"
+    },
+    "price": 18,
+    "category": "flight",
+    "allergens": []
+  },
+  {
+    "id": "36",
+    "name": {
+      "en": "DIY Flight",
+      "el": "DIY Flight"
+    },
+    "description": {
+      "en": "Choose the 4 draft beers you would like to taste. The price depends on your choices.",
+      "el": "Διαλέξτε τις 4 βαρελίσιες μπύρες που θέλετε να δοκιμάσετε. Η τιμή εξαρτάται από τις επιλογές σας."
+    },
+    "price": 14,
+    "maxPrice": 21,
+    "category": "flight",
+    "allergens": []
+  },
+  {
+    "id": "37",
+    "name": {
+      "en": "Bring 'em All",
+      "el": "Bring 'em All"
+    },
+    "description": {
+      "en": "All of our draft beers (12 x 200ml) in a crazy tasting full of surprises. For strong players!",
+      "el": "Όλες οι βαρελίσιες μπύρες μας (12 x 200ml) σε μια ξέφρενη γευσιγνωσία γεμάτη εκπλήξεις. Για γερούς παίκτες!"
+    },
+    "price": 48,
+    "category": "flight",
     "allergens": []
   },
   {

@@ -26,7 +26,7 @@ describe("Menu page", () => {
   );
 
   it.each<Locale>(["en", "el"])(
-    "puts a lazy photo band above the Beers, Drinks and Dishes headings only (%s)",
+    "puts a lazy photo band above the Draft beers, Bottles & cans, Beer flights, Drinks and Dishes headings only (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
 
@@ -39,7 +39,9 @@ describe("Menu page", () => {
         sectionOf(name).querySelectorAll('img[data-nimg="fill"]');
 
       for (const [name, alt] of [
-        [dict.beers, dict.photoAlt.beerBanner],
+        [dict.draftBeers, dict.photoAlt.draftBanner],
+        [dict.bottledBeers, dict.photoAlt.beerBanner],
+        [dict.beerFlights, dict.photoAlt.flightBanner],
         [dict.drinks, dict.photoAlt.drinksBanner],
         [dict.dishes, dict.photoAlt.foodBanner],
       ] as const) {
@@ -59,7 +61,7 @@ describe("Menu page", () => {
       for (const name of [dict.appetizers, dict.sweets]) {
         expect(bandsIn(name)).toHaveLength(0);
       }
-      expect(sectionOf(dict.beers).id).toBe("beers");
+      expect(sectionOf(dict.draftBeers).id).toBe("beers");
     },
   );
 });
@@ -98,7 +100,7 @@ describe("Menu page, dietary icons", () => {
 
 describe("Menu page, dietary legend", () => {
   it.each<Locale>(["en", "el"])(
-    "explains both icons between the header and Beers (%s)",
+    "explains both icons between the header and Draft beers (%s)",
     async (locale) => {
       const dict = await getDictionary(locale);
 

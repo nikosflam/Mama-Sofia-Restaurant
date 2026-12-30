@@ -19,6 +19,7 @@ describe("menu dietary flags", () => {
       "19": ["vegetarian"],
       "20": ["vegetarian"],
       "26": ["vegetarian"],
+      "55": ["vegan"],
     });
   });
 

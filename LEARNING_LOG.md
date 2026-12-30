@@ -291,3 +291,6 @@
 2026-12-30 — A full-width band must sit outside the `max-w-*` container, because a child can't grow past its parent's width without tricks; the band sets the background and an inner `max-w-3xl` div limits the text — `app/[locale]/about/page.tsx`
 2026-12-30 — Decorative images get `alt=""`, not a missing `alt`: empty tells screen readers to skip the image, while a missing one can make them read the file name — `app/[locale]/about/page.tsx`
 2026-12-30 — Typing an optional prop with an existing union (`only?: SocialId`) means a misspelled network name fails the type-check instead of silently showing no link — `components/social-links.tsx`
+2026-12-30 — `Intl.NumberFormat.formatRange` formats two numbers as one range and places the € sign and dash by locale — `app/[locale]/menu/page.tsx`
+2026-12-30 — `<br />` inside one `<p>` keeps two sizes and prices as one text block, so `items-baseline` lines the first one up with the name — `app/[locale]/menu/page.tsx`
+2026-12-30 — `object-position` chooses which part of a photo survives an `object-cover` crop; in `50% 33%` the second value moves the visible strip up or down — `app/[locale]/menu/page.tsx`

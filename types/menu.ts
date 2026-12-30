@@ -5,10 +5,15 @@ export type Dish = {
   description: LocalizedText;
   id: string;
   price: number;
+  maxPrice?: number;
+  volume?: string;
+  large?: { volume: string; price: number };
   category:
     | "dish"
     | "drink"
-    | "beer"
+    | "draft"
+    | "bottle"
+    | "flight"
     | "appetizer"
     | "burger"
     | "pizza"
