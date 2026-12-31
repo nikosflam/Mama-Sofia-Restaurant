@@ -10,9 +10,7 @@
 2026-11-30 — Font subsetting and `unicode-range` (a font file is fetched only when matching characters need it) — Greek fonts without a preload
 2026-12-01 — Type cast (`as`) vs `satisfies` (trusting a type vs checking a value against it) — JSON in `data/`, `data/about.ts`
 2026-12-01 — Claude Code project skills (instructions loaded only when needed) — `.claude/skills/`
-2026-12-01 — Vim swap file (recovery copy of a file being edited) — `.CLAUDE.md.swp`
 2026-12-01 — Lossy recompression and encoder efficiency (re-saving a JPEG can lose quality and even grow the file) — event posters, hero left unchanged
-2026-12-01 — Source image size vs delivered size (`next/image` serves its own resized copy) — images in `public/`
 2026-12-01 — Case-sensitive file paths and `git mv` (macOS usually ignores case, Linux doesn't) — photo renames in `public/`
 2026-12-01 — Back/forward cache and `Cache-Control: no-store` — Lighthouse check of `/en` response headers
 2026-12-01 — HTTP/1.1 vs HTTP/2 (HTTP/2 sends many requests over one connection) — local `next start`
@@ -31,7 +29,6 @@
 2026-12-02 — Zod check order: `.trim()` must come before `.min()`/`.max()` because checks run in chain order — lib/contact-schema.ts
 2026-12-02 — `.optional().transform()` and input vs output types (empty string becomes `undefined`) — phone/subject in lib/contact-schema.ts
 2026-12-02 — `.pipe()` to feed a trimmed string into `z.email()` — email in lib/contact-schema.ts
-2026-12-02 — Error codes instead of sentences, so text stays in the dictionaries — lib/contact-schema.ts
 2026-12-02 — Honeypot field (`max(0)`) as bot detection — website in lib/contact-schema.ts
 2026-12-04 — Route Handler (an exported function named after the HTTP method, e.g. `POST`, answers requests; other methods get 405) — app/api/contact/route.ts
 2026-12-04 — `safeParse` and discriminated unions (`success` true/false narrows the type so `result.error` is safe to read) — app/api/contact/route.ts
@@ -48,23 +45,17 @@
 2026-12-04 — Status codes 500 vs 400 (server or config failure vs bad client input) — app/api/contact/route.ts
 2026-12-04 — Header injection and CRLF (a line break in a header value can add headers like Bcc; reject `\r\n` in `subject`) — noNewlines regex in lib/contact-schema.ts
 2026-12-04 — Consistent response shape as a client contract (`{ ok, errors }` with a `form` key for non-field errors) — formError helper in app/api/contact/route.ts
-2026-12-04 — `Content-Length` check and 413 (client-declared, so a first filter, not a limit; chunked or lying clients bypass it) — app/api/contact/route.ts
-2026-12-04 — Why an in-memory rate-limit counter fails on serverless (many instances each with their own memory, and memory is lost when an instance is frozen or replaced, so the count is partial and resets) — would-be limiter in app/api/contact/route.ts
-2026-12-04 — Rate limiting as a shared-store problem (the counter must live outside the function, e.g. Upstash Redis with `@upstash/ratelimit` sliding window, or a host firewall rule) — known gap, not built in v1
-2026-12-04 — Accepting a known gap on purpose (v1 relies on honeypot, field limits and the 16 KB body cap; upgrade trigger is a real client launch or abuse seen in the Resend dashboard) — app/api/contact/route.ts, README.md
 2026-12-04 — Deployment Protection and preview URLs (Vercel Authentication returns 401 before your code runs; a bypass-for-automation secret sent in the `x-vercel-protection-bypass` header lets curl through) — preview of feature-deploy-test
 2026-12-04 — Preview vs Production env vars (each variable is scoped per environment and read at build time, so tick Preview and redeploy after changing) — RESEND_API_KEY, CONTACT_TO_EMAIL in Vercel
 2026-12-04 — Testing an API route without its UI (curl with `-i`, `-H`, `-d`; reading the status line first) — POST /api/contact on the preview
-2026-12-04 — Server Component page + Client Component form (keep the page on the server; move only the part that needs state and events into `"use client"`) — components/contact-form.tsx, app/[locale]/contact/page.tsx
 2026-12-04 — Controlled flow without controlled inputs (read values on submit with `new FormData(form)` and `Object.fromEntries`, instead of one state per field) — handleSubmit in components/contact-form.tsx
 2026-12-04 — `fetch` only rejects on network failure (a 400 or 500 still resolves, so check the body's `ok` flag; wrap `response.json()` in try/catch for non-JSON replies like a 401 page) — handleSubmit
 2026-12-04 — String-literal union for state (`"idle" | "sending" | "success" | "error"` makes impossible combinations unrepresentable) — Status type in components/contact-form.tsx
 2026-12-04 — Disabling the submit button while sending (stops double clicks sending two emails) — `disabled={status === "sending"}`
 2026-12-04 — Reading `event.currentTarget` before an `await` (it is only valid during the event handler, so store the form in a variable first) — handleSubmit
 2026-12-04 — Mapping server error codes to translated text (the API returns codes, the UI owns the wording; unknown codes fall back to a generic message) — contactErrors in dictionaries/*.json, messageFor in contact-form.tsx
-2026-12-04 — Accessible form errors (`aria-invalid` plus `aria-describedby` pointing at the error's id; `role="alert"` for the form-level error; `role="status"` for success) — errorProps and fieldError in components/contact-form.tsx
+2026-12-04 — Accessible form errors (`aria-invalid` plus `aria-describedby` pointing at the error's id) — errorProps and fieldError in components/contact-form.tsx
 2026-12-04 — Honeypot input done right (off-screen with `absolute -left-[9999px]`, `tabIndex={-1}`, `autoComplete="off"`, `aria-hidden`; not `display:none`, which some bots skip) — name="website" in components/contact-form.tsx
-2026-12-04 — Contrast check by hand (terracotta #A63F2A on white is about 6.2:1, above the 4.5:1 minimum) — error text colour in components/contact-form.tsx
 2026-12-04 — `Record<string, string>` for JSON-typed lookups (lets you index with a runtime string; the cost is that TypeScript no longer checks the key exists, so keep a `??` fallback) — ContactFormProps.contactErrors
 2026-12-04 — Preview vs Production deployments (a push to `main` deploys to production; any other branch gets its own preview URL, so test work goes on a feature branch) — feature-deploy-test
 2026-12-04 — Why push the client boundary down (`"use client"` on the whole page would break `generateMetadata`, async `getDictionary`, and ship static content as client JS; only the interactive form needs it) — components/contact-form.tsx vs app/[locale]/contact/page.tsx
@@ -72,7 +63,6 @@
 2026-12-04 — Server Action vs Route Handler for forms (an action needs no hand-written fetch but still needs `useActionState` on the client for pending/error state; the Route Handler is easier to test with curl and reusable) — chose /api/contact
 2026-12-04 — Reading serverless function logs (Vercel → Deployments → preview → Logs, filter by path; confirm the safe-logging strings appear only on failures) — /api/contact on the preview
 2026-12-04 — Resend test sender limits (`onboarding@resend.dev` only delivers to your own address and may land in spam; a verified domain is needed before a real launch) — `from` in app/api/contact/route.ts
-2026-12-04 — Production env vars are a separate checkbox from Preview (merging to `main` needs RESEND_API_KEY and CONTACT_TO_EMAIL ticked for Production) — Vercel settings, before merging the PR
 2026-12-04 — End-to-end verification order (backend alone with curl first, then the UI on a real phone, then logs; narrows a failure to one layer) — Task D
 2026-12-05 — Weak spot: Zod `.trim()` order — saw that checks run in chain order but missed that a whitespace-only message passes `.min(1)` if trim comes last
 2026-12-05 — Weak spot: `safeParse` narrowing — spotted the inverted `if (result.success)` but didn't say it fails the type-check (`.error` and `.data` not on the narrowed type) or what happens at runtime
@@ -93,14 +83,12 @@
 2026-12-05 — Weak spot: prop shape — put `privacyHref` inside the `dictionary` type instead of a sibling prop, and forgot to destructure it
 2026-12-05 — Weak spot: variable vs property path — passed `contactPrivacyLink` (undefined in page.tsx; and it is link text, not a URL) instead of `` `/${locale}/privacy` ``
 2026-12-05 — Weak spot: JSX attributes vs expressions — wrote `className="..."` outside a tag; attributes go inside an opening tag, `{}` holds one expression
-2026-12-05 — `next/link` with a placeholder href (a real future path that 404s honestly, not `#`) and `{" "}` because JSX drops whitespace at line breaks — privacy link in components/contact-form.tsx
+2026-12-05 — `{" "}` before an inline link, because JSX drops whitespace at line breaks — privacy link in components/contact-form.tsx
 2026-12-05 — Arrays in JSON dictionaries rendered with `.map()` and a stable `key` (the heading) — privacy sections in app/[locale]/privacy/page.tsx
-2026-12-05 — Per-page `generateMetadata` + `getLocalizedAlternates` for canonical/hreflang (layout sets none) — app/[locale]/privacy/page.tsx
 2026-12-05 — `<address>` for the contact details of the page owner, `not-italic` to reset the browser default — privacy page contact section
-2026-12-05 — Responsive grid steps (`md:grid-cols-2 lg:grid-cols-4`) so a 4th column doesn't squeeze tablets — components/footer.tsx
+2026-12-05 — Responsive grid steps (`md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]`) so a 4th column doesn't squeeze tablets — components/footer.tsx
 2026-12-05 — GDPR Art. 13 notice contents (legal basis, processors like hosting, right to complain to the DPA) as data, not code — dictionaries/*.json privacySections
 2026-12-05 — `inert`: removes elements from Tab order and the accessibility tree; set on the page behind the open mobile menu — components/header.tsx
-2026-12-05 — Client Component props are serialized into the HTML: pass only the strings used, not the whole dictionary — About in app/[locale]/page.tsx
 2026-12-05 — Fixed-window rate limit in memory (Map of IP → count/reset time), and why it is per instance on serverless — app/api/contact/route.ts
 2026-12-05 — Trust bytes, not headers: `request.text()` + `TextEncoder` byte length instead of `content-length` alone — app/api/contact/route.ts
 2026-12-05 — `aria-label` replaces a link's content, so extra hints (new tab) must go inside the label — components/social-links.tsx
@@ -141,7 +129,6 @@
 2026-12-10 — Resolve paths from the file, not the working directory — `data/images.test.ts`, `image-quality.test.ts` (`import.meta.dirname`) — `process.cwd()` and bare `"app"` depend on where the command was started, so running Vitest from `components/` crashed both files; `import.meta.dirname` is the folder of the file itself, so the paths are the same from anywhere.
 2026-12-10 — Fail loudly on unexpected input — `lib/dictionaries.test.ts` (`flatten`) — `Object.entries(42)` returns `[]`, so a number in the JSON silently disappeared from the comparison; throwing an error that names the key and the type turns a confusing "missing key" into the real cause.
 2026-12-10 — Type narrowing instead of `as` — `lib/dictionaries.test.ts` — after `typeof value !== "object" || value === null` TypeScript knows `value` is an object, so the old `value as object` cast (which hid the `null` crash) is no longer needed.
-2026-12-10 — One source of truth for a rule — `CLAUDE.md` Safety — two lines about pushing could drift apart (one said "unless he asks", the other "explicit approval, every push"); keeping only the stricter one means there is nothing to contradict.
 2026-12-10 — Comment what the line below does — `.prettierignore` — a comment above two patterns must describe both; the old one only explained `*.md` and mentioned a "separate rewrite" that was never true of `.claude`.
 2026-12-10 — Weak spot: `.prettierignore` vs `.git-blame-ignore-revs` — mixed them up: `*.md` is in `.prettierignore` because the notes are hand-written and Prettier would rewrite them; blame-ignore is a different file that hides the reformat commit from `git blame`
 2026-12-10 — Weak spot: blame-ignore details — the file holds full commit hashes, blame charges the line to the previous commit that touched it, locally it needs `blame.ignoreRevsFile`, and the reformat must be its own commit or real edits get hidden too
@@ -152,7 +139,7 @@
 2026-12-10 — Weak spot: CI clean environment (repeat) — could not explain why `tsc` passes locally but fails in CI: `.next/types` exists locally from dev/build, is gitignored, and is missing in a fresh checkout until `next typegen` runs
 2026-12-10 — Weak spot: `typeof null` — `typeof null === "object"`, so an object check needs an explicit `value === null` guard or `Object.entries(null)` crashes with an unhelpful TypeError
 2026-12-11 — String literal union (a type that allows only the listed exact strings) — `Dish.category` in `types/menu.ts`
-2026-12-11 — Property access on a union type (a key must exist on every member to be read) — `dict.beers`, since `getDictionary` returns `typeof en | typeof el`
+2026-12-11 — Property access on a union type (a key must exist on every member to be read) — `dict.draftBeers`, since `getDictionary` returns `typeof en | typeof el`
 2026-12-11 — Returning `null` from a component to render nothing — `MenuSection` hides a category with no items, `app/[locale]/menu/page.tsx`
 2026-12-11 — Per-file Vitest environment (a `// @vitest-environment jsdom` comment makes only that file run in a fake browser DOM) — `components/menu-preview.test.tsx`
 2026-12-11 — Testing Library queries by role (`getAllByRole("heading", { level: 3 })` finds elements the way a user or screen reader sees them, not by CSS class) — `components/menu-preview.test.tsx`
@@ -177,73 +164,54 @@
 2026-12-11 — Icon-only buttons need `aria-label` (the label comes from the dictionary, so Greek works) — Prev/Next in `components/reviews-carousel.tsx`
 2026-12-11 — Async Server Component tested by awaiting it: `render(await Page({ params: Promise.resolve({ locale }) }))` — `app/[locale]/about/page.test.tsx`
 2026-12-11 — `generateMetadata` runs separately from the page, so each one guards the locale with `hasLocale` + `notFound()` — `app/[locale]/about/page.tsx`
-2026-12-11 — `satisfies` checks a value's shape without widening its type (vs a `: Type` annotation) — `greekDishesIntro` in `data/about.ts`
-2026-12-11 — `noUncheckedIndexedAccess`: `array[0]` is `T | undefined`, and Vitest doesn't type-check, so only `tsc` catches it — `components/about.test.tsx`
-2026-12-11 — Testing that something is absent (`queryByText` returns `null`, `getByText` throws) — `components/about.test.tsx`
+2026-12-11 — Testing that something is absent (`queryByText` returns `null`, `getByText` throws) — `app/[locale]/page.test.tsx`
 2026-12-11 — Heading outline: one `h1` per page, `h2` per section, no skipped levels — `app/[locale]/about/page.tsx`
-2026-12-11 — Link vs button: navigation is a real `<a href>` (Next `Link`), found in tests by `role="link"` — Greek dishes CTA in `app/[locale]/about/page.tsx`
+2026-12-11 — Link vs button: navigation is a real `<a href>` (Next `Link`), found in tests by `role="link"` — call-to-action links in `app/[locale]/about/page.tsx`
 2026-12-11 — Red-green-refactor: write the failing test first and check it fails for the right reason (missing module, missing key, wrong `href`) — all of spec 4
 2026-12-11 — Mocking a module with `vi.mock` + a mutable variable to set `usePathname()` per test — `components/header.test.tsx`
 2026-12-11 — Rendering a list from one array (`pageLinks.map`) with `key={href}` so `aria-current` logic lives in one place — `components/header.tsx`
 2026-12-11 — `aria-current="page"` marks the current link for screen readers; underline is the non-colour visual cue (WCAG 1.4.1) — `components/header.tsx`
-2026-12-11 — Passing a Client Component only the strings it uses (`meetTheFamily` added to the `About` props) so its serialized props stay small — `components/about.tsx`, `app/[locale]/page.tsx`
-2026-12-11 — `satisfies LocalizedText` on content data (checked shape without widening the type) — `aboutTeaser` in `data/about.ts`
+2026-12-11 — `satisfies LocalizedText` on content data (checked shape without widening the type) — `ourStoryTeaser` in `data/about.ts`
 2026-12-11 — Testing document order by collecting `getAllByRole("heading", { level: 2 })` into an array and comparing with `toEqual` — `app/[locale]/page.test.tsx`
 2026-12-11 — CSS @keyframes in Tailwind v4 @theme + --animate-* tokens, motion-safe:, animation-fill-mode both — app/globals.css, app/[locale]/page.tsx
 2026-12-11 — Static image import + `placeholder="blur"` (Next generates width, height and blur at build time) — app/[locale]/page.tsx
 2026-12-11 — A Vite plugin with `load()` to stub image imports in Vitest — vitest.config.mts
 2026-12-11 — `svh` vs `vh` units, `overflow-hidden` to clip a scaled child, `scroll-smooth` + `data-scroll-behavior` in Next 16 — page.tsx, layout.tsx
-2026-12-11 — WAI-ARIA tabs pattern: `role=tablist/tab/tabpanel`, `aria-selected`, `aria-controls`/`aria-labelledby` — components/about.tsx
-2026-12-11 — Roving tabindex and a `ref` callback array to move focus between tabs — components/about.tsx
-2026-12-11 — `inert` + `opacity-0` panels stacked in one CSS grid cell for a crossfade with zero layout shift — components/about.tsx
-2026-12-11 — `user-event` keyboard tests (`user.keyboard("{ArrowRight}")`) and `renderToString` to check server HTML — components/about.test.tsx
+2026-12-11 — WAI-ARIA tabs pattern: `role=tablist/tab/tabpanel`, `aria-selected`, `aria-controls`/`aria-labelledby` — components/brother-tabs.tsx
+2026-12-11 — Roving tabindex and a `ref` callback array to move focus between tabs — components/brother-tabs.tsx
+2026-12-11 — `inert` + `opacity-0` panels stacked in one CSS grid cell for a crossfade with zero layout shift — components/brother-tabs.tsx
+2026-12-11 — `user-event` keyboard tests (`user.keyboard("{ArrowRight}")`) and `renderToString` to check server HTML — components/brother-tabs.test.tsx
 2026-12-11 — Tailwind named groups (`group/reveal`, `group-data-[reveal=hidden]/reveal:`) to style children from a parent's data attribute — components/reveal.tsx, components/social-links.tsx
 2026-12-11 — CSS custom property per item (`--i`) with `calc(var(--i)*60ms)` for a staggered `transition-delay`; `as CSSProperties` cast — components/social-links.tsx
-2026-12-11 — `it.each` to run the same test over a prop's values — components/reveal.test.tsx
-2026-12-11 — Static image import (`StaticImageData`: Next gives width, height and blur placeholder at build time) — `data/dish-photos.ts`
 2026-12-11 — `noUncheckedIndexedAccess` (indexing a Record may give `undefined`) and the `!` non-null assertion — `dishPhotos[item.id]!` in `components/menu-preview.tsx`
-2026-12-11 — Reusing a data-keyed photo map (`dishPhotos`) in a second page; `within()` to scope a Testing Library query to one section — app/[locale]/about/page.tsx, page.test.tsx
+2026-12-11 — `within()` to scope a Testing Library query to one section — app/[locale]/about/page.test.tsx
 2026-12-12 — `public/` (file is served at a URL) vs a static import from elsewhere (bundled, no stable URL) — `data/dish-photos.ts`
 2026-12-12 — `object-cover` centre crop: a square photo in a 4:3 box loses top and bottom, so the subject's position matters — dish cards
 2026-12-12 — `indexOf` returns `-1` when nothing is found, and `slice` accepts the result silently — image stub in `vitest.config.mts`
 2026-12-12 — Test stub (a simple fake standing in for something real); "works on my machine" from machine-dependent absolute paths — `vitest.config.mts`
-2026-12-12 — `next/image` `fill` + `object-cover` in an `aspect-video` box: CSS reserves the space, so no layout shift; `sizes` then tells the browser which file to pick — `components/photo-header.tsx`
-2026-12-12 — WCAG contrast over a photo: worst case is white under the overlay; blend the colors, then compare relative luminance — `components/photo-header.test.tsx`
-2026-12-12 — Tailwind generates only class names written out in full, never ones built at runtime — overlay stops in `components/photo-header.tsx`
-2026-12-12 — Spread of a conditional object (`{...(eager && {...})}`) adds several props only when true — `components/photo-header.tsx`
-2026-12-12 — Optional props to vary one component (`id?`, `photo?`) instead of a second component; a ternary picks the `h2` layout — `MenuSection` in `app/[locale]/menu/page.tsx`
-2026-12-12 — URL fragment (`/menu#beers`): the browser scrolls to the element with that `id`, no JavaScript — Beers section
-2026-12-12 — `aspect-[3/1]` with `object-cover` crops a 16:9 photo to a strip; arbitrary values in Tailwind — beer banner, contact header
-2026-12-12 — CSS Grid two columns from a breakpoint (`md:grid-cols-2`); DOM order gives "photo first" when stacked — Our story in `app/[locale]/about/page.tsx`
-2026-12-12 — A replaced element (`img`) with its own aspect ratio is not stretched by grid's default alignment, so it keeps 3:4 beside taller text — same
-2026-12-12 — Testing absence with `querySelector(...)` + `toBeNull()`; comparing all `p` texts in an array to check order — about/page.test.tsx
+2026-12-12 — `next/image` `fill` + `object-cover` in a box with a set height: CSS reserves the space, so no layout shift; `sizes` then tells the browser which file to pick — `components/page-hero.tsx`
+2026-12-12 — WCAG contrast over a photo: worst case is white under the overlay; blend the colors, then compare relative luminance — `components/page-hero.test.tsx`
+2026-12-12 — Tailwind generates only class names written out in full, never ones built at runtime — `wrapperClass` in `components/reveal.tsx`
+2026-12-12 — `aspect-[3/1]` with `object-cover` crops a 16:9 photo to a strip; arbitrary values in Tailwind — menu photo bands
+2026-12-12 — Testing absence with `querySelector(...)` + `toBeNull()`; comparing all `p` texts in an array to check order — menu/page.test.tsx, about/page.test.tsx
 2026-12-12 — Extracting a Client Component: the state and its event handlers move together, and only the props it reads are passed in — `components/brother-tabs.tsx`
 2026-12-12 — A Server Component's props are not serialized for the browser and it ships no component JavaScript — `components/our-story-teaser.tsx`
-2026-12-12 — `sizes` states the drawn width per breakpoint (`calc()`, container width) so the browser picks the right file — teaser and brother panels
 2026-12-12 — `compareDocumentPosition` checks that one element comes after another in the DOM — about/page.test.tsx
 2026-12-12 — `max-w-sm` + `mx-auto` caps and centres a stacked image, so a tall 4:5 photo doesn't fill a wide phone — `components/visit-us.tsx`
 2026-12-12 — A responsive override: `sm:grid-cols-2 md:grid-cols-1` changes the column count twice as the screen grows — details list in `components/visit-us.tsx`
 2026-12-12 — `display: block` on a `span` puts it on its own line; inline text shares a line when there is room — address in `components/visit-us.tsx`
 2026-12-12 — `nextElementSibling` / `firstElementChild` to assert which text comes first inside the `dd` — components/visit-us.test.tsx
-2026-12-12 — Changing a background means changing text and focus-ring colours with it (`ring-offset-*` must match the surface) — `components/visit-us.tsx`
 2026-12-12 — A max-width meant for the stacked layout also applies in the grid unless a breakpoint resets it (`max-w-xs sm:max-w-none`) — `components/beer-band.tsx`
 2026-12-12 — A URL fragment in a `next/link` `href` (`/menu#beers`) lands on an element `id` on another page — `components/beer-band.tsx`
 2026-12-12 — A height budget checked with `document.documentElement.scrollHeight` at fixed viewport widths, against a fixed commit — spec 18 gate
 2026-12-12 — Heading levels follow the outline: event titles drop from `h3` to `h4` when an `h3` sits above them — `components/events.tsx`
 2026-12-12 — Faking only `Date` (`vi.useFakeTimers({ toFake: ["Date"] })` + `vi.setSystemTime`) to test date-dependent rendering — `components/events.test.tsx`
 2026-12-12 — `noUncheckedIndexedAccess`: an array element's type includes `undefined`; Vitest doesn't type-check, so tests can pass while `tsc` fails — `components/events.test.tsx`
-2026-12-12 — Union of string literals (a type that allows only the listed strings) — `Dish["category"]` in `types/menu.ts`
-2026-12-12 — Rendering a list from a config array with `map` and `key` instead of repeating JSX — menu sections in `app/[locale]/menu/page.tsx`
 2026-12-12 — `git reflog` (a local record of where HEAD has been) and `git cherry-pick -n` (apply a commit's changes without committing) — recovering the menu commit dropped by `git reset`
 2026-12-12 — Vitest `setupFiles`: its `beforeEach` runs before each test file's own hooks, so a file can override a default stub — `vitest.setup.ts`, `components/reveal.test.tsx`
 2026-12-12 — `vi.stubGlobal` sets a property on `globalThis`; `vi.unstubAllGlobals` removes every stub, including the setup file's — `vitest.setup.ts`
-2026-12-13 — Passing server-rendered JSX as `children` to a Client Component keeps it server HTML with no extra client JS — `components/reviews.tsx`, `components/reviews-carousel.tsx`
 2026-12-13 — `Record<Union, Value>` must have an entry for every member of the union, so a new flag without an icon fails `tsc` — `app/[locale]/menu/page.tsx`
-2026-12-13 — A TypeScript cast (`as Dish[]`) checks nothing at runtime; a data test does — `data/menu.test.ts`
-2026-12-13 — `alt=""` marks an image as decorative when visible text already says the same — menu legend
 2026-12-13 — Tailwind's reset makes `img` `display: block`; `inline-block` puts it back on the text line — dietary icons
-2026-12-13 — An optional prop (`band?`) lets one component render a photo for some items only — `app/[locale]/menu/page.tsx`
-2026-12-13 — `git cherry-pick -n` to carry one change (the wide header) onto a branch without the rest — `feat/menu-photo-bands`
 2026-12-13 — Testing data files: a test pins order, unique ids and non-empty fields that a type cast can't check — `data/menu.test.ts`
 2026-12-13 — `useSyncExternalStore` (reads a value from outside React, with a separate answer for the server) for a browser-only media query without `setState` in an effect — `components/beer-cursor.tsx`
 2026-12-13 — `requestAnimationFrame` (run a function before the next paint) with lerp (move a fixed share of the remaining distance) and a stop condition — `components/beer-cursor.tsx`
@@ -251,22 +219,16 @@
 2026-12-13 — `position: fixed` is relative to the viewport, unless an ancestor has a `transform`/`translate` — `app/[locale]/layout.tsx`
 2026-12-13 — `pointer-events-none` + `aria-hidden` make a decoration invisible to clicks and screen readers — `components/beer-cursor.tsx`
 2026-12-13 — Fake `requestAnimationFrame` timers: step one frame, or check none are left — `components/beer-cursor.test.tsx`
-2026-12-15 — `aria-hidden` on a purely decorative element (the short rule under each h2) — `app/[locale]/menu/page.tsx`
-2026-12-15 — Static image import + `placeholder="blur"` reused through the existing `band` prop (data in, no new component) — `app/[locale]/menu/page.tsx`
 2026-12-15 — Optional props (`intro?`, `note?`) let one component serve two shapes; a guard clause decides when it renders nothing — `app/[locale]/menu/page.tsx`
 2026-12-15 — Conditional rendering with `items.length > 0 &&` so an empty list never reaches the DOM (an empty `<ul>` is read by screen readers) — `app/[locale]/menu/page.tsx`
 2026-12-15 — JSON-LD (schema.org structured data in a `<script type="application/ld+json">`) so search engines read the restaurant details — `lib/restaurant-jsonld.ts`
-2026-12-15 — `dangerouslySetInnerHTML` is safe here only because `<` is escaped to `<` (a value could otherwise close the script tag) — `app/[locale]/layout.tsx`
-2026-12-17 — `aria-label` on a `<section>` gives it a named `region` landmark when there is no visible heading; tests find it with `getByRole("region", { name })` — `app/[locale]/about/page.tsx`
-2026-12-17 — Shared presentational Server Component (`PageHero`) with optional prop (`subtitle?`) used by three pages — `components/page-hero.tsx`
+2026-12-15 — `dangerouslySetInnerHTML` is safe here only because `<` is escaped to `\u003c` (a value could otherwise close the script tag) — `app/[locale]/layout.tsx`
 2026-12-17 — Stacked overlay layers composite like one layer: alpha = 1 − (1 − a₁)(1 − a₂); used to prove 4.5:1 contrast over a worst-case white photo — `components/page-hero.test.tsx`
-2026-12-17 — `fill` image + `sizes="100vw"` for a full-bleed banner; `loading="eager"` + `fetchPriority="high"` for the LCP image — `components/page-hero.tsx`
 2026-12-17 — CSS-only entrance animation behind `motion-safe:` (respects prefers-reduced-motion) vs `Reveal` (JS, IntersectionObserver) — `components/page-hero.tsx`
 2026-12-17 — One derived boolean (`overPhoto = isHome || hasHero`) separates "where the header floats" from "Home-only sizing" — `components/header.tsx`
 2026-12-17 — CSS Grid two-column layout (`md:grid-cols-2`, `items-start` + top padding to place the text, `gap-*`) that collapses to one column on mobile — `app/[locale]/contact/page.tsx`
-2026-12-17 — Two near-whites (`bg-neutral-100` section, `bg-white` card) plus border and shadow to lift a card off its background — `app/[locale]/contact/page.tsx`
-2026-12-17 — Shared Tailwind class constants for repeated card/title styling; focus-ring offset must match the surface the control sits on — `app/[locale]/contact/page.tsx`
-2026-12-17 — `aria-labelledby` pointing at a visible heading vs `aria-label`; thin `border-t` to separate sections — `app/[locale]/contact/page.tsx`
+2026-12-17 — Two near-whites (`bg-surface-muted` section, `bg-surface-alt` card) plus border and shadow to lift a card off its background — `app/[locale]/contact/page.tsx`
+2026-12-17 — Shared Tailwind class constants for repeated card/title styling — `app/[locale]/contact/page.tsx`
 2026-12-17 — Finding dead code without a tool: grep each export for importers outside its own file and its test; a symbol whose only user is its own test is dead — `components/photo-header.tsx`, `components/page-hero.tsx`
 2026-12-17 — `export` only what another module imports; a type used only in its own file stays local — `data/about.ts`, `lib/site.ts`
 2026-12-17 — Design tokens named by role (`surface`, `ink`, `on-dark`), not by colour, so a palette swap is a one-file edit; Tailwind v4 `@theme` `--color-*` generates every colour utility — `app/globals.css`
@@ -283,7 +245,7 @@
 2026-12-19 — Visual hierarchy: emphasis by state (accent border and date only on upcoming events) instead of by section colour — `components/events.tsx`
 2026-12-19 — Decorative icons get `aria-hidden="true"` next to a visible text label, so the label is read once and the icon never stands in for it — `components/visit-us.tsx`
 2026-12-19 — Shared SVG attributes in one object spread into each `<svg>`, typed with `satisfies SVGProps<SVGSVGElement>` so a wrong attribute is a type error — `components/visit-us.tsx`
-2026-12-30 — `Link` also accepts external URLs, but client-side navigation and prefetching only work inside the app: a plain `<a>` is enough for a lone external link, `Link` keeps one list of nav items simple — `app/[locale]/page.tsx`, `components/header.tsx`
+2026-12-30 — `Link` also accepts external URLs, but client-side navigation and prefetching only work inside the app: a plain `<a>` is enough for a lone external link — `app/[locale]/page.tsx`
 2026-12-30 — Responsive breakpoints chosen by the longest language: Greek labels are wider than English, so a layout that fits in English can overflow in Greek — `components/header.tsx`
 2026-12-30 — Contrast belongs to a colour pair, not a colour: `accent` text passes 4.5:1 on `surface-muted` but fails on `dark`, so the same label style can't be reused on every background — `app/[locale]/reservations/page.tsx`
 2026-12-30 — `object-cover` never stretches a photo, it crops it: a tall narrow box forced by the text beside it (`h-full`) zooms in and cuts the sides; `h-auto w-full` keeps the photo's own ratio — `components/brother-tabs.tsx`
