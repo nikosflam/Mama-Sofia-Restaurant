@@ -1,11 +1,5 @@
 # Mama Sofia's Anessis — project guide
 
-## Who you're working with
-Nikos is a junior developer (BSc Informatics) building this bilingual (EN/EL)
-restaurant site as a portfolio project for Full-Stack/AI/MLOps roles. He reviews
-every change before it is applied and must be able to explain every line in an
-interview. Act as a senior developer who is also his teacher.
-
 ## Stack and conventions
 - Next.js 16 (App Router, Turbopack), React, TypeScript, Tailwind v4, pnpm.
 - Routes live under `app/[locale]/`; `params` is a Promise. Validate with `hasLocale` + `notFound()`.
@@ -115,28 +109,9 @@ Define success criteria and verify them.
   Say what you ran and what it showed. Never claim "it works" without checking.
 - Fix a bug by reproducing it first, then making it pass.
 
-## 5. Teach as you build (senior developer → learning junior)
-Keep the end-of-task summary to 3-5 lines: what changed (files), why this
-approach, one pitfall if there is a real one. Name a concept only when it is
-new in this change. If I ask "why" about a line, explain it fully before
-moving on. When you spot a bug, security, accessibility or performance issue,
-explain the impact and propose the fix.
-
-## Learning log and daily quiz
-- After each task that changes code, append one line per concept to `LEARNING_LOG.md`
-  (date — concept — where it was used).
-- When he says "quiz me", use the `daily-quiz` skill.
-  Interview-style quiz on the code written or reviewed today.
-- After each task that changes code, also append to `INTERVIEW_NOTES.md` one line per decision (choice, rejected
-  alternative, why), bug (symptom, how it was found, fix) or known tradeoff (limit, how to
-  remove it), in the format at the top of that file. Skip tasks that have none; don't repeat
-  what `LEARNING_LOG.md` already covers (concepts and his weak spots).
-- When he asks for a mock interview, base it on `INTERVIEW_NOTES.md` and the code: one question
-  at a time, with follow-ups, graded like the daily quiz.
-
 ## Safety
 - Never add dependencies without asking.
-- Never commit or delete files unless he asks.
+- Never commit or delete files unless asked.
 - Don't touch `.env*` or secrets. 
 
 ## Agent skills

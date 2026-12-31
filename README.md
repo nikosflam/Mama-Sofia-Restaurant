@@ -91,6 +91,10 @@ The project started in November 2026 with the parts everything else depends on: 
 
 **A bug that taught me something.** Every page's canonical link pointed to the home page, which tells search engines to ignore the other pages. The link was set in the shared layout, and the pages inherited it. A layout doesn't know the current path, so each page now sets its own.
 
+## Content and rights
+
+The photos, name and branding belong to the restaurant and may not be reused. The events shown are samples.
+
 ## Known limits and open tasks
 
 **Technical**

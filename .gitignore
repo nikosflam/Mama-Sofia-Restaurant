@@ -43,3 +43,9 @@ next-env.d.ts
 
 # Vim swap files
 *.swp
+
+# Private notes and local Claude Code settings
+INTERVIEW_NOTES.md
+LEARNING_LOG.md
+CLAUDE.local.md
+.claude/settings.local.json
