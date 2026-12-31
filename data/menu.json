@@ -820,8 +820,8 @@
   {
     "id": "1",
     "name": {
-      "en": "Lamb Moussaka Begendi",
-      "el": "Μουσακαρνί Μπεγιερντί"
+      "en": "Lamb Moussaka",
+      "el": "Μουσακαρνί"
     },
     "description": {
       "en": "Braised lamb with tomato sauce, eggplant béchamel, crispy eggplant, aged Naxos cheese foam and crispy potato.",
@@ -855,8 +855,8 @@
       "el": "Καλαμαράκι Τηγανητό"
     },
     "description": {
-      "en": "Crispy fried calamari with fresh herbs and a black sauce.",
-      "el": "Τραγανό τηγανητό καλαμάρι με φρέσκα βότανα και μαύρη σάλτσα."
+      "en": "Crispy calamari meets black garlic & ouzo aioli.",
+      "el": "Τραγανό καλαμάρι συναντά aioli με μαύρο σκόρδο & ούζο."
     },
     "price": 14.9,
     "category": "dish",
