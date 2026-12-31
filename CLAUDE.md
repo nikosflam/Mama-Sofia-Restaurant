@@ -1,6 +1,3 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 # Mama Sofia's Anessis — project guide
 
 ## Who you're working with
@@ -52,19 +49,18 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 - UI text is in `dictionaries/*.json`. Server code calls `getDictionary`. Components, including the client ones (`Header`, `BrotherTabs`), receive the dictionary or its strings as props.
 - Content is in `data/` and holds both languages in each record (`item.name[locale]`).
 
-**Data typing.** JSON in `data/` is cast with `as Dish[]`, `as Event[]` or `as Review[]`. A cast is not validation: when editing JSON, check the record's shape by hand (`data/images.test.ts` checks only image paths). `data/about.ts` uses `satisfies`, which is checked.
+**Data typing.** JSON in `data/` is cast with `as Dish[]`, `as Event[]` or `as Review[]`. A cast is not validation: when editing JSON, check the record's shape by hand (tests check only image paths and, for `menu.json`, ids, names, descriptions, prices and dietary flags). `data/about.ts` uses `satisfies`, which is checked.
 
 **Business details** (phone, address, hours, social links, `siteUrl`) are in `lib/site.ts`. `groupOpeningHours` in `lib/hours.ts` returns a discriminated union (`none` / `range` / `daily`). `OpeningHoursContent` renders it.
 
 **Rendering.** All `[locale]` routes currently build as dynamic (server-rendered on demand). `Events` splits upcoming from past using today's date in `Europe/Athens`. If these routes become static (for example by adding `generateStaticParams`) without revalidation, that split and the footer year will freeze at build time.
 
-**Metadata.** The layout sets `metadataBase`, the title template and Open Graph. The layout sets no `alternates`, so every page must call `getLocalizedAlternates` in its own `generateMetadata`; otherwise it gets no canonical or `hreflang` links. Home passes `""` and keeps the layout's default title. Each subpage passes its `"/path"` and sets its own `title`.
+**Metadata.** The layout sets `metadataBase`, the title template and Open Graph. The layout sets no `alternates`, so every page must call `getLocalizedAlternates` in its own `generateMetadata`; otherwise it gets no canonical or `hreflang` links. Home passes `""` and keeps the layout's default title. Each subpage passes its `"/path"` and sets its own `title` and (except Privacy) `description`; Next also uses them for the link preview.
 
 **Styling.** Tailwind v4 has no `tailwind.config`. Tokens are in `@theme` in `app/globals.css`, named by role, not colour (see Conventions). Tailwind runs through a Turbopack loader in `next.config.ts`, with no PostCSS config.
 
 **Current state.**
 - The contact form sends email through `/api/contact` (Resend test sender; in-memory rate limit per server instance, 5 valid messages per 10 minutes per IP).
-- `siteUrl` is `https://beerokouto.vercel.app`.
 - The privacy page is at `/[locale]/privacy`; its text is in `privacySections` in the dictionaries.
 - `README.md` is the public project page (setup, how it was built). Open tasks are in its last section.
 
@@ -107,7 +103,6 @@ controls, language switch). Nothing else.
   components, wrappers, barrel files). Edit existing files first.
 - No comments that restate the code, no header comments, no JSDoc on obvious
   functions, no console.log left behind, no unused exports.
-- No speculative props, options or abstractions for a single use.
 - Before finishing, list every file you created and every test you added, with
   one line on why each is needed. Remove anything that doesn't justify itself.
 
