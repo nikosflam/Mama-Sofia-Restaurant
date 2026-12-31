@@ -44,23 +44,25 @@ export default async function Page({
 
   return (
     <main>
-      <section className="relative min-h-[320px] overflow-hidden sm:min-h-[420px] lg:min-h-[100svh]">
+      <section className="relative min-h-[max(320px,90svh)] overflow-hidden sm:min-h-[420px] lg:min-h-[100svh]">
         <Image
           src={heroImage}
           alt={dict.heroImageAlt}
           placeholder="blur"
           fill
-          className="object-cover motion-safe:animate-hero-zoom"
+          className="object-cover max-sm:object-[44%_50%] motion-safe:animate-hero-zoom"
           loading="eager"
           fetchPriority="high"
           quality={60}
-          sizes="100vw"
+          // On phones the photo is cropped from the sides: it is drawn 2.7x as
+          // wide as the 90svh hero is tall, far wider than the screen.
+          sizes="(max-width: 639px) 240vh, 100vw"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-dark/70 via-dark/30 to-transparent"
         />
-        <div className="absolute inset-0 flex flex-col items-start justify-end gap-4 bg-linear-to-t from-dark/80 to-dark/10 px-6 py-8 sm:px-10 lg:pb-24">
+        <div className="absolute inset-0 flex flex-col items-start justify-end gap-4 bg-linear-to-t from-dark/80 max-sm:via-dark/60 to-dark/10 px-6 py-8 sm:px-10 lg:pb-24">
           <div className="motion-safe:animate-fade-up motion-safe:[animation-delay:150ms]">
             <h1 className="max-w-3xl text-balance font-heading text-[clamp(1.75rem,5vw,4.5rem)] text-on-dark">
               {dict.heroTitle}

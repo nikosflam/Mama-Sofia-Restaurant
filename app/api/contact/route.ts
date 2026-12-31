@@ -36,13 +36,6 @@ function formError(code: string, status: number) {
 }
 
 export async function POST(request: Request) {
-  // Vercel sets this header itself; the first entry is the client's IP.
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (isRateLimited(ip)) {
-    return formError("rate_limited", 429);
-  }
-
   // The header is client-declared: a cheap first filter, not a guarantee.
   const length = Number(request.headers.get("content-length"));
   if (length > MAX_BODY_BYTES) {
@@ -78,6 +71,14 @@ export async function POST(request: Request) {
       }
     }
     return Response.json({ ok: false, errors }, { status: 400 });
+  }
+
+  // After validation, so a visitor's typing mistakes don't use up the limit.
+  // Vercel sets this header itself; the first entry is the client's IP.
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (isRateLimited(ip)) {
+    return formError("rate_limited", 429);
   }
 
   const apiKey = process.env.RESEND_API_KEY;
