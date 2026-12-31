@@ -73,7 +73,7 @@ function EventCard({
           </div>
         )}
         <div className={event.photo ? "md:col-span-2" : ""}>
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
             <Heading className="font-heading text-xl sm:text-2xl">
               {event.title[locale]}
             </Heading>
