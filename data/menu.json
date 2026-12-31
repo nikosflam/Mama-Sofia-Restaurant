@@ -2,12 +2,12 @@
   {
     "id": "38",
     "name": {
-      "en": "Beerókouto Slushy Homebrew",
-      "el": "Beerókouto Slushy Homebrew"
+      "en": "Beerõkouto Slushy Homebrew",
+      "el": "Beerõkouto Slushy Homebrew"
     },
     "description": {
-      "en": "Fruited sour, 5% ABV. Beerokouto.",
-      "el": "Fruited sour, 5% ABV. Beerokouto."
+      "en": "Fruited sour, 5% ABV. Beerõkouto.",
+      "el": "Fruited sour, 5% ABV. Beerõkouto."
     },
     "price": 7,
     "volume": "330ml",
@@ -1051,8 +1051,8 @@
   {
     "id": "23",
     "name": {
-      "en": "Cheesecake Beerokouto",
-      "el": "Cheesecake Beerokouto"
+      "en": "Cheesecake Beerõkouto",
+      "el": "Cheesecake Beerõkouto"
     },
     "description": {
       "en": "A slice of Basque cheesecake with Aegina pistachio, red fruit sauce with yuzu and tonka beans.",
