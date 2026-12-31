@@ -63,7 +63,7 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 **Styling.** Tailwind v4 has no `tailwind.config`. Tokens are in `@theme` in `app/globals.css`, named by role, not colour (see Conventions). Tailwind runs through a Turbopack loader in `next.config.ts`, with no PostCSS config.
 
 **Current state.**
-- The contact form sends email through `/api/contact` (Resend test sender; in-memory rate limit per server instance, 5 per 10 minutes per IP).
+- The contact form sends email through `/api/contact` (Resend test sender; in-memory rate limit per server instance, 5 valid messages per 10 minutes per IP).
 - `siteUrl` is `https://beerokouto.vercel.app`.
 - The privacy page is at `/[locale]/privacy`; its text is in `privacySections` in the dictionaries.
 - `README.md` is the public project page (setup, how it was built). Open tasks are in its last section.

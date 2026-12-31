@@ -95,7 +95,7 @@ The project started in November 2026 with the parts everything else depends on: 
 
 **Technical**
 
-- [ ] The contact form's rate limit (5 requests per 10 minutes per IP) is kept in memory, so each server instance counts separately and a restart clears it. Move it to a shared store such as Upstash, or use the host's firewall, before a client launch.
+- [ ] The contact form's rate limit (5 valid messages per 10 minutes per IP) is kept in memory, so each server instance counts separately and a restart clears it. Move it to a shared store such as Upstash, or use the host's firewall, before a client launch.
 - [ ] Email uses Resend's test sender, which only delivers to the account owner. Verify a domain to send to the restaurant.
 - [ ] Measure Lighthouse on the deployed site, mobile and desktop. The target is 99–100; earlier scores were measured on localhost.
 - [ ] Check the terms of each hosting service before any commercial use.
