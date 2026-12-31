@@ -66,7 +66,7 @@ Next.js APIs may differ from what you remember. Check the docs for the installed
 - The contact form sends email through `/api/contact` (Resend test sender; in-memory rate limit per server instance, 5 per 10 minutes per IP).
 - `siteUrl` is `https://beerokouto.vercel.app`.
 - The privacy page is at `/[locale]/privacy`; its text is in `privacySections` in the dictionaries.
-- `README.md` is a task list, not setup documentation.
+- `README.md` is the public project page (setup, how it was built). Open tasks are in its last section.
 
 ## 1. Think before coding
 Don't assume. Don't hide confusion. Surface tradeoffs.

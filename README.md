@@ -91,8 +91,6 @@ The project started in November 2026 with the parts everything else depends on: 
 
 **A bug that taught me something.** Every page's canonical link pointed to the home page, which tells search engines to ignore the other pages. The link was set in the shared layout, and the pages inherited it. A layout doesn't know the current path, so each page now sets its own.
 
-The full record of decisions, bugs and tradeoffs is in [INTERVIEW_NOTES.md](INTERVIEW_NOTES.md), and the concepts I learned are in [LEARNING_LOG.md](LEARNING_LOG.md).
-
 ## Known limits and open tasks
 
 **Technical**
