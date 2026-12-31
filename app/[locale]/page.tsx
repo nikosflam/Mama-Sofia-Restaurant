@@ -44,7 +44,7 @@ export default async function Page({
 
   return (
     <main>
-      <section className="relative min-h-[max(320px,90svh)] overflow-hidden sm:min-h-[420px] lg:min-h-[100svh]">
+      <section className="relative min-h-[max(320px,100svh)] overflow-hidden sm:min-h-[420px] lg:min-h-[100svh]">
         <Image
           src={heroImage}
           alt={dict.heroImageAlt}
@@ -55,8 +55,8 @@ export default async function Page({
           fetchPriority="high"
           quality={60}
           // On phones the photo is cropped from the sides: it is drawn 2.7x as
-          // wide as the 90svh hero is tall, far wider than the screen.
-          sizes="(max-width: 639px) 240vh, 100vw"
+          // wide as the full-screen hero is tall, far wider than the screen.
+          sizes="(max-width: 639px) 270vh, 100vw"
         />
         <div
           aria-hidden="true"
