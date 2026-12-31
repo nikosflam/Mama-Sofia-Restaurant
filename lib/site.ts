@@ -1,6 +1,6 @@
 import type { LocalizedText } from "@/types/menu";
 
-export const siteUrl = "https://beerokouto.vercel.app";
+export const siteUrl = "https://mama-sofia.vercel.app";
 
 export type Weekday =
   | "monday"

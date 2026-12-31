@@ -261,3 +261,4 @@
 2026-12-30 — Open Graph inheritance: if `openGraph` has no title or description, Next fills them from the page's own `title` and `description`; values set in the layout would repeat on every page — `app/[locale]/layout.tsx`
 2026-12-31 — `sizes` with `object-cover`: when a photo is cropped from the sides it is drawn wider than the screen, so `sizes` must describe the drawn width (from the height, `270vh`), not `100vw` — `app/[locale]/page.tsx`
 2026-12-31 — `flex-wrap` with a `shrink-0` item: without wrapping, an item that can't shrink overflows its parent; with it, the item moves to the next line — `components/events.tsx`
+2026-12-31 — Vercel project name vs domain: renaming the project does not change its existing `.vercel.app` address; a new address is added as a domain — `siteUrl` in `lib/site.ts`
