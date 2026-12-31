@@ -2,7 +2,7 @@
 
 Bilingual (English and Greek) website for Mama Sofia Anessis, a family restaurant in the Old Town of Rhodes. Visitors can read the menu, see upcoming events, book a table and contact the restaurant.
 
-**Live site:** [beerokouto.vercel.app](https://beerokouto.vercel.app)
+**Live site:** [mama-sofia.vercel.app](https://mama-sofia.vercel.app)
 
 ## What it does
 

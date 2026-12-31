@@ -143,7 +143,7 @@ explain the impact and propose the fix.
 
 ### Issue tracker
 
-Issues live in GitHub Issues (`nikosflam/Beerokouto`), used through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues (`nikosflam/Mama-Sofia-Restaurant`), used through the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
